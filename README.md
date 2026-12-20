@@ -1,6 +1,6 @@
 # RG-Fuse — Reliability-Gated Multimodal Verification for Best-of-N Text-to-Motion
 
-YZM5110 Multimodal Learning, practical project. Report: `report/<LastName>_YZM5110_Practical.pdf`.
+YZM5110 Multimodal Learning, practical project. Report: `report/Gokdogan_YZM5110_Practical.pdf` (Onur Gökdoğan).
 
 A frozen text-to-motion generator (Tencent **HY-Motion-1.0-Lite**) samples *N* candidate animations for a prompt.
 RG-Fuse picks one by fusing two verifier modalities:
