@@ -131,7 +131,7 @@ def main():
                 _, res_n, _ = run_cv(Sn, VARIANTS, repeats=1, epochs=a.epochs, verbose=False)
                 rows_n = summarise(Sn, VARIANTS, res_n, ["normal"])
                 for r in rows_n:
-                    if r["method"] in ("sem", "phys", "zsum", "rg_fuse", "oracle"):
+                    if r["method"] in ("sem", "phys", "zsum", "rg_fuse", "rg_res", "oracle"):
                         curve.append({"N": n, "rep": rep, "method": r["method"], "variant": r["variant"],
                                       "guo_dist": r["guo_dist"], "jerk": r["jerk"], "skate": r["skate"]})
         pd.DataFrame(curve).to_csv(os.path.join(a.out, "n_curve.csv"), index=False)

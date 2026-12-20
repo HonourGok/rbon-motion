@@ -64,6 +64,8 @@ def main():
     rg["u_fixed"] = [zs.loc[(v, p), "u"] for v, p in zip(rg.variant, rg.pid)]
     rg["delta_vs_fixed"] = rg.u - rg.u_fixed
     gw = pd.read_json(os.path.join(a.results, "gate_weights.jsonl"), lines=True)
+    if "method" in gw:
+        gw = gw[gw.method == "rg_fuse"]
     gw = gw[(gw.rep == 0) & (gw.cond == "normal")].set_index(["variant", "pid"])
     rg["w_sem_share"] = [np.array(gw.loc[(v, p), "w"])[0] / np.sum(gw.loc[(v, p), "w"]) for v, p in zip(rg.variant, rg.pid)]
     rg["observed"] = [ps[p]["texts"][v] for v, p in zip(rg.variant, rg.pid)]

@@ -9,3 +9,4 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.out
 report/*.blg
+data/h3d/

@@ -105,6 +105,12 @@ where $g_\theta$ is a two-layer MLP (32 hidden units, 582 parameters) and $r\in\
 
 \paragraph{Learning with privileged information.} At training time we know the clean caption $t^\star$. The target ranking is $u_c=z(\cos(E_T(t^\star),E_M(m_c)))-\overline{z_{\text{phys},c}}$ and $g_\theta$ is trained with the listwise ListNet loss~\citep{cao2007listnet} $-\sum_c \operatorname{softmax}(u/\tau)_c\log\operatorname{softmax}(\sigma)_c$, $\tau{=}0.5$, Adam (lr $10^{-2}$, weight decay $10^{-3}$, 400 epochs, full batch). Training sets include all four text variants and all four evidence conditions so the gate sees every reliability regime. Note that the target uses only selector-side models; the held-out evaluator is never used for training or selection.
 
+\paragraph{Residual variant (\rgf{}-R).} The first version of the gate learns all six weights from scratch. \rgf{}-R instead parameterises them as a multiplicative deviation from the fixed-fusion weights $\bar w=(1,\tfrac15,\dots,\tfrac15)$,
+\begin{equation}
+w(r)=\bar w\odot\exp\big(\delta_\theta(r)\big),\qquad \mathcal L=\mathcal L_{\text{ListNet}}+\lambda\,\overline{\delta_\theta(r)^2},
+\end{equation}
+with the last layer of $\delta_\theta$ initialised at zero, so the untrained gate \emph{is} fixed fusion and $\lambda$ controls how far it may move away from it. $\lambda\in\{3,1,0.3,0.1,0.03,0\}$ is chosen inside every training fold on an 80/20 split of the training prompts, by the privileged training utility of the selected clip (ties go to the larger $\lambda$); the held-out evaluator is not involved. Architecture, cues, loss and optimiser are otherwise identical.
+
 \paragraph{Training vs.\ deployment inputs.} \emph{Training}: observed text, candidates, clean caption (privileged). \emph{Deployment}: observed text (or nothing if the text channel is unavailable) and candidates; the gate never receives the clean caption. \emph{Learned components}: only $g_\theta$; the generator and both scorers are frozen.
 
 \paragraph{Implementation.} Generation ran on Kaggle (2$\times$T4, 16\,GB each). HY-Motion-Lite's 24\,GB requirement comes mostly from its Qwen3-8B text encoder, so we encode each unique text once with Qwen split across both GPUs, cache the embeddings, free the encoder, and run one DiT worker per GPU. fp16 autocast produced NaNs in the DiT and was abandoned. Kaggle cannot fetch Git-LFS files, so normalisation statistics and body-model files are downloaded from the pinned commit. Scoring and all selection experiments run on a CPU.
@@ -114,7 +120,7 @@ where $g_\theta$ is a two-layer MLP (32 hidden units, 582 parameters) and $r\in\
 \label{sec:protocol}
 \textbf{Data split.} Five-fold cross-validation over prompts (all variants and conditions of a prompt stay in the same fold), repeated with three fold seeds and gate seeds; we report mean $\pm$ std over repeats and paired bootstrap 95\% CIs over prompts.
 \textbf{Evidence conditions} (the generated clips are identical; only the evidence given to the selector changes): \emph{normal}; \emph{text missing} (no text reaches the selector); \emph{physics missing} (rig without foot joints, physics channel unavailable); \emph{noisy} (i.i.d.\ 2\,cm Gaussian jitter on the joints seen by both scorers, as from a lossy export). All metrics are always computed on the clean joints of the selected clip and against the clean caption.
-\textbf{Methods.} Single sample ($N{=}1$, exact expectation over candidates); semantic-only (argmax $z_{\text{sem}}$); physics-only (argmin mean $z_{\text{phys}}$); fixed late fusion ($z_{\text{sem}}-\overline{z_{\text{phys}}}$); heuristic reliability weights (no learning: the semantic weight is scaled by the prompt's typicality, rescaled to $[0,1]$ with the 10th and 90th percentiles of the training fold); learned global weights (A1, the gate without inputs); \rgf{} without the privileged target (A2); with text-side cues only (A3); with dispersion cues only (A4); \rgf{}; and an oracle that picks by the held-out utility (upper bound).
+\textbf{Methods.} Single sample ($N{=}1$, exact expectation over candidates); semantic-only (argmax $z_{\text{sem}}$); physics-only (argmin mean $z_{\text{phys}}$); fixed late fusion ($z_{\text{sem}}-\overline{z_{\text{phys}}}$); heuristic reliability weights (no learning: the semantic weight is scaled by the prompt's typicality, rescaled to $[0,1]$ with the 10th and 90th percentiles of the training fold); learned global weights (A1, the gate without inputs); \rgf{} without the privileged target (A2); with text-side cues only (A3); with dispersion cues only (A4); \rgf{}; the residual gate \rgf{}-R and its version without the privileged target; and an oracle that picks by the held-out utility (upper bound). A separate sweep runs \rgf{}-R with fixed $\lambda\in\{0,0.03,0.1,0.3,1,3,10,100\}$ on the same folds. Section~\ref{sec:rewrite} adds a prompt-repair baseline with its own generated candidates.
 \textbf{Metrics.} Held-out MM-Dist, R@1 and R@3 (HumanML3D protocol, batches of 32, 20 shuffles), the five physics metrics, the in-loop TMR score (reported but not used to claim semantic gains), and regret to the oracle.
 
 %=====================================================================
@@ -127,7 +133,7 @@ where $g_\theta$ is a two-layer MLP (32 hidden units, 582 parameters) and $r\in\
 \paragraph{Selecting among candidates pays off, and there is headroom.}
 On clean prompts, any selector that uses the text (semantic-only, fixed fusion, \rgf{}) lowers the held-out MM-Dist from 3.03 for a single sample to 2.90--2.92 and raises R@3 from 0.814 to 0.846--0.848 (Table~\ref{tab:main}).
 The oracle reaches 2.34, so the candidate pool contains much better clips than any selector finds; most of the remaining gap is a limit of the selector-side text--motion model, which agrees only partly with the held-out evaluator.
-Figure~\ref{fig:ncurve} shows that the gain grows with $N$ for every selector.
+Figure~\ref{fig:ncurve} shows how this depends on $N$: the text-based selectors gain most of their improvement already at $N{=}2$ (2.96) and change little between $N{=}2$ and $N{=}8$ (2.90--2.92), whereas the oracle keeps improving (2.74, 2.55, 2.34); the physics selector lowers jerk steadily with $N$ but not MM-Dist. More candidates therefore mainly raise the ceiling, and a better verifier is needed to reach it.
 
 \paragraph{The two modalities are reliable in opposite regimes.}
 This is the central multimodal finding.
@@ -142,9 +148,19 @@ Figure~\ref{fig:gate} shows why: the learned semantic share drops from 0.50 on c
 On clean prompts, however, the gate is slightly worse than fixed fusion ($-0.08$, CI $[-0.16, -0.02]$) and on typos its MM-Dist is higher (3.32 vs.\ 3.25), so averaged over all variants and conditions \rgf{} and fixed fusion tie (regret 1.32).
 A heuristic without learning, which only scales the semantic weight by prompt typicality, already obtains most of the conflict gain (regret 1.20; difference to \rgf{} not significant, CI $[-0.09, 0.15]$), which tells us that prompt typicality is the most useful single cue.
 
+\paragraph{A residual gate keeps most of the conflict gain without the clean-text cost.}
+\rgf{}-R starts from fixed fusion and only learns where to leave it. On clean prompts its difference to fixed fusion is no longer significant ($-0.04$, CI $[-0.09, +0.00]$; MM-Dist 2.91 vs.\ 2.90), on typos it is as good as fixed fusion (MM-Dist 3.28 vs.\ 3.25, regret 1.20 vs.\ 1.21), and on conflicting prompts it still beats fixed fusion (regret 1.26 vs.\ 1.40, $+0.09$, CI $[+0.01, +0.18]$), though by less than \rgf{} (1.17). Averaged over all 16 variant--condition cells it has the lowest regret of the learned selectors (1.303 vs.\ 1.317 fixed fusion, 1.318 \rgf{}, 1.306 global weights), tied with the typicality heuristic (1.302). Its residual version without the privileged target is again no better than fixed fusion on conflict (1.44), so the privileged target remains the active ingredient.
+The $\lambda$ sweep (Fig.~\ref{fig:lambda}) shows that this is a genuine trade-off rather than an optimisation problem: with $\lambda{=}0$ the residual gate behaves like \rgf{} (clean 1.37, conflict 1.16), and as $\lambda$ grows it slides back to fixed fusion (1.31, 1.40). No setting is better on both clean and conflicting text, so a single gate trained on all variants cannot fully separate the two regimes from the deployment-time cues; the inner-split choice of $\lambda$ varies between folds (0.03 to 3), which reflects how flat this frontier is.
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.46\linewidth]{../results/figures/fig_lambda.pdf}
+\caption{Clean-text regret against conflicting-text regret (condition \emph{normal}) for the residual gate with fixed deviation penalty $\lambda$ (line, mean over three repeats), and for fixed fusion, \rgf{}, the typicality heuristic and \rgf{}-R with $\lambda$ chosen per fold. Lower-left is better.}
+\label{fig:lambda}
+\end{figure}
+
 \paragraph{Noisy joints: the gate reacts, but in the wrong direction.}
 With 2\,cm jitter on the evidence, the gate moves weight to the semantic channel (share 0.75, Fig.~\ref{fig:gate}) because jitter inflates every physics metric.
-That is the intuitive reaction but not the best one: within a candidate set the ranking by physics is still informative, physics-only selection has lower regret on degraded+noisy queries (1.35) than \rgf{} (1.44), and \rgf{} brings no improvement over fixed fusion in this condition.
+That is the intuitive reaction but not the best one: within a candidate set the ranking by physics is still informative, physics-only selection has lower regret on degraded+noisy queries (1.35) than \rgf{} (1.44), and \rgf{} brings no improvement over fixed fusion in this condition. The residual gate over-reacts much less (median semantic share 0.54 instead of 0.74) and is slightly better than both fixed fusion and \rgf{} under noise (1.41 vs.\ 1.43 and 1.44 on degraded+noisy queries; on conflicting+noisy prompts $+0.14$ over \rgf{}, CI $[+0.01, +0.26]$), but it still does not reach physics-only selection.
 
 \input{generated/tab_ablation}
 
@@ -153,6 +169,7 @@ Table~\ref{tab:ablation} isolates each part.
 (i) \emph{Privileged target}: trained on the observed text instead of the clean caption (A2), the gate learns nothing useful on conflicting prompts (regret 1.40, identical to fixed fusion). This is expected: the observed-text target rewards exactly the misleading semantic score the gate should learn to distrust, so training-time access to the clean intent is what makes the contribution work.
 (ii) \emph{Per-query weights}: learned global weights (A1), which see the same data but cannot condition on the query, also stay at 1.38.
 (iii) \emph{Cue groups}: text-side cues (A3, 1.29) and dispersion cues (A4, 1.28) each recover part of the gain, and the full gate is best (1.17), so the two groups carry complementary information.
+(iv) \emph{Residual parameterisation}: anchoring the gate at fixed fusion (\rgf{}-R) trades part of the conflict gain (1.26) for parity with fixed fusion on clean text; without the privileged target the residual gate does not help on conflict either (1.44).
 
 \input{generated/tab_cost}
 
@@ -193,8 +210,8 @@ The demo (Section~\ref{app:repro}) shows a typical case, a conflict case where \
 (1) Best-of-$N$ selection on top of a frozen state-of-the-art generator measurably improves both semantic fidelity and physical plausibility at about 1\% of the cost of one extra sample.
 (2) A text-based and a motion-only verifier are reliable in opposite regimes; this is a property of the modalities, not of our gate, and it makes any single fixed weighting a compromise.
 (3) A small gate trained with privileged clean-intent supervision exploits this on self-contradictory prompts, and the privileged target is necessary for it.
-(4) It does \emph{not} improve the average case, it is slightly worse on clean text, and it does not improve on noisy evidence; a simple typicality heuristic captures much of the benefit.
-We therefore present \rgf{} as a robustness component for queries flagged as unusual, not as a general replacement for fixed fusion.
+(4) The unconstrained gate does \emph{not} improve the average case and is slightly worse on clean text. Anchoring it at fixed fusion (\rgf{}-R) removes the significant clean-text loss and gives the lowest average regret among learned selectors, but it gives up part of the conflict gain, and a simple typicality heuristic is as good on average; neither variant beats physics-only selection on noisy evidence.
+We therefore present the gate as a robustness component whose operating point ($\lambda$) trades clean-text fidelity against robustness to self-contradictory prompts, not as a general replacement for fixed fusion.
 
 \paragraph{Limitations.}
 The evaluator agrees only partly with the selector-side model and is not a human judgement; we ran no user study.

@@ -12,7 +12,8 @@ import pandas as pd
 LAB = {"random": "Single sample ($N{=}1$)", "sem": "Semantic only", "phys": "Physics only",
        "zsum": "Fixed late fusion", "heur": "Heuristic weights (no learning)", "global": "Global weights (A1)",
        "rg_obs": "w/o privileged target (A2)", "rg_text": "text-side cues only (A3)",
-       "rg_disp": "dispersion cues only (A4)", "rg_fuse": r"\rgf{} (ours)", "oracle": "Oracle (upper bound)"}
+       "rg_disp": "dispersion cues only (A4)", "rg_fuse": r"\rgf{} (ours)", "rg_res": r"\rgf{}-R (ours)",
+       "rg_res_obs": "residual, w/o privileged target", "oracle": "Oracle (upper bound)"}
 DEG = ["typo", "dropout", "conflict"]
 
 
@@ -32,7 +33,7 @@ def bold_best(vals, lower=True, skip=("oracle",)):
 
 
 def table_main(df):
-    meths = ["random", "sem", "phys", "zsum", "heur", "global", "rg_fuse", "oracle"]
+    meths = ["random", "sem", "phys", "zsum", "heur", "global", "rg_fuse", "rg_res", "oracle"]
     cols = [("clean", ["clean"], "guo_dist", True, 2), ("clean", ["clean"], "R@3", False, 3),
             ("typo", ["typo"], "guo_dist", True, 2), ("dropout", ["dropout"], "guo_dist", True, 2),
             ("conflict", ["conflict"], "guo_dist", True, 2), ("conflict", ["conflict"], "R@3", False, 3),
@@ -61,7 +62,7 @@ Selector & MM-Dist & R@3 & MM-Dist & MM-Dist & MM-Dist & R@3 & jerk & skate\\\mi
 
 
 def table_conditions(df):
-    meths = ["random", "sem", "phys", "zsum", "heur", "global", "rg_fuse"]
+    meths = ["random", "sem", "phys", "zsum", "heur", "global", "rg_fuse", "rg_res"]
     conds = ["normal", "text_missing", "phys_missing", "noisy"]
     groups = [("clean", ["clean"]), ("degraded", DEG)]
     head = " & ".join(f"\\multicolumn{{4}}{{c}}{{{g} text}}" for g, _ in groups)
@@ -88,8 +89,8 @@ Selector & """ + sub + r"""\\\midrule
 """
 
 
-def table_ablation(df, boot):
-    meths = ["zsum", "global", "rg_obs", "rg_text", "rg_disp", "rg_fuse"]
+def table_ablation(df, boot, boot_r):
+    meths = ["zsum", "global", "rg_obs", "rg_text", "rg_disp", "rg_fuse", "rg_res_obs", "rg_res"]
     cols = [("all variants, all conditions", None, None, "regret"),
             ("clean, normal", ["clean"], "normal", "regret"),
             ("conflict, normal", ["conflict"], "normal", "regret"),
@@ -102,6 +103,8 @@ def table_ablation(df, boot):
     best = [bold_best(d) for d in data]
     rows = []
     for k in meths:
+        if k == "rg_res_obs":
+            rows.append("\\midrule")
         cells = [(f"\\textbf{{{ms(d[k], 2)}}}" if b == k else ms(d[k], 2)) for d, b in zip(data, best)]
         rows.append(LAB[k] + " & " + " & ".join(cells) + r" \\")
     bt = boot[(boot.variant == "conflict") & (boot.cond == "normal")].set_index("vs")
@@ -109,7 +112,12 @@ def table_ablation(df, boot):
     cap = (r"Ablation of the gate. Columns 2--4 and 6: regret ($\downarrow$); column 5: held-out MM-Dist ($\downarrow$). "
            r"Paired bootstrap over prompts (repeat 0), \rgf{} minus fixed fusion in held-out utility: "
            f"conflict {bt.loc['zsum','delta_utility']:+.3f} [{bt.loc['zsum','ci_lo']:+.3f}, {bt.loc['zsum','ci_hi']:+.3f}], "
-           f"clean {bc.loc['zsum','delta_utility']:+.3f} [{bc.loc['zsum','ci_lo']:+.3f}, {bc.loc['zsum','ci_hi']:+.3f}] (95\\% CI).")
+           f"clean {bc.loc['zsum','delta_utility']:+.3f} [{bc.loc['zsum','ci_lo']:+.3f}, {bc.loc['zsum','ci_hi']:+.3f}] (95\\% CI). ")
+    rt = boot_r[(boot_r.variant == "conflict") & (boot_r.cond == "normal")].set_index("vs")
+    rc = boot_r[(boot_r.variant == "clean") & (boot_r.cond == "normal")].set_index("vs")
+    cap += (r"Same for \rgf{}-R minus fixed fusion: "
+            f"conflict {rt.loc['zsum','delta_utility']:+.3f} [{rt.loc['zsum','ci_lo']:+.3f}, {rt.loc['zsum','ci_hi']:+.3f}], "
+            f"clean {rc.loc['zsum','delta_utility']:+.3f} [{rc.loc['zsum','ci_lo']:+.3f}, {rc.loc['zsum','ci_hi']:+.3f}].")
     return r"""\begin{table}[t]\centering\small\setlength{\tabcolsep}{4pt}
 \caption{""" + cap + r"""}
 \label{tab:ablation}
@@ -161,6 +169,7 @@ def main():
     os.makedirs(a.out, exist_ok=True)
     df = pd.read_csv(os.path.join(a.results, "all_metrics.csv"))
     boot = pd.read_csv(os.path.join(a.results, "tables", "bootstrap_rgfuse.csv"))
+    boot_r = pd.read_csv(os.path.join(a.results, "tables", "bootstrap_rgres.csv"))
     run_log = json.load(open(os.path.join(a.results, "run_log.json")))
     steps = pd.read_csv(os.path.join(a.results, "tables", "steps_25_vs_50.csv"))
     tl = [json.loads(l) for g in (0, 1) for l in open(os.path.join(a.gen, f"timing_gpu{g}.jsonl"))]
@@ -169,7 +178,7 @@ def main():
     stA = json.load(open(os.path.join(a.gen, "stageA.json")))
     timing["enc"] = stA.get("encode_s", 2541) / stA["n"]
     for name, tex in [("tab_main", table_main(df)), ("tab_conditions", table_conditions(df)),
-                      ("tab_ablation", table_ablation(df, boot)), ("tab_cost", table_cost(run_log, timing, steps))]:
+                      ("tab_ablation", table_ablation(df, boot, boot_r)), ("tab_cost", table_cost(run_log, timing, steps))]:
         open(os.path.join(a.out, name + ".tex"), "w").write(tex)
     print("tables written to", a.out, "| stageA:", stA)
 
