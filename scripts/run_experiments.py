@@ -21,7 +21,9 @@ COLS = ["guo_dist", "R@1", "R@3", "skate", "penetration", "float", "jerk", "bone
 NAMES = {"random": "Single sample (N=1)", "sem": "Semantic only (TMR)", "phys": "Physics only",
          "zsum": "Fixed late fusion (equal z)", "heur": "Heuristic reliability weights (no learning)", "global": "Learned global weights (A1)",
          "rg_obs": "RG-Fuse w/o privileged target (A2)", "rg_text": "RG-Fuse text cues only (A3)",
-         "rg_disp": "RG-Fuse dispersion cues only (A4)", "rg_fuse": "RG-Fuse (ours)", "oracle": "Oracle (upper bound)"}
+         "rg_disp": "RG-Fuse dispersion cues only (A4)", "rg_fuse": "RG-Fuse (ours)",
+         "rg_res": "RG-Fuse-R, residual gate (ours)", "rg_res_obs": "RG-Fuse-R w/o privileged target",
+         "oracle": "Oracle (upper bound)"}
 
 
 def sub_n(S, n, rng):
@@ -74,6 +76,7 @@ def main():
     rows = summarise(S, VARIANTS, results, CONDS)
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(a.out, "all_metrics.csv"), index=False)
+    json.dump(run_cv.lam_log, open(os.path.join(a.out, "lambda_selection.json"), "w"), indent=1)
     pd.DataFrame(gate_w).to_json(os.path.join(a.out, "gate_weights.jsonl"), orient="records", lines=True)
     json.dump({f"{m}|{v}|{c}": {str(p): i for p, i in ch.items()} for (m, v, c), ch in results[0].items()},
               open(os.path.join(a.out, "choices_rep0.json"), "w"))
@@ -102,6 +105,13 @@ def main():
                 mean, lo, hi = paired_bootstrap(S, VARIANTS, results[0], "rg_fuse", b, v, c)
                 bs.append({"variant": v, "cond": c, "vs": b, "delta_utility": mean, "ci_lo": lo, "ci_hi": hi})
     pd.DataFrame(bs).to_csv(os.path.join(a.out, "tables", "bootstrap_rgfuse.csv"), index=False)
+    bs = []
+    for v in VARIANTS:
+        for c in CONDS:
+            for b in ["zsum", "heur", "rg_fuse", "rg_res_obs", "sem", "phys"]:
+                mean, lo, hi = paired_bootstrap(S, VARIANTS, results[0], "rg_res", b, v, c)
+                bs.append({"variant": v, "cond": c, "vs": b, "delta_utility": mean, "ci_lo": lo, "ci_hi": hi})
+    pd.DataFrame(bs).to_csv(os.path.join(a.out, "tables", "bootstrap_rgres.csv"), index=False)
 
     # ---------------- quality vs N (resource trade-off) ----------------
     if not a.skip_n_curve:

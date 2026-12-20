@@ -118,16 +118,40 @@ class Gate(nn.Module):
         return nn.functional.softplus(raw)
 
 
+class ResidualGate(nn.Module):
+    """w = w_base * exp(delta(r)). The last layer starts at zero, so an untrained gate *is* the fixed
+    late fusion (w_base); training only learns where to deviate from it."""
+
+    def __init__(self, n_in: int, w_base, hidden: int = 32):
+        super().__init__()
+        self.register_buffer("w_base", torch.as_tensor(w_base, dtype=torch.float32))
+        self.net = nn.Sequential(nn.Linear(n_in, hidden), nn.GELU(), nn.Linear(hidden, len(w_base)))
+        nn.init.zeros_(self.net[-1].weight); nn.init.zeros_(self.net[-1].bias)
+
+    def delta(self, r):
+        return self.net(r)
+
+    def forward(self, r):
+        return self.w_base * torch.exp(self.delta(r))
+
+
+W_ZSUM = np.array([1.0] + [0.2] * 5, np.float32)   # = z_sem - mean_k z_phys,k (fixed late fusion)
+
+
 class GatedFusion:
     """RG-Fuse. `feat_idx` selects which reliability cues the gate may see (ablations);
     conditional=False learns one global weight vector (ablation A1);
     target='obs' trains on the observed-text utility instead of the privileged one (A2)."""
 
     def __init__(self, feat_idx=None, conditional=True, target="clean", hidden=32, epochs=400, lr=1e-2,
-                 wd=1e-3, tau=0.5, seed=0):
+                 wd=1e-3, tau=0.5, seed=0, residual=False, lam=0.0, lam_grid=None):
+        """residual=True: RG-Fuse-R, the gate predicts a log-deviation from the fixed-fusion weights with
+        penalty lam * mean(delta^2). If lam_grid is given, lam is chosen on an inner 80/20 split of the
+        *training* prompts by the privileged training utility of the selected candidate (no evaluator)."""
         self.feat_idx = list(range(len(R_NAMES))) if feat_idx is None else list(feat_idx)
         self.conditional, self.target, self.hidden = conditional, target, hidden
         self.epochs, self.lr, self.wd, self.tau, self.seed = epochs, lr, wd, tau, seed
+        self.residual, self.lam, self.lam_grid = residual, lam, lam_grid
 
     def _tensors(self, sets):
         R = np.stack([q.r[self.feat_idx] for q in sets])
@@ -136,20 +160,46 @@ class GatedFusion:
         return R, Zs, Zp, U
 
     def fit(self, sets: List[QuerySet]):
+        if self.lam_grid is not None:
+            self.lam = self._select_lam(sets)
         torch.manual_seed(self.seed)
         R, Zs, Zp, U = self._tensors(sets)
         self.mu, self.sd = R.mean(0), R.std(0) + EPS
         R = torch.tensor((R - self.mu) / self.sd); Zs = torch.tensor(Zs); Zp = torch.tensor(Zp); U = torch.tensor(U)
-        self.model = Gate(R.shape[1], self.hidden, conditional=self.conditional)
+        if self.residual:
+            self.model = ResidualGate(R.shape[1], W_ZSUM, self.hidden)
+        else:
+            self.model = Gate(R.shape[1], self.hidden, conditional=self.conditional)
         opt = torch.optim.Adam(self.model.parameters(), lr=self.lr, weight_decay=self.wd)
         tgt = torch.softmax(U / self.tau, dim=1)
         for _ in range(self.epochs):                      # ListNet: cross-entropy between rankings
             w = self.model(R)
             s = w[:, :1] * Zs - (Zp * w[:, None, 1:]).sum(-1)
             loss = -(tgt * torch.log_softmax(s, dim=1)).sum(1).mean()
+            if self.residual and self.lam > 0:
+                loss = loss + self.lam * self.model.delta(R).pow(2).mean()
             opt.zero_grad(); loss.backward(); opt.step()
         self.final_loss = float(loss)
         return self
+
+    def _select_lam(self, sets):
+        pids = np.array(sorted({q.pid for q in sets}))
+        rng = np.random.default_rng(self.seed + 7)
+        val = set(rng.choice(pids, max(1, len(pids) // 5), replace=False).tolist())
+        tr = [q for q in sets if q.pid not in val]
+        va = [q for q in sets if q.pid in val]
+        best, best_u = None, -np.inf
+        self.lam_scores = {}
+        for lam in self.lam_grid:
+            m = GatedFusion(feat_idx=self.feat_idx, target=self.target, hidden=self.hidden, epochs=self.epochs,
+                            lr=self.lr, wd=self.wd, tau=self.tau, seed=self.seed, residual=True, lam=lam).fit(tr)
+            idx, _ = m.pick(va)
+            u = float(np.mean([(q.u_target if self.target == "clean" else q.u_target_obs)[i]
+                               for q, i in zip(va, idx)]))
+            self.lam_scores[lam] = u
+            if u > best_u + 1e-9:
+                best, best_u = lam, u
+        return best
 
     @torch.no_grad()
     def weights(self, sets):

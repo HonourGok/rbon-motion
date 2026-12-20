@@ -18,9 +18,13 @@ import numpy as np
 from .motion import PHYS_KEYS
 from .select import R_DISP, R_TEXT, GatedFusion, build_sets, cos, pick_fixed, zscore
 
-METHODS = ["random", "sem", "phys", "zsum", "heur", "global", "rg_obs", "rg_text", "rg_disp", "rg_fuse", "oracle"]
+LAM_GRID = [3.0, 1.0, 0.3, 0.1, 0.03, 0.0]     # descending: ties go to the stronger pull towards fixed fusion
+METHODS = ["random", "sem", "phys", "zsum", "heur", "global", "rg_obs", "rg_text", "rg_disp", "rg_fuse",
+           "rg_res_obs", "rg_res", "oracle"]
 LEARNED = {"global": dict(conditional=False), "rg_obs": dict(target="obs"), "rg_text": dict(feat_idx=R_TEXT),
-           "rg_disp": dict(feat_idx=R_DISP), "rg_fuse": dict()}
+           "rg_disp": dict(feat_idx=R_DISP), "rg_fuse": dict(),
+           "rg_res": dict(residual=True, lam_grid=LAM_GRID),
+           "rg_res_obs": dict(residual=True, lam_grid=LAM_GRID, target="obs")}
 
 
 def held_out_utility(S, p, vi):
@@ -47,6 +51,7 @@ def run_cv(S: Dict[str, np.ndarray], variants: List[str], n_folds=5, repeats=3, 
     P = S["tmr_t_clean"].shape[0]
     results = []           # one dict per repeat: (method, variant, cond) -> chosen index per prompt
     gate_w = []
+    lam_log = []
     for rep in range(repeats):
         rng = np.random.default_rng(100 + rep)
         folds = np.array_split(rng.permutation(P), n_folds)
@@ -56,13 +61,16 @@ def run_cv(S: Dict[str, np.ndarray], variants: List[str], n_folds=5, repeats=3, 
             tr = [q for q in sets if q.pid not in test_p]
             te = [q for q in sets if q.pid in test_p]
             models = {m: GatedFusion(epochs=epochs, seed=rep * 10 + f, **kw).fit(tr) for m, kw in LEARNED.items()}
+            for m in ("rg_res", "rg_res_obs"):
+                lam_log.append({"rep": rep, "fold": f, "method": m, "lam": models[m].lam,
+                                "inner_val": {str(k): v for k, v in models[m].lam_scores.items()}})
             for m, mdl in models.items():
                 idx, W = mdl.pick(te)
                 for q, i, w in zip(te, idx, W):
                     choice[(m, q.variant, q.cond)][q.pid] = int(i)
-                    if m == "rg_fuse":
-                        gate_w.append({"rep": rep, "pid": q.pid, "variant": q.variant, "cond": q.cond,
-                                       "w": w.round(4).tolist()})
+                    if m in ("rg_fuse", "rg_res"):
+                        gate_w.append({"rep": rep, "method": m, "pid": q.pid, "variant": q.variant,
+                                       "cond": q.cond, "w": w.round(4).tolist()})
             # hand-crafted reliability heuristic (QMF-style, no learning): semantic weight = text typicality
             # rescaled with training-fold quantiles; physics weight fixed; missing channels drop out
             typ = np.array([q.r[3] for q in tr if q.r[9] == 0])
@@ -77,6 +85,7 @@ def run_cv(S: Dict[str, np.ndarray], variants: List[str], n_folds=5, repeats=3, 
             if verbose:
                 print(f"rep {rep} fold {f}: rg_fuse loss {models['rg_fuse'].final_loss:.3f}", flush=True)
         results.append(choice)
+    run_cv.lam_log = lam_log
     return sets, results, gate_w
 
 
