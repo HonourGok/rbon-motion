@@ -8,6 +8,7 @@
 System & What it does / how signals are combined & \shortstack{Text$\times$\\motion} & \shortstack{Physics} & \shortstack{Per-query\\weighting} & \shortstack{Tested on\\degraded inputs}\\
 \midrule
 HY-Motion RL stage \citep{hymotion2025} & DPO then Flow-GRPO with semantic and physics rewards, \emph{training time} only; one sample at test time & \cmark & \cmark & \xmark & \xmark\\
+HY-Motion prompt rewrite \citep{hymotion2025} & LLM repairs the prompt \emph{before} generation (tested here, Sec.~\ref{sec:rewrite}); one sample & \xmark & \xmark & \xmark & \xmark\\
 TEXEDO \citep{cao2026texedo} & best-of-$N$ for humanoids; global feasibility threshold, then argmax text score & \cmark & \cmark & \xmark & \xmark\\
 MotionCritic \citep{wang2025motioncritic} & learned human-preference critic of motion quality; metric or fine-tuning loss & \xmark & \cmark & \xmark & \xmark\\
 TMR re-ranking \citep{petrovich2023tmr} & contrastive text--motion space; rank by cosine & \cmark & \xmark & \xmark & \xmark\\

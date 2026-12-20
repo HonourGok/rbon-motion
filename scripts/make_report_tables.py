@@ -52,12 +52,13 @@ def table_main(df):
     return r"""\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Main comparison, evidence condition \emph{normal}, $N{=}8$. MM-Dist ($\downarrow$) and R@3 ($\uparrow$) come from the held-out official evaluator and are computed against the \emph{clean} caption; jerk (m/s$^3$) and foot skating (m/s) are averaged over all four text variants. Mean\,$\pm$\,std over three cross-validation repeats (std omitted when below the last digit). Best non-oracle value in bold.}
 \label{tab:main}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}\toprule
 & \multicolumn{2}{c}{clean text} & typo & dropout & \multicolumn{2}{c}{conflicting text} & \multicolumn{2}{c}{physics (all)}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
 Selector & MM-Dist & R@3 & MM-Dist & MM-Dist & MM-Dist & R@3 & jerk & skate\\\midrule
 """ + "\n".join(rows) + r"""
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}
 """
 
 
@@ -80,12 +81,13 @@ def table_conditions(df):
     return r"""\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Regret to the oracle ($\downarrow$) under the composite held-out utility, by text variant group and evidence condition. ``Degraded'' averages typo, dropout and conflict. Under \emph{no text} the semantic selector falls back to the first candidate; under \emph{no phys.}\ every fusion method reduces to the semantic score.}
 \label{tab:conditions}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}\toprule
 & """ + head + r"""\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
 Selector & """ + sub + r"""\\\midrule
 """ + "\n".join(rows) + r"""
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}
 """
 
 
@@ -160,6 +162,37 @@ Operation & time & memory / size\\\midrule
 """
 
 
+def table_rewrite(results):
+    t = pd.read_csv(os.path.join(results, "rewrite", "rewrite_table.csv"))
+    q = pd.read_csv(os.path.join(results, "rewrite", "rewrite_text_quality.csv")).set_index("variant")
+    V = ["clean", "typo", "dropout", "conflict"]
+    sel = [("random", "single sample ($N{=}1$)"), ("zsum", "fixed fusion"), ("rg_res", r"\rgf{}-R"),
+           ("oracle", "oracle")]
+    rows = [r"\multicolumn{9}{@{}l}{\emph{text-to-intent similarity (TMR cosine to the clean caption)}}\\",
+            "text seen by generator & " + " & ".join(f"\\multicolumn{{2}}{{c}}{{{q.loc[v,'cos_typed_clean']:.2f} / "
+                                                     f"{q.loc[v,'cos_rewrite_clean']:.2f}}}" for v in V) + r"\\",
+            r"\midrule"]
+    for pipe, plab in [("typed", "typed text (as in Tab.~\\ref{tab:main})"), ("rewrite", "rewritten text")]:
+        rows.append(r"\multicolumn{9}{@{}l}{\emph{" + plab + r"}}\\")
+        for k, lab in sel:
+            d = t[(t.pipeline == pipe) & (t.selector == k)].set_index("variant")
+            cells = []
+            for v in V:
+                cells += [f"{d.loc[v,'guo_dist']:.2f}", f"{d.loc[v,'skate']:.3f}"]
+            rows.append(f"\\quad {lab} & " + " & ".join(cells) + r"\\")
+    return r"""\begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\caption{Prompt repair before generation vs.\ selection after generation (condition \emph{normal}, mean over three CV repeats). Each cell: held-out MM-Dist $\downarrow$ / foot skating (m) $\downarrow$ of the returned clip. Top row: cosine between the text the generator sees and the clean caption, typed / rewritten. Both pipelines use the same seeds and the same selectors (trained on typed text only).}
+\label{tab:rewrite}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}\toprule
+ & \multicolumn{2}{c}{clean} & \multicolumn{2}{c}{typo} & \multicolumn{2}{c}{dropout} & \multicolumn{2}{c}{conflicting}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+ & MM-Dist & skate & MM-Dist & skate & MM-Dist & skate & MM-Dist & skate\\\midrule
+""" + "\n".join(rows) + r"""
+\bottomrule\end{tabular}}\end{table}
+"""
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", default="results")
@@ -177,8 +210,11 @@ def main():
                   "mem": max(r["peak_GiB"] for r in tl if r["steps"] == s)} for s in (25, 50)}
     stA = json.load(open(os.path.join(a.gen, "stageA.json")))
     timing["enc"] = stA.get("encode_s", 2541) / stA["n"]
-    for name, tex in [("tab_main", table_main(df)), ("tab_conditions", table_conditions(df)),
-                      ("tab_ablation", table_ablation(df, boot, boot_r)), ("tab_cost", table_cost(run_log, timing, steps))]:
+    tables = [("tab_main", table_main(df)), ("tab_conditions", table_conditions(df)),
+              ("tab_ablation", table_ablation(df, boot, boot_r)), ("tab_cost", table_cost(run_log, timing, steps))]
+    if os.path.exists(os.path.join(a.results, "rewrite", "rewrite_table.csv")):
+        tables.append(("tab_rewrite", table_rewrite(a.results)))
+    for name, tex in tables:
         open(os.path.join(a.out, name + ".tex"), "w").write(tex)
     print("tables written to", a.out, "| stageA:", stA)
 

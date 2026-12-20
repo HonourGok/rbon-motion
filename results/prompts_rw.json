@@ -1,0 +1,3522 @@
+[
+ {
+  "pid": 0,
+  "motion_id": "008463",
+  "tokens": "a/DET man/NOUN walk/VERB forward/ADV then/ADV squat/VERB to/PART pick/VERB something/PRON up/ADP with/ADP both/DET hand/NOUN stand/VERB back/ADV up/ADV and/CCONJ resume/VERB walk/VERB",
+  "texts": {
+   "clean": "a man walks forward, then squats to pick something up with both hands, stands back up, and resumes walking.",
+   "typo": "a man walks forward, theen squuats to pick sometging up with both hnds, stannds back up, and resumes wakking.",
+   "dropout": "a man squats with both hands, stands and resumes walking.",
+   "conflict": "a man walks forward, then squats to pick something up with both hands, stands back up, and resumes walking, and at the same time the person is spinning and a circle and then kicks his red foot.",
+   "clean_rw": "A man walks forward, then squats to pick something up with both hands, stands back up, and resumes walking.",
+   "typo_rw": "A man walks forward, then squats to pick something up with both hands, stands back up, and resumes walking",
+   "dropout_rw": "A man squats with both hands, stands, and resumes walking.",
+   "conflict_rw": "A man walks forward, then squats to pick something up with both hands, stands back up, and resumes walking, while spinning in a circle and kicking his red foot."
+  },
+  "conflict_partner": 1,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 1,
+  "motion_id": "000818",
+  "tokens": "a/DET person/NOUN is/AUX spin/VERB and/CCONJ a/DET circle/NOUN and/CCONJ then/ADV kick/VERB his/DET red/ADJ foot/NOUN",
+  "texts": {
+   "clean": "a person is spinning and a circle and then kicks his red foot.",
+   "typo": "a perdon is spinning and a circle and then kicks his red foot.",
+   "dropout": "a person is and a circle and then kicks red",
+   "conflict": "a person is spinning and a circle and then kicks his red foot, and at the same time the person lifts something above their head, and then places it on the ground.",
+   "clean_rw": "A person is spinning in a circle and then kicks his red foot.",
+   "typo_rw": "A person is spinning in a circle and then kicks his red foot.",
+   "dropout_rw": "A person is and a circle and then kicks red",
+   "conflict_rw": "A person spins in a circle, then kicks their red foot, while lifting something above their head and placing it on the ground."
+  },
+  "conflict_partner": 2,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 2,
+  "motion_id": "002139",
+  "tokens": "a/DET person/NOUN lift/VERB something/PRON above/ADP their/DET head/NOUN and/CCONJ then/ADV place/VERB it/PRON on/ADP the/DET ground/NOUN",
+  "texts": {
+   "clean": "a person lifts something above their head, and then places it on the ground.",
+   "typo": "a person lifts something above their head, and then plsces it on the groud.",
+   "dropout": "a person something above their head, places it the ground.",
+   "conflict": "a person lifts something above their head, and then places it on the ground, and at the same time the person slowly waves with their left hand twice.",
+   "clean_rw": "A person lifts something above their head and then places it on the ground.",
+   "typo_rw": "A person lifts something above their head and then places it on the ground.",
+   "dropout_rw": "A person lifts something above their head and places it on the ground.",
+   "conflict_rw": "A person lifts something above their head, then places it on the ground, and at the same time slowly waves their left hand twice."
+  },
+  "conflict_partner": 3,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 3,
+  "motion_id": "007995",
+  "tokens": "a/DET person/NOUN slowly/ADV wave/VERB with/ADP their/DET left/ADJ hand/NOUN twice/ADV",
+  "texts": {
+   "clean": "a person slowly waves with their left hand twice",
+   "typo": "a persoon slowky waves with their lfet hand twicce",
+   "dropout": "a person hand",
+   "conflict": "a person slowly waves with their left hand twice, and at the same time the person steps forward then turns slightly right and proceeds to walk in that direction.",
+   "clean_rw": "A person slowly waves with their left hand twice",
+   "typo_rw": "A person slowly waves with their left hand twice",
+   "dropout_rw": "a person hand",
+   "conflict_rw": "A person slowly waves with their left hand twice, and at the same time the person steps forward, turns slightly right, and proceeds to walk in that direction."
+  },
+  "conflict_partner": 4,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 4,
+  "motion_id": "001448",
+  "tokens": "the/DET figure/NOUN step/VERB forward/ADV then/ADV turn/VERB slightly/ADV right/ADJ and/CCONJ proceed/VERB to/PART walk/VERB in/ADP that/DET direction/NOUN",
+  "texts": {
+   "clean": "the figure steps forward then turns slightly right and proceeds to walk in that direction.",
+   "typo": "the figure steps forrward then tunrs slightly right and proceeds to walk in that directino.",
+   "dropout": "the figure forward then turns proceeds walk that direction.",
+   "conflict": "the figure steps forward then turns slightly right and proceeds to walk in that direction, and at the same time the person standing straight ,holding hands.",
+   "clean_rw": "The figure steps forward, then turns slightly right and proceeds to walk in that direction.",
+   "typo_rw": "The figure steps forward, then turns slightly right, and proceeds to walk in that direction.",
+   "dropout_rw": "The figure moves forward, then turns and proceeds in that direction.",
+   "conflict_rw": "The figure steps forward, then turns slightly right and proceeds to walk in that direction, while the person stands straight and holds hands."
+  },
+  "conflict_partner": 5,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 5,
+  "motion_id": "003575",
+  "tokens": "a/DET person/NOUN stand/VERB straight/ADV hold/VERB hand/NOUN",
+  "texts": {
+   "clean": "a person standing straight ,holding hands .",
+   "typo": "a person standing straight ,hlding hands .",
+   "dropout": "a person ,holding hands",
+   "conflict": "a person standing straight ,holding hands , and at the same time the person moves their right hand; left, right, up and down.",
+   "clean_rw": "A person stands straight, holding hands.",
+   "typo_rw": "A person standing straight, holding hands.",
+   "dropout_rw": "A person holding hands",
+   "conflict_rw": "A person stands straight, holding hands, and at the same time moves their right hand left, right, up, and down."
+  },
+  "conflict_partner": 6,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 6,
+  "motion_id": "006944",
+  "tokens": "a/DET person/NOUN move/VERB their/DET right/ADJ hand/NOUN left/ADJ right/INTJ up/ADV and/CCONJ down/ADV",
+  "texts": {
+   "clean": "a person moves their right hand; left, right, up and down.",
+   "typo": "a person moves their right hans; lft, right, up and doen.",
+   "dropout": "a person moves hand; left, right, up and",
+   "conflict": "a person moves their right hand; left, right, up and down, and at the same time the person he has a pain in musclehead.",
+   "clean_rw": "A person moves their right hand left, right, up and down.",
+   "typo_rw": "A person moves their right hand left, right, up and down.",
+   "dropout_rw": "A person moves their hand left, then right, and up",
+   "conflict_rw": "A person moves their right hand left, right, up and down, and at the same time the person has a pain in musclehead."
+  },
+  "conflict_partner": 7,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 7,
+  "motion_id": "009405",
+  "tokens": "he/PRON has/AUX a/DET pain/NOUN in/ADP musclehead/PROPN",
+  "texts": {
+   "clean": "he has a pain in musclehead",
+   "typo": "he has a paain in musclehead",
+   "dropout": "he has pain",
+   "conflict": "he has a pain in musclehead, and at the same time the person brings their right arm up and bends their elbow so it is across their stomach.",
+   "clean_rw": "He has a pain in his muscle head",
+   "typo_rw": "He has a pain in his muscle head",
+   "dropout_rw": "He has pain",
+   "conflict_rw": "He has a pain in his muscle head, and at the same time the person brings their right arm up and bends their elbow so it is across their stomach."
+  },
+  "conflict_partner": 8,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 8,
+  "motion_id": "005274",
+  "tokens": "a/DET person/NOUN bring/VERB their/DET right/ADJ arm/NOUN up/ADP and/CCONJ bend/VERB their/DET elbow/NOUN so/SCONJ it/PRON is/AUX across/ADP their/DET stomach/NOUN",
+  "texts": {
+   "clean": "a person brings their right arm up and bends their elbow so it is across their stomach.",
+   "typo": "a person brings their right arm up and bendds their ekbow so it is acros their stomach.",
+   "dropout": "a person brings arm up and their elbow so is across their",
+   "conflict": "a person brings their right arm up and bends their elbow so it is across their stomach, and at the same time the person man walking in a circle to his right (clockwise).",
+   "clean_rw": "A person brings their right arm up and bends their elbow so it is across their stomach.",
+   "typo_rw": "A person brings their right arm up and bends their elbow so it is across their stomach.",
+   "dropout_rw": "A person brings their arm up and their elbow is across their body",
+   "conflict_rw": "A person brings their right arm up and bends their elbow so it is across their stomach, while simultaneously walking in a circle to their right (clockwise)."
+  },
+  "conflict_partner": 9,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 9,
+  "motion_id": "005352",
+  "tokens": "man/NOUN walk/VERB in/ADP a/DET circle/NOUN to/ADP his/DET right/NOUN clockwise/NOUN",
+  "texts": {
+   "clean": "man walking in a circle to his right (clockwise)",
+   "typo": "man walking in a circle to his right (clockwise)",
+   "dropout": "man walking circle his",
+   "conflict": "man walking in a circle to his right (clockwise), and at the same time the person sways to the right.",
+   "clean_rw": "Man walks in a circle to his right in a clockwise direction",
+   "typo_rw": "Man walks in a circle to his right in a clockwise direction",
+   "dropout_rw": "man walking in a circle around himself",
+   "conflict_rw": "A man walks in a circle to his right in a clockwise direction while swaying to the right."
+  },
+  "conflict_partner": 10,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 10,
+  "motion_id": "005729",
+  "tokens": "a/DET person/NOUN sway/VERB to/ADP the/DET right/NOUN",
+  "texts": {
+   "clean": "a person sways to the right.",
+   "typo": "a peraon sways to the right.",
+   "dropout": "a person right.",
+   "conflict": "a person sways to the right, and at the same time the person steps their left leg forward and throws their arms downwards 3 times.",
+   "clean_rw": "A person sways to the right.",
+   "typo_rw": "A person sways to the right.",
+   "dropout_rw": "A person moves to the right.",
+   "conflict_rw": "A person sways to the right, and at the same time the person steps their left leg forward and throws their arms downwards 3 times."
+  },
+  "conflict_partner": 11,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 11,
+  "motion_id": "004957",
+  "tokens": "a/DET person/NOUN step/VERB their/DET left/ADJ leg/NOUN forward/ADV and/CCONJ throw/VERB their/DET arm/NOUN downwards/ADV time/NOUN",
+  "texts": {
+   "clean": "a person steps their left leg forward and throws their arms downwards 3 times",
+   "typo": "a persn steps their letf leg forward and throws their arms downwards 3 tmies",
+   "dropout": "a person steps leg forward arms 3 times",
+   "conflict": "a person steps their left leg forward and throws their arms downwards 3 times, and at the same time the person walks very slowly forward.",
+   "clean_rw": "A person steps their left leg forward and throws their arms downwards 3 times",
+   "typo_rw": "A person steps their left leg forward and throws their arms downwards three times",
+   "dropout_rw": "A person steps their leg forward and arms 3 times",
+   "conflict_rw": "A person steps their left leg forward and throws their arms downwards 3 times, while walking very slowly forward."
+  },
+  "conflict_partner": 12,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 12,
+  "motion_id": "002312",
+  "tokens": "a/DET person/NOUN walk/VERB very/ADV slowly/ADV forward/ADV",
+  "texts": {
+   "clean": "a person walks very slowly forward.",
+   "typo": "a person walks very slowly foreard.",
+   "dropout": "a person walks slowly forward.",
+   "conflict": "a person walks very slowly forward, and at the same time the person is doing something with both their hands.",
+   "clean_rw": "A person walks very slowly forward.",
+   "typo_rw": "A person walks very slowly forward.",
+   "dropout_rw": "A person walks slowly forward.",
+   "conflict_rw": "A person walks very slowly forward while doing something with both their hands."
+  },
+  "conflict_partner": 14,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 13,
+  "motion_id": "005937",
+  "tokens": "the/DET man/NOUN walk/VERB forward/ADV form/VERB a/DET fortyfive/ADJ degree/NOUN angle/NOUN",
+  "texts": {
+   "clean": "the man walked forward, forming a forty-five degree angle.",
+   "typo": "the man walked forward, forming a forty-fiive dgeree angle.",
+   "dropout": "the man forty-five",
+   "conflict": "the man walked forward, forming a forty-five degree angle, and at the same time the person is doing something with both their hands.",
+   "clean_rw": "The man walked forward, forming a forty-five degree angle.",
+   "typo_rw": "The man walked forward, forming a forty-five degree angle.",
+   "dropout_rw": "The man forty-five",
+   "conflict_rw": "The man walked forward, forming a forty-five degree angle, and at the same time the person is doing something with both their hands."
+  },
+  "conflict_partner": 14,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 14,
+  "motion_id": "010142",
+  "tokens": "a/DET person/NOUN is/AUX do/VERB something/PRON with/ADP both/CCONJ their/DET hand/NOUN",
+  "texts": {
+   "clean": "a person is doing something with both their hands.",
+   "typo": "a preson is ding something with btoh their hands.",
+   "dropout": "a person something both hands.",
+   "conflict": "a person is doing something with both their hands, and at the same time the person is warming up their wrists and ankles.",
+   "clean_rw": "A person is doing something with both their hands.",
+   "typo_rw": "A person is doing something with both their hands.",
+   "dropout_rw": "A person uses both hands to perform an action.",
+   "conflict_rw": "A person is doing something with both their hands, and at the same time the person is warming up their wrists and ankles."
+  },
+  "conflict_partner": 15,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 15,
+  "motion_id": "009843",
+  "tokens": "the/DET person/NOUN is/AUX warm/VERB up/ADP their/DET wrist/NOUN and/CCONJ ankle/NOUN",
+  "texts": {
+   "clean": "the person is warming up their wrists and ankles.",
+   "typo": "the person is warming up their wrissts and anles.",
+   "dropout": "the person their wrists",
+   "conflict": "the person is warming up their wrists and ankles, and at the same time the person dances rhythmically with their partner who leads the dance, and they execute a few spins.",
+   "clean_rw": "The person is warming up their wrists and ankles.",
+   "typo_rw": "The person is warming up their wrists and ankles.",
+   "dropout_rw": "the person their wrists",
+   "conflict_rw": "The person warms up their wrists and ankles while dancing rhythmically with their partner who leads the dance, and they execute a few spins."
+  },
+  "conflict_partner": 16,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 16,
+  "motion_id": "005471",
+  "tokens": "a/DET person/NOUN dance/VERB rhythmically/ADV with/ADP their/DET partner/NOUN who/PRON lead/VERB the/DET dance/NOUN and/CCONJ they/PRON execute/VERB a/DET few/ADJ spin/NOUN",
+  "texts": {
+   "clean": "a person dances rhythmically with their partner who leads the dance, and they execute a few spins.",
+   "typo": "a perspn dances rhythmically with their partner who leads the dance, and they execute a few spins.",
+   "dropout": "a person dances their who leads dance, a",
+   "conflict": "a person dances rhythmically with their partner who leads the dance, and they execute a few spins, and at the same time the person gets up from the floor, seems to be talking on the phone and starts to walk.",
+   "clean_rw": "A person dances rhythmically with their partner who leads the dance, and they execute a few spins.",
+   "typo_rw": "A person dances rhythmically with their partner who leads the dance, and they execute a few spins.",
+   "dropout_rw": "A person dances, leading the dance",
+   "conflict_rw": "A person dances rhythmically with their partner who leads the dance, and they execute a few spins, and at the same time the person gets up from the floor, seems to be talking on the phone and starts to walk."
+  },
+  "conflict_partner": 17,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 17,
+  "motion_id": "009283",
+  "tokens": "someone/PRON get/VERB up/ADV from/ADP the/DET floor/NOUN seem/VERB to/PART be/AUX talk/VERB on/ADP the/DET phone/NOUN and/CCONJ start/VERB to/PART walk/VERB",
+  "texts": {
+   "clean": "someone gets up from the floor, seems to be talking on the phone and starts to walk",
+   "typo": "someobe gts up from the flooor, seems to be tslking on the phone and starts to walk",
+   "dropout": "someone gets up from the to talking on the phone and",
+   "conflict": "someone gets up from the floor, seems to be talking on the phone and starts to walk, and at the same time the person raised the right hand, and moved it right and left direction and after raised both hands.",
+   "clean_rw": "Someone gets up from the floor, seems to be talking on the phone and starts to walk",
+   "typo_rw": "Someone gets up from the floor, seems to be talking on the phone, and starts to walk",
+   "dropout_rw": "Someone gets up from the table, talking on the phone",
+   "conflict_rw": "Someone gets up from the floor, seems to be talking on the phone and starts to walk, and at the same time the person raised the right hand, and moved it right and left direction and after raised both hands."
+  },
+  "conflict_partner": 18,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 18,
+  "motion_id": "007191",
+  "tokens": "a/DET person/NOUN raise/VERB the/DET right/ADJ hand/NOUN and/CCONJ move/VERB it/PRON right/ADV and/CCONJ left/VERB direction/NOUN and/CCONJ after/ADP raise/VERB both/DET hand/NOUN",
+  "texts": {
+   "clean": "a person raised the right hand, and moved it right and left direction and after raised both hands",
+   "typo": "a person raisde the rigt hand, and moved it rihgt and left directiion and after raiseed both hands",
+   "dropout": "a person and moved it direction after raised both",
+   "conflict": "a person raised the right hand, and moved it right and left direction and after raised both hands, and at the same time the person carefully looks behind them while backing up, then uses both hands to dip into a slight sitting motion.",
+   "clean_rw": "A person raised the right hand, moved it right and left, and then raised both hands",
+   "typo_rw": "A person raised the right hand, moved it right and left direction, and after raised both hands",
+   "dropout_rw": "A person raised both hands and then moved them in a direction",
+   "conflict_rw": "A person raised the right hand, moved it right and left, then raised both hands. While backing up, they carefully looked behind them and used both hands to dip into a slight sitting motion."
+  },
+  "conflict_partner": 19,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 19,
+  "motion_id": "002388",
+  "tokens": "someone/PRON carefully/ADV look/VERB behind/ADP them/PRON while/SCONJ back/VERB up/ADP then/ADV use/VERB both/DET hand/NOUN to/PART dip/VERB into/ADP a/DET slight/ADJ sitting/NOUN motion/NOUN",
+  "texts": {
+   "clean": "someone carefully looks behind them while backing up, then uses both hands to dip into a slight sitting motion.",
+   "typo": "soneone carefully looks behind them whhile backibg up, tjen uses boht hands to dip into a sligt sitting motion.",
+   "dropout": "someone carefully behind while up, uses to slight motion.",
+   "conflict": "someone carefully looks behind them while backing up, then uses both hands to dip into a slight sitting motion, and at the same time the person stands in place while flexing both biceps.",
+   "clean_rw": "Someone carefully looks behind them while backing up, then uses both hands to dip into a slight sitting motion.",
+   "typo_rw": "Someone carefully looks behind them while backing up, then uses both hands to dip into a slight sitting motion.",
+   "dropout_rw": "Someone carefully moves behind while up, using slight motion.",
+   "conflict_rw": "Someone carefully looks behind them while backing up, then uses both hands to dip into a slight sitting motion, and at the same time the person stands in place while flexing both biceps."
+  },
+  "conflict_partner": 20,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 20,
+  "motion_id": "003476",
+  "tokens": "a/DET person/NOUN stand/VERB in/ADP place/NOUN while/SCONJ flex/VERB both/DET bicep/NOUN",
+  "texts": {
+   "clean": "a person stands in place while flexing both biceps.",
+   "typo": "a pesron stannds in plae wile flexung both biceps.",
+   "dropout": "a person in place both biceps.",
+   "conflict": "a person stands in place while flexing both biceps, and at the same time the person steps backward slowly and carefully.",
+   "clean_rw": "A person stands in place while flexing both biceps.",
+   "typo_rw": "A person stands in place while flexing both biceps.",
+   "dropout_rw": "A person in place both biceps.",
+   "conflict_rw": "A person stands in place while flexing both biceps, and at the same time the person steps backward slowly and carefully."
+  },
+  "conflict_partner": 21,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 21,
+  "motion_id": "006759",
+  "tokens": "a/DET figure/NOUN step/VERB backward/ADV slowly/ADV and/CCONJ carefully/ADV",
+  "texts": {
+   "clean": "a figure steps backward slowly and carefully",
+   "typo": "a figure steps backkward slowly and carefully",
+   "dropout": "a figure slowly",
+   "conflict": "a figure steps backward slowly and carefully, and at the same time the person makes the sign of the cross three times with their right  hand.",
+   "clean_rw": "A figure steps backward slowly and carefully",
+   "typo_rw": "A figure steps backward slowly and carefully",
+   "dropout_rw": "a figure slowly",
+   "conflict_rw": "A figure steps backward slowly and carefully while making the sign of the cross three times with their right hand."
+  },
+  "conflict_partner": 22,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 22,
+  "motion_id": "013736",
+  "tokens": "the/DET person/NOUN make/VERB the/DET sign/NOUN of/ADP the/DET cross/NOUN three/NUM time/NOUN with/ADP their/DET right/ADJ hand/NOUN",
+  "texts": {
+   "clean": "the person makes the sign of the cross three times with their right  hand.",
+   "typo": "the person mkaes the sgin of the cross thhree tims wtih their right hamd.",
+   "dropout": "the person makes the sign of the cross three times with their right hand.",
+   "conflict": "the person makes the sign of the cross three times with their right  hand, and at the same time the person is stumbling around backwards and forwards.",
+   "clean_rw": "The person makes the sign of the cross three times with their right hand.",
+   "typo_rw": "The person makes the sign of the cross three times with their right hand.",
+   "dropout_rw": "The person makes the sign of the cross three times with their right hand.",
+   "conflict_rw": "The person makes the sign of the cross three times with their right hand, and at the same time the person is stumbling around backwards and forwards."
+  },
+  "conflict_partner": 23,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 23,
+  "motion_id": "007679",
+  "tokens": "the/DET guy/NOUN is/AUX stumble/VERB around/ADP backwards/ADV and/CCONJ forward/NOUN",
+  "texts": {
+   "clean": "the guy is stumbling around backwards and forwards.",
+   "typo": "the guy is stumbling around backwrds and forwards.",
+   "dropout": "the guy stumbling and",
+   "conflict": "the guy is stumbling around backwards and forwards, and at the same time the person uses the left arm to demonstrate throwing an object in front of them.",
+   "clean_rw": "The guy is stumbling around backwards and forwards.",
+   "typo_rw": "The guy is stumbling around backwards and forwards.",
+   "dropout_rw": "the guy stumbling and",
+   "conflict_rw": "The guy is stumbling around backwards and forwards, and at the same time the person uses the left arm to demonstrate throwing an object in front of them."
+  },
+  "conflict_partner": 24,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 24,
+  "motion_id": "000344",
+  "tokens": "a/DET person/NOUN use/VERB the/DET left/ADJ arm/NOUN to/PART demonstrate/VERB throw/VERB an/DET object/NOUN in/ADP front/NOUN of/ADP them/PRON",
+  "texts": {
+   "clean": "a person uses the left arm to demonstrate throwing an object in front of them",
+   "typo": "a person uses the let arm to demonstrate throwing an ojbect in front of tem",
+   "dropout": "a person the demonstrate object front",
+   "conflict": "a person uses the left arm to demonstrate throwing an object in front of them, and at the same time the person walks forward slowly, then jumps once.",
+   "clean_rw": "A person uses the left arm to demonstrate throwing an object in front of them",
+   "typo_rw": "A person uses the left arm to demonstrate throwing an object in front of them",
+   "dropout_rw": "A person demonstrates an object in front",
+   "conflict_rw": "A person uses the left arm to demonstrate throwing an object in front of them, while walking forward slowly, then jumps once."
+  },
+  "conflict_partner": 25,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 25,
+  "motion_id": "011210",
+  "tokens": "a/DET person/NOUN walk/VERB forward/ADV slowly/ADV then/ADV jump/VERB once/ADV",
+  "texts": {
+   "clean": "a person walks forward slowly, then jumps once.",
+   "typo": "a person walks forward slowly, tehn jumps once.",
+   "dropout": "a person walks forward slowly, jumps",
+   "conflict": "a person walks forward slowly, then jumps once, and at the same time the person steps backward cockily, swinging their arms.",
+   "clean_rw": "A person walks forward slowly, then jumps once.",
+   "typo_rw": "A person walks forward slowly, then jumps once.",
+   "dropout_rw": "A person walks forward slowly, then jumps",
+   "conflict_rw": "A person walks forward slowly, then jumps once, and at the same time the person steps backward cockily, swinging their arms."
+  },
+  "conflict_partner": 26,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 26,
+  "motion_id": "011972",
+  "tokens": "a/DET figure/NOUN step/VERB backward/ADV cockily/ADV swinge/VERB their/DET arm/NOUN",
+  "texts": {
+   "clean": "a figure steps backward cockily, swinging their arms",
+   "typo": "a figure steps backward cockily, swinging their arns",
+   "dropout": "a figure steps cockily, arms",
+   "conflict": "a figure steps backward cockily, swinging their arms, and at the same time the person this person stands stills and looks to be making a drink.",
+   "clean_rw": "A figure steps backward cockily, swinging their arms",
+   "typo_rw": "A figure steps backward cockily, swinging their arms",
+   "dropout_rw": "A figure steps cockily, arms",
+   "conflict_rw": "A figure steps backward cockily while swinging their arms, and at the same time, the person stands still and looks to be making a drink."
+  },
+  "conflict_partner": 27,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 27,
+  "motion_id": "004037",
+  "tokens": "this/DET person/NOUN stand/VERB still/NOUN and/CCONJ look/VERB to/PART be/AUX make/VERB a/DET drink/NOUN",
+  "texts": {
+   "clean": "this person stands stills and looks to be making a drink.",
+   "typo": "this person stands stills and loosk to be maknig a drink.",
+   "dropout": "this person stands to making",
+   "conflict": "this person stands stills and looks to be making a drink, and at the same time the person walks unbalanced as if they are on a tight rope.",
+   "clean_rw": "This person stands still and looks to be making a drink.",
+   "typo_rw": "This person stands still and looks to be making a drink.",
+   "dropout_rw": "this person stands to making",
+   "conflict_rw": "This person stands still and looks to be making a drink, while simultaneously walking unbalanced as if on a tight rope."
+  },
+  "conflict_partner": 28,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 28,
+  "motion_id": "000759",
+  "tokens": "a/DET person/NOUN walk/VERB unbalanced/ADJ as/SCONJ if/SCONJ they/PRON are/AUX on/ADP a/DET tight/ADJ rope/NOUN",
+  "texts": {
+   "clean": "a person walks unbalanced as if they are on a tight rope.",
+   "typo": "a persoon walks unbalnaced as if they are on a tight rope.",
+   "dropout": "a person walks rope.",
+   "conflict": "a person walks unbalanced as if they are on a tight rope, and at the same time the person is sitting with both hands together.",
+   "clean_rw": "A person walks unbalanced as if they are on a tight rope.",
+   "typo_rw": "A person walks unbalanced as if they are on a tight rope.",
+   "dropout_rw": "A person walks rope.",
+   "conflict_rw": "A person walks unbalanced as if on a tight rope while simultaneously sitting with both hands together."
+  },
+  "conflict_partner": 29,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 29,
+  "motion_id": "010895",
+  "tokens": "a/DET person/NOUN is/AUX sit/VERB with/ADP both/DET hand/NOUN together/ADV",
+  "texts": {
+   "clean": "a person is sitting with both hands together.",
+   "typo": "a pwrson is sitting wih both hands together.",
+   "dropout": "a person sitting hands",
+   "conflict": "a person is sitting with both hands together, and at the same time the person is throwing with a right hand.",
+   "clean_rw": "A person is sitting with both hands together.",
+   "typo_rw": "A person is sitting with both hands together.",
+   "dropout_rw": "A person sitting with hands",
+   "conflict_rw": "A person is sitting with both hands together, and at the same time the person is throwing with a right hand."
+  },
+  "conflict_partner": 30,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 30,
+  "motion_id": "012474",
+  "tokens": "the/DET person/NOUN is/AUX throw/VERB with/ADP a/DET right/ADJ hand/NOUN",
+  "texts": {
+   "clean": "the person is throwing with a right hand.",
+   "typo": "the person is thrwoing wirh a right hand.",
+   "dropout": "the person is right",
+   "conflict": "the person is throwing with a right hand, and at the same time the person watch forward and is leaning over some thing.",
+   "clean_rw": "The person is throwing with a right hand.",
+   "typo_rw": "The person is throwing with a right hand.",
+   "dropout_rw": "The person is right",
+   "conflict_rw": "The person is throwing with a right hand, and at the same time the person watches forward and is leaning over something."
+  },
+  "conflict_partner": 31,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 31,
+  "motion_id": "014272",
+  "tokens": "the/DET person/NOUN watch/VERB forward/ADV and/CCONJ is/AUX lean/VERB over/ADP some/DET thing/NOUN",
+  "texts": {
+   "clean": "the person watch forward and is leaning over some thing.",
+   "typo": "the person watxh forward and is leaning over spme thingg.",
+   "dropout": "the person watch forward and over some",
+   "conflict": "the person watch forward and is leaning over some thing, and at the same time the person waltzes back and forth with another person.",
+   "clean_rw": "The person watches forward and is leaning over something.",
+   "typo_rw": "The person watches forward and is leaning over some thingg.",
+   "dropout_rw": "the person watches forward and over some",
+   "conflict_rw": "The person watches forward and is leaning over something, and at the same time the person waltzes back and forth with another person."
+  },
+  "conflict_partner": 32,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 32,
+  "motion_id": "005790",
+  "tokens": "a/DET person/NOUN waltz/VERB back/ADV and/CCONJ forth/ADV with/ADP another/DET person/NOUN",
+  "texts": {
+   "clean": "a person waltzes back and forth with another person.",
+   "typo": "a persson watlzes back and fprth wtih another person.",
+   "dropout": "a person waltzes back forth with",
+   "conflict": "a person waltzes back and forth with another person, and at the same time the person takes steps to the left and to the right before standing in place.",
+   "clean_rw": "A person waltzes back and forth with another person.",
+   "typo_rw": "A person walks back and forth with another person.",
+   "dropout_rw": "A person waltzes back and forth",
+   "conflict_rw": "A person waltzes back and forth with another person, and at the same time the person takes steps to the left and to the right before standing in place."
+  },
+  "conflict_partner": 33,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 33,
+  "motion_id": "004695",
+  "tokens": "a/DET person/NOUN take/VERB step/NOUN to/ADP the/DET left/NOUN and/CCONJ to/ADP the/DET right/NOUN before/ADP stand/VERB in/ADP place/NOUN",
+  "texts": {
+   "clean": "a person takes steps to the left and to the right before standing in place",
+   "typo": "a person takes steps to the left and to the rigt before stannding in plaace",
+   "dropout": "a person to left to the right in place",
+   "conflict": "a person takes steps to the left and to the right before standing in place, and at the same time the person is bent head over toes jumping and throwing arms wildly.",
+   "clean_rw": "A person takes steps to the left and to the right before standing in place",
+   "typo_rw": "A person takes steps to the left and to the right before standing in place",
+   "dropout_rw": "A person steps to the left and then to the right in place",
+   "conflict_rw": "A person takes steps to the left and to the right before standing in place, while simultaneously bending head over toes, jumping, and throwing arms wildly."
+  },
+  "conflict_partner": 34,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 34,
+  "motion_id": "013253",
+  "tokens": "a/DET person/NOUN is/AUX bent/ADJ head/NOUN over/ADP toe/NOUN jump/VERB and/CCONJ throw/VERB arm/NOUN wildly/ADV",
+  "texts": {
+   "clean": "a person is bent head over toes jumping and throwing arms wildly.",
+   "typo": "a person is bent head over toes jumpinng and throwing ars wiildly.",
+   "dropout": "a person is bent head jumping wildly.",
+   "conflict": "a person is bent head over toes jumping and throwing arms wildly, and at the same time the person lowers his arms and places his hands on his knees.",
+   "clean_rw": "A person is bent head over toes, jumping and throwing arms wildly.",
+   "typo_rw": "A person is bent head over toes jumping and throwing arms wildly.",
+   "dropout_rw": "A person is bent head jumping wildly.",
+   "conflict_rw": "A person is bent head over toes jumping and throwing arms wildly, and at the same time the person lowers his arms and places his hands on his knees."
+  },
+  "conflict_partner": 35,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 35,
+  "motion_id": "011683",
+  "tokens": "a/DET man/NOUN lower/VERB his/DET arm/NOUN and/CCONJ place/VERB his/DET hand/NOUN on/ADP his/DET knee/NOUN",
+  "texts": {
+   "clean": "a man lowers his arms and places his hands on his knees.",
+   "typo": "a man lowers his arms and plaaces his hamds on his knees.",
+   "dropout": "a man lowers hands his knees.",
+   "conflict": "a man lowers his arms and places his hands on his knees, and at the same time the person walks and turns right.",
+   "clean_rw": "A man lowers his arms and places his hands on his knees.",
+   "typo_rw": "A man lowers his arms and places his hands on his knees.",
+   "dropout_rw": "A man lowers his hands to his knees.",
+   "conflict_rw": "A man lowers his arms and places his hands on his knees while walking and turning right."
+  },
+  "conflict_partner": 36,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 36,
+  "motion_id": "012741",
+  "tokens": "the/DET man/NOUN walk/VERB and/CCONJ turn/VERB right/ADJ",
+  "texts": {
+   "clean": "the man walks and turns right",
+   "typo": "the man wlks and turns rihgt",
+   "dropout": "the man walks right",
+   "conflict": "the man walks and turns right, and at the same time the person man runs left from the middle, then all the way right, then back left and stops at the middle.",
+   "clean_rw": "The man walks and turns right",
+   "typo_rw": "The man walks and turns right",
+   "dropout_rw": "The man walks right",
+   "conflict_rw": "The man walks and turns right, and at the same time the person man runs left from the middle, then all the way right, then back left and stops at the middle."
+  },
+  "conflict_partner": 39,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 37,
+  "motion_id": "004759",
+  "tokens": "a/DET person/NOUN is/AUX walk/VERB in/ADP a/DET stumbling/ADJ motion/NOUN and/CCONJ put/VERB up/ADP one/NUM of/ADP his/DET hand/NOUN",
+  "texts": {
+   "clean": "a person is walking in a stumbling motion and puts up one of his hands.",
+   "typo": "a person is wakling in a stumbling motion and puts up one of his hands.",
+   "dropout": "a person is stumbling motion puts one his",
+   "conflict": "a person is walking in a stumbling motion and puts up one of his hands, and at the same time the person man runs left from the middle, then all the way right, then back left and stops at the middle.",
+   "clean_rw": "A person walks in a stumbling motion and raises one of his hands.",
+   "typo_rw": "A person is walking in a stumbling motion and puts up one of his hands.",
+   "dropout_rw": "A person is stumbling motion puts one his",
+   "conflict_rw": "A person walks in a stumbling motion and puts up one of his hands, while simultaneously the person runs left from the middle, then all the way right, then back left and stops at the middle."
+  },
+  "conflict_partner": 39,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 38,
+  "motion_id": "011397",
+  "tokens": "a/DET man/NOUN walk/VERB clockwise/VERB in/ADP a/DET circle/NOUN",
+  "texts": {
+   "clean": "a man walks clockwise in a circle",
+   "typo": "a man wlaks clockwise in a circle",
+   "dropout": "a man walks circle",
+   "conflict": "a man walks clockwise in a circle, and at the same time the person man runs left from the middle, then all the way right, then back left and stops at the middle.",
+   "clean_rw": "A man walks clockwise in a circle",
+   "typo_rw": "A man walks clockwise in a circle",
+   "dropout_rw": "A man walks in a circle",
+   "conflict_rw": "A man walks clockwise in a circle, and at the same time the person man runs left from the middle, then all the way right, then back left and stops at the middle."
+  },
+  "conflict_partner": 39,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 39,
+  "motion_id": "014305",
+  "tokens": "man/NOUN run/VERB left/VERB from/ADP the/DET middle/NOUN then/ADV all/DET the/DET way/NOUN right/ADV then/ADV back/ADV left/ADV and/CCONJ stop/VERB at/ADP the/DET middle/NOUN",
+  "texts": {
+   "clean": "man runs left from the middle, then all the way right, then back left and stops at the middle",
+   "typo": "man runs left from the middle, then all the way right, theen back left and stpos at the middle",
+   "dropout": "man runs left the then the back at",
+   "conflict": "man runs left from the middle, then all the way right, then back left and stops at the middle, and at the same time the person is walking back and forth.",
+   "clean_rw": "Man runs left from the middle, then all the way right, then back left and stops at the middle",
+   "typo_rw": "Man runs left from the middle, then all the way right, then back left and stops at the middle",
+   "dropout_rw": "Man runs left, then the back at",
+   "conflict_rw": "A man runs left from the middle, then all the way right, then back left and stops at the middle, while walking back and forth."
+  },
+  "conflict_partner": 40,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 40,
+  "motion_id": "009332",
+  "tokens": "the/DET person/NOUN is/AUX walk/VERB back/ADV and/CCONJ forth/ADV",
+  "texts": {
+   "clean": "the person is walking back and forth.",
+   "typo": "the person is wallking back and forth.",
+   "dropout": "the person back forth.",
+   "conflict": "the person is walking back and forth, and at the same time the person is standing forward doing jumping jacks.",
+   "clean_rw": "The person is walking back and forth.",
+   "typo_rw": "The person is walking back and forth.",
+   "dropout_rw": "The person moves back and forth.",
+   "conflict_rw": "The person is walking back and forth while simultaneously standing forward doing jumping jacks."
+  },
+  "conflict_partner": 41,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 41,
+  "motion_id": "014109",
+  "tokens": "person/NOUN is/AUX stand/VERB forward/ADV do/VERB jump/VERB jack/NOUN",
+  "texts": {
+   "clean": "person is standing forward doing jumping jacks.",
+   "typo": "prson is stannding fowrard diing jmuping jaks.",
+   "dropout": "person is doing jumping jacks.",
+   "conflict": "person is standing forward doing jumping jacks, and at the same time the person walks several steps forward.",
+   "clean_rw": "Person is standing forward doing jumping jacks.",
+   "typo_rw": "Person is standing forward doing jumping jacks.",
+   "dropout_rw": "person is doing jumping jacks",
+   "conflict_rw": "Person is standing forward doing jumping jacks, and at the same time the person walks several steps forward."
+  },
+  "conflict_partner": 42,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 42,
+  "motion_id": "005232",
+  "tokens": "a/DET person/NOUN walk/VERB several/ADJ step/NOUN forward/ADV",
+  "texts": {
+   "clean": "a person walks several steps forward.",
+   "typo": "a person walks several stteps fotward.",
+   "dropout": "a person steps",
+   "conflict": "a person walks several steps forward, and at the same time the person is jogging and then gets down and walks like an ape and then gets back up and jogs again.",
+   "clean_rw": "A person walks several steps forward.",
+   "typo_rw": "A person walks several steps forward.",
+   "dropout_rw": "A person steps",
+   "conflict_rw": "A person walks several steps forward, then jogs, gets down and walks like an ape, gets back up, and jogs again."
+  },
+  "conflict_partner": 45,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 43,
+  "motion_id": "001603",
+  "tokens": "a/DET person/NOUN walk/VERB forward/ADV then/ADV upwards/ADV",
+  "texts": {
+   "clean": "a person walks forward then upwards.",
+   "typo": "a peson walks forward tgen upwards.",
+   "dropout": "a person forward then upwards.",
+   "conflict": "a person walks forward then upwards, and at the same time the person is jogging and then gets down and walks like an ape and then gets back up and jogs again.",
+   "clean_rw": "A person walks forward then upwards.",
+   "typo_rw": "A person walks forward then upwards.",
+   "dropout_rw": "A person moves forward then upwards.",
+   "conflict_rw": "A person walks forward then upwards, and at the same time the person is jogging and then gets down and walks like an ape and then gets back up and jogs again."
+  },
+  "conflict_partner": 45,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 44,
+  "motion_id": "004977",
+  "tokens": "a/DET person/NOUN is/AUX walk/VERB like/SCONJ a/DET mummy/NOUN",
+  "texts": {
+   "clean": "a person is walking like a mummy.",
+   "typo": "a preson is walking lie a mumm.y",
+   "dropout": "a person walking like mummy.",
+   "conflict": "a person is walking like a mummy, and at the same time the person is jogging and then gets down and walks like an ape and then gets back up and jogs again.",
+   "clean_rw": "A person walks like a mummy.",
+   "typo_rw": "A person is walking like a mummy",
+   "dropout_rw": "A person walks like a mummy.",
+   "conflict_rw": "A person walks like a mummy, then jogs, gets down and walks like an ape, gets back up, and jogs again."
+  },
+  "conflict_partner": 45,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 45,
+  "motion_id": "000824",
+  "tokens": "person/NOUN is/AUX jog/VERB and/CCONJ then/ADV get/VERB down/ADV and/CCONJ walk/VERB like/SCONJ an/DET ape/NOUN and/CCONJ then/ADV get/VERB back/ADV up/ADV and/CCONJ jog/VERB again/ADV",
+  "texts": {
+   "clean": "person is jogging and then gets down and walks like an ape and then gets back up and jogs again.",
+   "typo": "person is jogging and tehn gets down and walks lije an ape and thne gets back up and jos again.",
+   "dropout": "person is and down and an ape gets back jogs",
+   "conflict": "person is jogging and then gets down and walks like an ape and then gets back up and jogs again, and at the same time the person this person walks forward then bends to the left and suddenly steps back.",
+   "clean_rw": "Person is jogging, then gets down and walks like an ape, then gets back up and jogs again",
+   "typo_rw": "person is jogging and then gets down and walks like an ape and then gets back up and jogs again",
+   "dropout_rw": "Person is and down and an ape gets back jogs",
+   "conflict_rw": "Person is jogging, then gets down and walks like an ape, then gets back up and jogs again, while at the same time the person walks forward, bends to the left, and suddenly steps back"
+  },
+  "conflict_partner": 46,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 46,
+  "motion_id": "006477",
+  "tokens": "this/DET person/NOUN walk/VERB forward/ADV then/ADV bend/VERB to/ADP the/DET left/NOUN and/CCONJ suddenly/ADV step/VERB back/ADV",
+  "texts": {
+   "clean": "this person walks forward then bends to the left and suddenly steps back.",
+   "typo": "thus peeson wlaks forwward then bends to the leeft and suddenly steps baack.",
+   "dropout": "this person then bends the and suddenly back.",
+   "conflict": "this person walks forward then bends to the left and suddenly steps back, and at the same time the person stands on the ground ,walks anticlockwise and then stops.",
+   "clean_rw": "This person walks forward, then bends to the left, and suddenly steps back.",
+   "typo_rw": "This person walks forward, then bends to the left, and suddenly steps back.",
+   "dropout_rw": "This person then bends the back and suddenly straightens it.",
+   "conflict_rw": "This person walks forward, then bends to the left and suddenly steps back, and at the same time the person stands on the ground, walks anticlockwise, and then stops"
+  },
+  "conflict_partner": 47,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 47,
+  "motion_id": "007626",
+  "tokens": "a/DET man/NOUN stand/VERB on/ADP the/DET ground/NOUN walk/VERB anticlockwise/NOUN and/CCONJ then/ADV stop/VERB",
+  "texts": {
+   "clean": "a  man stands on the ground ,walks anticlockwise and then stops.",
+   "typo": "a man stands on the ground ,wlks aniclockwise and then stops.",
+   "dropout": "a man stands ground anticlockwise and stops.",
+   "conflict": "a  man stands on the ground ,walks anticlockwise and then stops, and at the same time the person is putting both hands to his face.",
+   "clean_rw": "A man stands on the ground, walks anticlockwise, and then stops.",
+   "typo_rw": "A man stands on the ground, walks counterclockwise, and then stops.",
+   "dropout_rw": "A man stands ground anticlockwise and stops.",
+   "conflict_rw": "A man stands on the ground, walks anticlockwise and then stops, and at the same time the person is putting both hands to his face."
+  },
+  "conflict_partner": 48,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 48,
+  "motion_id": "012355",
+  "tokens": "a/DET person/NOUN is/AUX put/VERB both/DET hand/NOUN to/ADP his/DET face/NOUN",
+  "texts": {
+   "clean": "a person is putting both hands to his face.",
+   "typo": "a person is putting both hands to his face.",
+   "dropout": "a person is hands",
+   "conflict": "a person is putting both hands to his face, and at the same time the person sits down to avoid pressure on their knees.",
+   "clean_rw": "A person puts both hands to his face.",
+   "typo_rw": "A person puts both hands to his face.",
+   "dropout_rw": "A person is hands",
+   "conflict_rw": "A person puts both hands to his face while simultaneously sitting down to avoid pressure on their knees."
+  },
+  "conflict_partner": 49,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 49,
+  "motion_id": "009171",
+  "tokens": "a/DET person/NOUN sit/VERB down/ADP to/PART avoid/VERB pressure/NOUN on/ADP their/DET knee/NOUN",
+  "texts": {
+   "clean": "a person sits down to avoid pressure on their knees.",
+   "typo": "a person stis down to avoid pressure on their knees.",
+   "dropout": "a person down to on their knees.",
+   "conflict": "a person sits down to avoid pressure on their knees, and at the same time the person is adjusting something on their head.",
+   "clean_rw": "A person sits down to avoid pressure on their knees.",
+   "typo_rw": "A person sits down to avoid pressure on their knees.",
+   "dropout_rw": "A person moves down to a position on their knees.",
+   "conflict_rw": "A person sits down to avoid pressure on their knees, and at the same time the person is adjusting something on their head."
+  },
+  "conflict_partner": 50,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 50,
+  "motion_id": "004960",
+  "tokens": "person/NOUN is/AUX adjust/VERB something/PRON on/ADP their/DET head/NOUN",
+  "texts": {
+   "clean": "person is adjusting something on their head",
+   "typo": "persno is adjusting something on their head",
+   "dropout": "person is adjusting on their head",
+   "conflict": "person is adjusting something on their head, and at the same time the person this person kicks with his right foot while standing.",
+   "clean_rw": "person is adjusting something on their head",
+   "typo_rw": "persno is adjusting something on their head",
+   "dropout_rw": "person is adjusting on their head",
+   "conflict_rw": "Person adjusts something on their head while kicking with their right foot while standing."
+  },
+  "conflict_partner": 51,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 51,
+  "motion_id": "010928",
+  "tokens": "this/DET person/NOUN kick/VERB with/ADP his/DET right/ADJ foot/NOUN while/SCONJ stand/VERB",
+  "texts": {
+   "clean": "this person kicks with his right foot while standing.",
+   "typo": "thiis person kicks wtih his rgiht foot while standing.",
+   "dropout": "this person kicks with his while standing.",
+   "conflict": "this person kicks with his right foot while standing, and at the same time the person stands up, walks clock-wise in a circle, then sits back down.",
+   "clean_rw": "This person kicks with his right foot while standing.",
+   "typo_rw": "This person kicks with his right foot while standing.",
+   "dropout_rw": "This person kicks with his left foot while standing.",
+   "conflict_rw": "This person kicks with his right foot while standing, and at the same time the person stands up, walks clockwise in a circle, then sits back down."
+  },
+  "conflict_partner": 52,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 52,
+  "motion_id": "000066",
+  "tokens": "a/DET man/NOUN stand/VERB up/ADP walk/VERB clockwise/NOUN in/ADP a/DET circle/NOUN then/ADV sit/VERB back/ADV down/ADV",
+  "texts": {
+   "clean": "a man stands up, walks clock-wise in a circle, then sits back down.",
+   "typo": "a man stands up, walks ckock-wise in a circle, then siits back down.",
+   "dropout": "a man stands walks clock-wise circle, sits back",
+   "conflict": "a man stands up, walks clock-wise in a circle, then sits back down, and at the same time the person sprints forward three steps stops then sprints forward again.",
+   "clean_rw": "A man stands up, walks clockwise in a circle, then sits back down.",
+   "typo_rw": "A man stands up, walks clockwise in a circle, then sits back down.",
+   "dropout_rw": "A man stands, walks clockwise in a circle, then sits back",
+   "conflict_rw": "A man stands up, walks clockwise in a circle, then sits back down, and at the same time the person sprints forward three steps, stops, then sprints forward again."
+  },
+  "conflict_partner": 53,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 53,
+  "motion_id": "001848",
+  "tokens": "person/NOUN sprint/VERB forward/ADV three/NUM step/NOUN stop/NOUN then/ADV sprint/VERB forward/ADV again/ADV",
+  "texts": {
+   "clean": "person sprints forward three steps stops then sprints forward again",
+   "typo": "persin sprints forward thrre stwps stoops thn sprints forward again",
+   "dropout": "person sprints then sprints forward again",
+   "conflict": "person sprints forward three steps stops then sprints forward again, and at the same time the person raises their left hand then their right then sets them down.",
+   "clean_rw": "Person sprints forward three steps, stops, then sprints forward again",
+   "typo_rw": "Persin sprints forward three steps, stoops, then sprints forward again",
+   "dropout_rw": "Person sprints then sprints forward again",
+   "conflict_rw": "Person sprints forward three steps, stops, then sprints forward again, and at the same time raises their left hand, then their right hand, then sets them down."
+  },
+  "conflict_partner": 54,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 54,
+  "motion_id": "010495",
+  "tokens": "a/DET person/NOUN raise/VERB their/DET left/ADJ hand/NOUN then/ADV their/DET right/NOUN then/ADV set/VERB them/PRON down/ADP",
+  "texts": {
+   "clean": "a person raises their left hand then their right then sets them down.",
+   "typo": "a person raiss their left hand tehn their right then sets them down.",
+   "dropout": "a person raises their left their then down.",
+   "conflict": "a person raises their left hand then their right then sets them down, and at the same time the person walking and changing their path to the left.",
+   "clean_rw": "A person raises their left hand, then raises their right hand, then sets both hands down.",
+   "typo_rw": "A person raises their left hand, then their right hand, then sets them down.",
+   "dropout_rw": "A person raises their left hand then lowers it down.",
+   "conflict_rw": "A person raises their left hand, then their right hand, then sets them down, while walking and changing their path to the left."
+  },
+  "conflict_partner": 55,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 55,
+  "motion_id": "003814",
+  "tokens": "a/DET person/NOUN walk/VERB and/CCONJ change/VERB their/DET path/NOUN to/ADP the/DET left/NOUN",
+  "texts": {
+   "clean": "a person walking and changing their path to the left",
+   "typo": "a persn walking and changing their parh to the left",
+   "dropout": "a person walking changing their path the left",
+   "conflict": "a person walking and changing their path to the left, and at the same time the person takes step forward with right leg before kicking out with left foot, swinging left arm simultaneously.",
+   "clean_rw": "A person walks and changes their path to the left",
+   "typo_rw": "A person walking and changing their path to the left",
+   "dropout_rw": "A person walking and changing their path to the left",
+   "conflict_rw": "A person walks and changes their path to the left, takes a step forward with the right leg, then kicks out with the left foot while swinging the left arm simultaneously."
+  },
+  "conflict_partner": 56,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 56,
+  "motion_id": "014536",
+  "tokens": "person/NOUN take/VERB step/NOUN forward/ADV with/ADP right/ADJ leg/NOUN before/ADP kick/VERB out/ADP with/ADP left/ADJ foot/NOUN swinge/VERB left/ADJ arm/NOUN simultaneously/ADV",
+  "texts": {
+   "clean": "person takes step forward with right leg before kicking out with left foot, swinging left arm simultaneously.",
+   "typo": "person taakes step frward wtih riht leg before kicking out with lrft fooot, swinhing left arm simultaneously.",
+   "dropout": "person takes step forward with before kicking left arm",
+   "conflict": "person takes step forward with right leg before kicking out with left foot, swinging left arm simultaneously, and at the same time the person slowly walks forward five steps.",
+   "clean_rw": "Person takes a step forward with the right leg before kicking out with the left foot, swinging the left arm simultaneously.",
+   "typo_rw": "Person takes a step forward with right leg before kicking out with left foot, swinging left arm simultaneously",
+   "dropout_rw": "person takes step forward with before kicking left arm",
+   "conflict_rw": "Person takes a step forward with the right leg, then kicks out with the left foot while swinging the left arm simultaneously, and at the same time slowly walks forward five steps."
+  },
+  "conflict_partner": 57,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 57,
+  "motion_id": "012870",
+  "tokens": "a/DET person/NOUN slowly/ADV walk/VERB forward/ADV five/NUM step/NOUN",
+  "texts": {
+   "clean": "a person slowly walks forward five steps.",
+   "typo": "a peerson slowly wakls forawrd fuve step.s",
+   "dropout": "a person steps.",
+   "conflict": "a person slowly walks forward five steps, and at the same time the person a oersib grabs something from the right, waves it to the left and places it back.",
+   "clean_rw": "A person slowly walks forward five steps.",
+   "typo_rw": "A person slowly walks forward five steps",
+   "dropout_rw": "A person steps.",
+   "conflict_rw": "A person slowly walks forward five steps, and at the same time the person raises their right hand, grabs something from the right, waves it to the left and places it back."
+  },
+  "conflict_partner": 58,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 58,
+  "motion_id": "008144",
+  "tokens": "a/DET oersib/PROPN grab/VERB something/PRON from/ADP the/DET right/NOUN wave/VERB it/PRON to/ADP the/DET left/NOUN and/CCONJ place/VERB it/PRON back/ADV",
+  "texts": {
+   "clean": "a oersib grabs something from the right, waves it to the left and places it back",
+   "typo": "a oesib grabs somethinng from the right, waves it to the left and places it back",
+   "dropout": "a oersib grabs from the waves the left places back",
+   "conflict": "a oersib grabs something from the right, waves it to the left and places it back, and at the same time the person walks forward, turns around, and starts to turn around again.",
+   "clean_rw": "A oersib grabs something from the right, waves it to the left and places it back",
+   "typo_rw": "A oesib grabs something from the right, waves it to the left and places it back",
+   "dropout_rw": "A oersib grabs from the waves the left places back",
+   "conflict_rw": "A person grabs something from the right, waves it to the left and places it back, while walking forward, turning around, and starting to turn around again."
+  },
+  "conflict_partner": 59,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 59,
+  "motion_id": "004428",
+  "tokens": "a/DET man/NOUN walk/VERB forward/ADV turn/VERB around/ADV and/CCONJ start/VERB to/PART turn/VERB around/ADP again/ADV",
+  "texts": {
+   "clean": "a man walks forward, turns around, and starts to turn around again.",
+   "typo": "a man walks forwars, turnns around, and starts to turn atound again.",
+   "dropout": "a man walks turns around, to again.",
+   "conflict": "a man walks forward, turns around, and starts to turn around again, and at the same time the person looks around on the ground for something.",
+   "clean_rw": "A man walks forward, turns around, and starts to turn around again.",
+   "typo_rw": "A man walks forward, turns around, and starts to turn around again.",
+   "dropout_rw": "A man walks, turns around, and walks again.",
+   "conflict_rw": "A man walks forward, turns around, and starts to turn around again, while looking around on the ground for something."
+  },
+  "conflict_partner": 62,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 60,
+  "motion_id": "013579",
+  "tokens": "a/DET person/NOUN walk/VERB forward/ADV to/ADP the/DET left/NOUN then/ADV take/VERB several/ADJ step/NOUN backwards/ADV stumble/NOUN and/CCONJ step/NOUN to/ADP the/DET left/NOUN",
+  "texts": {
+   "clean": "a person walks forward to the left, then takes several steps backwards, stumbles and steps to the left.",
+   "typo": "a preson walls forward to the left, then takes several steps backwards, stumbles and steps to the left.",
+   "dropout": "a person forward to the left, stumbles and steps to the left.",
+   "conflict": "a person walks forward to the left, then takes several steps backwards, stumbles and steps to the left, and at the same time the person looks around on the ground for something.",
+   "clean_rw": "A person walks forward to the left, then takes several steps backwards, stumbles and steps to the left.",
+   "typo_rw": "A person walks forward to the left, then takes several steps backwards, stumbles and steps to the left.",
+   "dropout_rw": "A person moves forward to the left, stumbles, and steps to the left.",
+   "conflict_rw": "A person walks forward to the left, then takes several steps backwards, stumbles and steps to the left, and at the same time looks around on the ground for something."
+  },
+  "conflict_partner": 62,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 61,
+  "motion_id": "000307",
+  "tokens": "a/DET person/NOUN walk/VERB down/ADP the/DET stair/NOUN briskly/ADV",
+  "texts": {
+   "clean": "a person walks down the stairs briskly.",
+   "typo": "a person walks doqn the stairs brislly.",
+   "dropout": "a person walks briskly.",
+   "conflict": "a person walks down the stairs briskly, and at the same time the person looks around on the ground for something.",
+   "clean_rw": "A person walks down the stairs briskly.",
+   "typo_rw": "A person walks down the stairs briskly.",
+   "dropout_rw": "A person walks briskly.",
+   "conflict_rw": "A person walks down the stairs briskly and simultaneously looks around on the ground for something."
+  },
+  "conflict_partner": 62,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 62,
+  "motion_id": "010150",
+  "tokens": "the/DET man/NOUN look/VERB around/ADP on/ADP the/DET ground/NOUN for/ADP something/PRON",
+  "texts": {
+   "clean": "the man looks around on the ground for something.",
+   "typo": "the man looks around on the ground for something.",
+   "dropout": "the man the ground",
+   "conflict": "the man looks around on the ground for something, and at the same time the person holds roght leg up by the knee woth both hands and extends leg.",
+   "clean_rw": "The man looks around on the ground for something.",
+   "typo_rw": "The man looks around on the ground for something.",
+   "dropout_rw": "The man hits the ground",
+   "conflict_rw": "The man looks around on the ground for something, and at the same time the person holds right leg up by the knee with both hands and extends leg."
+  },
+  "conflict_partner": 63,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 63,
+  "motion_id": "008704",
+  "tokens": "person/NOUN hold/VERB roght/NOUN leg/NOUN up/ADP by/ADP the/DET knee/NOUN woth/INTJ both/DET hand/NOUN and/CCONJ extend/VERB leg/NOUN",
+  "texts": {
+   "clean": "person holds roght leg up by the knee woth both hands and extends leg.",
+   "typo": "persoon holds roght leg up by the knee woth both hands and extends leg.",
+   "dropout": "person holds roght leg up by knee and extends",
+   "conflict": "person holds roght leg up by the knee woth both hands and extends leg, and at the same time the person a oersin grabbed something with left hand, and did something with right hand.",
+   "clean_rw": "Person holds right leg up by the knee with both hands and extends leg.",
+   "typo_rw": "Person holds right leg up by the knee with both hands and extends the leg.",
+   "dropout_rw": "person holds right leg up by knee and extends",
+   "conflict_rw": "Person holds right leg up by the knee with both hands and extends leg, and at the same time the person a person grabbed something with left hand, and did something with right hand."
+  },
+  "conflict_partner": 64,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 64,
+  "motion_id": "013601",
+  "tokens": "a/DET oersin/NOUN grab/VERB something/PRON with/ADP left/ADJ hand/NOUN and/CCONJ did/AUX something/PRON with/ADP right/ADJ hand/NOUN",
+  "texts": {
+   "clean": "a oersin grabbed something with left hand, and did something with right hand",
+   "typo": "a orsin grabbed something wiht left hand, and did something with right hand",
+   "dropout": "a oersin grabbed with left and did hand",
+   "conflict": "a oersin grabbed something with left hand, and did something with right hand, and at the same time the person sits on the ledge of something then gets off and walks away.",
+   "clean_rw": "A person grabbed something with the left hand and did something with the right hand",
+   "typo_rw": "A orsin grabbed something with left hand, and did something with right hand",
+   "dropout_rw": "A person grabbed with left and did hand",
+   "conflict_rw": "A person grabbed something with the left hand, did something with the right hand, and at the same time sat on the ledge of something, then got off and walked away."
+  },
+  "conflict_partner": 65,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 65,
+  "motion_id": "011471",
+  "tokens": "a/DET person/NOUN sit/VERB on/ADP the/DET ledge/NOUN of/ADP something/PRON then/ADV get/VERB off/ADV and/CCONJ walk/VERB away/ADV",
+  "texts": {
+   "clean": "a person sits on the ledge of something then gets off and walks away.",
+   "typo": "a person sist on the lege of something then gets off and waks aeay.",
+   "dropout": "a person on the ledge of something then and away.",
+   "conflict": "a person sits on the ledge of something then gets off and walks away, and at the same time the person crawls forward on his stomach.",
+   "clean_rw": "A person sits on the ledge of something, then gets off and walks away.",
+   "typo_rw": "A person sits on the leg of something, then gets off and walks away.",
+   "dropout_rw": "A person is on the ledge of something then moves away.",
+   "conflict_rw": "A person sits on the ledge of something, then gets off and walks away, while simultaneously crawling forward on his stomach."
+  },
+  "conflict_partner": 66,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 66,
+  "motion_id": "009349",
+  "tokens": "a/DET man/NOUN crawl/VERB forward/ADV on/ADP his/DET stomach/NOUN",
+  "texts": {
+   "clean": "a man crawls forward on his stomach.",
+   "typo": "a man crawls forward on his stomacj.",
+   "dropout": "a man crawls his",
+   "conflict": "a man crawls forward on his stomach, and at the same time the person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door.",
+   "clean_rw": "A man crawls forward on his stomach.",
+   "typo_rw": "A man crawls forward on his stomach.",
+   "dropout_rw": "a man crawls his",
+   "conflict_rw": "A man crawls forward on his stomach, and at the same time the person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door."
+  },
+  "conflict_partner": 67,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 67,
+  "motion_id": "006888",
+  "tokens": "a/DET person/NOUN take/VERB step/NOUN backwards/ADV walk/VERB forward/ADV open/VERB a/DET door/NOUN walk/VERB in/ADP a/DET counterclockwise/ADJ circle/NOUN and/CCONJ return/NOUN to/ADP the/DET door/NOUN",
+  "texts": {
+   "clean": "a person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door.",
+   "typo": "a person tskes steps backwards, walks foreard, opens a door, walks in a conuterclockwise circe and retruns to the door.",
+   "dropout": "a person takes forward, opens a door, a and the",
+   "conflict": "a person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door, and at the same time the person walking in a diagonal direction.",
+   "clean_rw": "A person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door.",
+   "typo_rw": "A person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door.",
+   "dropout_rw": "A person takes forward, opens a door, and the",
+   "conflict_rw": "A person takes steps backwards, walks forward, opens a door, walks in a counterclockwise circle and returns to the door, and at the same time the person walks in a diagonal direction."
+  },
+  "conflict_partner": 68,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 68,
+  "motion_id": "009717",
+  "tokens": "a/DET person/NOUN walk/VERB in/ADP a/DET diagonal/ADJ direction/NOUN",
+  "texts": {
+   "clean": "a person walking in a diagonal direction",
+   "typo": "a person waking in a duagonal direction",
+   "dropout": "a person diagonal direction",
+   "conflict": "a person walking in a diagonal direction, and at the same time the person lifts object with two hands and throws with right hand.",
+   "clean_rw": "A person walks in a diagonal direction",
+   "typo_rw": "A person waking in a diagonal direction",
+   "dropout_rw": "A person moves in a diagonal direction",
+   "conflict_rw": "A person walks diagonally while lifting an object with both hands and throws it with the right hand."
+  },
+  "conflict_partner": 69,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 69,
+  "motion_id": "001083",
+  "tokens": "a/DET person/NOUN lift/VERB object/NOUN with/ADP two/NUM hand/NOUN and/CCONJ throw/NOUN with/ADP right/ADJ hand/NOUN",
+  "texts": {
+   "clean": "a person lifts object with two hands and throws with right hand.",
+   "typo": "a person lifts object with two hnds and thorws with rigght hand.",
+   "dropout": "a person with two throws right hand.",
+   "conflict": "a person lifts object with two hands and throws with right hand, and at the same time the person walks in a curve to the right.",
+   "clean_rw": "A person lifts an object with both hands and throws it with the right hand.",
+   "typo_rw": "A person lifts an object with both hands and throws it with the right hand.",
+   "dropout_rw": "A person performs two throws with the right hand.",
+   "conflict_rw": "A person lifts an object with both hands and throws it with the right hand while simultaneously walking in a curve to the right."
+  },
+  "conflict_partner": 70,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 70,
+  "motion_id": "010496",
+  "tokens": "a/DET person/NOUN walk/VERB in/ADP a/DET curve/NOUN to/ADP the/DET right/NOUN",
+  "texts": {
+   "clean": "a person walks in a curve to the right.",
+   "typo": "a persn walks in a curbe to the right.",
+   "dropout": "a person in a curve to the right.",
+   "conflict": "a person walks in a curve to the right, and at the same time the person carefully tip toes across a path.",
+   "clean_rw": "A person walks in a curve to the right.",
+   "typo_rw": "A person walks in a curve to the right.",
+   "dropout_rw": "A person curves to the right.",
+   "conflict_rw": "A person walks in a curve to the right while carefully tip toes across a path"
+  },
+  "conflict_partner": 71,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 71,
+  "motion_id": "011834",
+  "tokens": "a/DET figure/NOUN carefully/ADV tip/VERB toe/NOUN across/ADP a/DET path/NOUN",
+  "texts": {
+   "clean": "a figure carefully tip toes across a path",
+   "typo": "a figure carefully tip toes acrss a path",
+   "dropout": "a figure carefully tip a",
+   "conflict": "a figure carefully tip toes across a path, and at the same time the person a character quickly walks forward in a diagonal motion then turns around and walks back to where they started.",
+   "clean_rw": "A figure carefully tip toes across a path",
+   "typo_rw": "A figure carefully tip toes across a path",
+   "dropout_rw": "a figure carefully tip a",
+   "conflict_rw": "A figure carefully tip toes across a path, and at the same time the person a character quickly walks forward in a diagonal motion then turns around and walks back to where they started."
+  },
+  "conflict_partner": 72,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 72,
+  "motion_id": "004008",
+  "tokens": "a/DET character/NOUN quickly/ADV walk/VERB forward/ADV in/ADP a/DET diagonal/ADJ motion/NOUN then/ADV turn/VERB around/ADV and/CCONJ walk/VERB back/ADV to/ADP where/ADV they/PRON start/VERB",
+  "texts": {
+   "clean": "a character quickly walks forward in a diagonal motion then turns around and walks back to where they started.",
+   "typo": "a charactrr quickly wlks forward in a diagonal motion theen turns around and walks back to were they started.",
+   "dropout": "a character quickly forward a diagonal around back they",
+   "conflict": "a character quickly walks forward in a diagonal motion then turns around and walks back to where they started, and at the same time the person kicks left legs back and forth.",
+   "clean_rw": "A character quickly walks forward in a diagonal motion, then turns around and walks back to where they started.",
+   "typo_rw": "A character quickly walks forward in a diagonal motion, then turns around and walks back to where they started.",
+   "dropout_rw": "A character quickly moves forward in a diagonal direction around their back",
+   "conflict_rw": "A character quickly walks forward in a diagonal motion, then turns around and walks back to where they started, while kicking their left legs back and forth."
+  },
+  "conflict_partner": 73,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 73,
+  "motion_id": "003149",
+  "tokens": "person/NOUN kick/VERB left/VERB leg/NOUN back/ADV and/CCONJ forth/ADV",
+  "texts": {
+   "clean": "person kicks left legs back and forth",
+   "typo": "person kicks left lgs back and forth",
+   "dropout": "person kicks left and",
+   "conflict": "person kicks left legs back and forth, and at the same time the person acting like a tiger.",
+   "clean_rw": "person kicks left legs back and forth",
+   "typo_rw": "person kicks left leg back and forth",
+   "dropout_rw": "person kicks left",
+   "conflict_rw": "Person kicks left legs back and forth, and at the same time the person acts like a tiger"
+  },
+  "conflict_partner": 74,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 74,
+  "motion_id": "003771",
+  "tokens": "a/DET person/NOUN act/VERB like/SCONJ a/DET tiger/NOUN",
+  "texts": {
+   "clean": "a person acting like a tiger",
+   "typo": "a person actign like a tiegr",
+   "dropout": "a person acting a",
+   "conflict": "a person acting like a tiger, and at the same time the person walks forward in a zig zag pattern, stepping over something along the way.",
+   "clean_rw": "A person acts like a tiger",
+   "typo_rw": "A person acting like a tiegr",
+   "dropout_rw": "a person acting a",
+   "conflict_rw": "A person acts like a tiger while walking forward in a zigzag pattern, stepping over something along the way."
+  },
+  "conflict_partner": 75,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 75,
+  "motion_id": "008282",
+  "tokens": "a/DET figure/NOUN walk/VERB forward/ADV in/ADP a/DET zig/X zag/X pattern/NOUN step/VERB over/ADP something/PRON along/ADP the/DET way/NOUN",
+  "texts": {
+   "clean": "a figure walks forward in a zig zag pattern, stepping over something along the way",
+   "typo": "a fugure walks forward in a zig zag pattern, steppnig ovver something along the way",
+   "dropout": "a figure a zig zag over",
+   "conflict": "a figure walks forward in a zig zag pattern, stepping over something along the way, and at the same time the person jumps once and then wobbles a little while moving legs apart.",
+   "clean_rw": "A figure walks forward in a zig zag pattern, stepping over something along the way",
+   "typo_rw": "A figure walks forward in a zigzag pattern, stepping over something along the way",
+   "dropout_rw": "A figure moves in a zig zag pattern",
+   "conflict_rw": "A figure walks forward in a zig zag pattern, stepping over something along the way, and at the same time the person jumps once and then wobbles a little while moving legs apart."
+  },
+  "conflict_partner": 76,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 76,
+  "motion_id": "001193",
+  "tokens": "a/DET man/NOUN jump/VERB once/ADV and/CCONJ then/ADV wobble/VERB a/DET little/ADJ while/SCONJ move/VERB leg/NOUN apart/ADV",
+  "texts": {
+   "clean": "a man jumps once and then wobbles a little while moving legs apart.",
+   "typo": "a man jumps once and then wobbles a little while moving legs apart.",
+   "dropout": "a man jumps then little apart.",
+   "conflict": "a man jumps once and then wobbles a little while moving legs apart, and at the same time the person strolls forward towards the right.",
+   "clean_rw": "A man jumps once and then wobbles a little while moving legs apart.",
+   "typo_rw": "A man jumps once and then wobbles a little while moving legs apart.",
+   "dropout_rw": "A man jumps then moves little apart.",
+   "conflict_rw": "A man jumps once and then wobbles a little while moving legs apart, and at the same time the person strolls forward towards the right."
+  },
+  "conflict_partner": 77,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 77,
+  "motion_id": "010046",
+  "tokens": "a/DET person/NOUN stroll/VERB forward/ADV towards/ADP the/DET right/NOUN",
+  "texts": {
+   "clean": "a person strolls forward towards the right",
+   "typo": "a person srolls forward towards the right",
+   "dropout": "a person forward towards",
+   "conflict": "a person strolls forward towards the right, and at the same time the person lobs tennis balls with their right arm.",
+   "clean_rw": "A person strolls forward towards the right",
+   "typo_rw": "A person rolls forward towards the right",
+   "dropout_rw": "A person moves forward towards",
+   "conflict_rw": "A person strolls forward towards the right while lobs tennis balls with their right arm."
+  },
+  "conflict_partner": 78,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 78,
+  "motion_id": "003191",
+  "tokens": "a/DET person/NOUN lobs/ADJ tennis/NOUN ball/NOUN with/ADP their/DET right/ADJ arm/NOUN",
+  "texts": {
+   "clean": "a person lobs tennis balls with their right arm.",
+   "typo": "a persin lobs tnnis balls with teir right arm.",
+   "dropout": "a person lobs tennis balls with their right arm.",
+   "conflict": "a person lobs tennis balls with their right arm, and at the same time the person a blind folded person walks around.",
+   "clean_rw": "A person lobs tennis balls with their right arm.",
+   "typo_rw": "A person lobs tennis balls with their right arm.",
+   "dropout_rw": "A person lobs tennis balls with their right arm.",
+   "conflict_rw": "A person lobs tennis balls with their right arm, and at the same time, the person walks around a blindfolded individual."
+  },
+  "conflict_partner": 79,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 79,
+  "motion_id": "014222",
+  "tokens": "a/DET blind/ADJ fold/VERB person/NOUN walk/VERB around/ADV",
+  "texts": {
+   "clean": "a blind folded person walks around.",
+   "typo": "a blind folded person walks aronud.",
+   "dropout": "a blind folded walks around.",
+   "conflict": "a blind folded person walks around, and at the same time the person grab with hands something and carries over to the other place.",
+   "clean_rw": "A blind folded person walks around.",
+   "typo_rw": "A blind folded person walks around.",
+   "dropout_rw": "A blind folded walks around.",
+   "conflict_rw": "A blindfolded person walks around, and at the same time grabs with hands something and carries it over to the other place."
+  },
+  "conflict_partner": 80,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 80,
+  "motion_id": "002931",
+  "tokens": "a/DET person/NOUN grab/VERB with/ADP hand/NOUN something/PRON and/CCONJ carry/VERB over/ADP to/ADP the/DET other/ADJ place/NOUN",
+  "texts": {
+   "clean": "a person grab with hands something and carries over to the other place",
+   "typo": "a person gab with hansd somethung and carries ovre to the other place",
+   "dropout": "a person with hands carries over",
+   "conflict": "a person grab with hands something and carries over to the other place, and at the same time the person sits down than brushes off knees.",
+   "clean_rw": "A person grabs something with their hands and carries it to the other place",
+   "typo_rw": "A person grabs with hands something and carries it over to the other place",
+   "dropout_rw": "A person with hands carries over",
+   "conflict_rw": "A person grabs something with their hands and carries it to another place, while simultaneously sitting down and brushing off their knees."
+  },
+  "conflict_partner": 81,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 81,
+  "motion_id": "007556",
+  "tokens": "sit/VERB down/ADP than/SCONJ brush/NOUN off/ADP knee/NOUN",
+  "texts": {
+   "clean": "sits down than brushes off knees",
+   "typo": "sits down than brushes off knees",
+   "dropout": "sits down than brushes knees",
+   "conflict": "sits down than brushes off knees, and at the same time the person is crouched down and walking around sneakily.",
+   "clean_rw": "sits down then brushes off knees",
+   "typo_rw": "sits down then brushes off knees",
+   "dropout_rw": "sits down then brushes knees",
+   "conflict_rw": "sits down then brushes off knees, and at the same time the person is crouched down and walking around sneakily"
+  },
+  "conflict_partner": 82,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 82,
+  "motion_id": "006304",
+  "tokens": "a/DET person/NOUN is/AUX crouch/VERB down/ADP and/CCONJ walk/VERB around/ADP sneakily/ADV",
+  "texts": {
+   "clean": "a person is crouched down and walking around sneakily.",
+   "typo": "a person is crouched down and walking arund snneakily.",
+   "dropout": "a person is down around",
+   "conflict": "a person is crouched down and walking around sneakily, and at the same time the person walks up some stairs, turns around, and walks back down them.",
+   "clean_rw": "A person is crouched down and walking around sneakily.",
+   "typo_rw": "A person is crouched down and walking around sneakily.",
+   "dropout_rw": "A person is down around",
+   "conflict_rw": "A person is crouched down and walking around sneakily, walks up some stairs, turns around, and walks back down them."
+  },
+  "conflict_partner": 83,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 83,
+  "motion_id": "M011997",
+  "tokens": "a/DET person/NOUN walk/VERB up/ADP some/DET stair/NOUN turn/VERB around/ADV and/CCONJ walk/VERB back/ADV down/ADP them/PRON",
+  "texts": {
+   "clean": "a person walks up some stairs, turns around, and walks back down them.",
+   "typo": "a person wslks up some stairs, turns arround, and walks bavk diwn them.",
+   "dropout": "a person some them.",
+   "conflict": "a person walks up some stairs, turns around, and walks back down them, and at the same time the person raises their arms high above their head.",
+   "clean_rw": "A person walks up some stairs, turns around, and walks back down them.",
+   "typo_rw": "A person walks up some stairs, turns around, and walks back down them.",
+   "dropout_rw": "A person some them.",
+   "conflict_rw": "A person walks up some stairs, turns around, and walks back down them, while raising their arms high above their head."
+  },
+  "conflict_partner": 84,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 84,
+  "motion_id": "M003245",
+  "tokens": "a/DET person/NOUN raise/VERB their/DET arm/NOUN high/ADV above/ADP their/DET head/NOUN",
+  "texts": {
+   "clean": "a person raises their arms high above their head.",
+   "typo": "a person raises their aems hiigh above their had.",
+   "dropout": "a person their head.",
+   "conflict": "a person raises their arms high above their head, and at the same time the person is walking in us and circles.",
+   "clean_rw": "A person raises their arms high above their head.",
+   "typo_rw": "A person raises their arms high above their head.",
+   "dropout_rw": "A person moves their head.",
+   "conflict_rw": "A person raises their arms high above their head while walking in a circle"
+  },
+  "conflict_partner": 85,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 85,
+  "motion_id": "M002104",
+  "tokens": "person/NOUN is/AUX walk/VERB in/ADP us/PRON and/CCONJ circle/NOUN",
+  "texts": {
+   "clean": "person is walking in us and circles.",
+   "typo": "person is walkng in us and ciircles.",
+   "dropout": "person is in us and",
+   "conflict": "person is walking in us and circles, and at the same time the person was laying down on their back.",
+   "clean_rw": "person is walking in us and circles",
+   "typo_rw": "Person is walking in us and circles.",
+   "dropout_rw": "person is in us and",
+   "conflict_rw": "Person is walking in us and circles, and at the same time the person was laying down on their back."
+  },
+  "conflict_partner": 86,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 86,
+  "motion_id": "M004366",
+  "tokens": "the/DET person/NOUN was/AUX lay/VERB down/ADP on/ADP their/DET back/NOUN",
+  "texts": {
+   "clean": "the person was laying down on their back.",
+   "typo": "the perrson was lating down on thier back.",
+   "dropout": "the person was down their",
+   "conflict": "the person was laying down on their back, and at the same time the person down on hands and knees stands up.",
+   "clean_rw": "The person was laying down on their back.",
+   "typo_rw": "The person was lying down on their back.",
+   "dropout_rw": "the person was down their",
+   "conflict_rw": "The person was laying down on their back, and at the same time the person on hands and knees stands up."
+  },
+  "conflict_partner": 87,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 87,
+  "motion_id": "M014295",
+  "tokens": "person/NOUN down/ADP on/ADP hand/NOUN and/CCONJ knee/NOUN stand/VERB up/ADP",
+  "texts": {
+   "clean": "person down on hands and knees stands up",
+   "typo": "person down on hands and knees stands up",
+   "dropout": "person down on and knees stands up",
+   "conflict": "person down on hands and knees stands up, and at the same time the person lunges forward bending their right knee and elbow.",
+   "clean_rw": "Person down on hands and knees stands up",
+   "typo_rw": "Person down on hands and knees stands up",
+   "dropout_rw": "Person goes down on their knees then stands up",
+   "conflict_rw": "Person down on hands and knees stands up, and at the same time the person lunges forward bending their right knee and elbow"
+  },
+  "conflict_partner": 88,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 88,
+  "motion_id": "M002718",
+  "tokens": "a/DET person/NOUN lunge/VERB forward/ADV bend/VERB their/DET right/ADJ knee/NOUN and/CCONJ elbow/NOUN",
+  "texts": {
+   "clean": "a person lunges forward bending their right knee and elbow.",
+   "typo": "a person lnges foreard bending thheir rigght knee and elbow.",
+   "dropout": "a person forward their right",
+   "conflict": "a person lunges forward bending their right knee and elbow, and at the same time the person reaches his left hand out to his left the times before returning it to in front of him.",
+   "clean_rw": "A person lunges forward, bending their right knee and elbow.",
+   "typo_rw": "A person leans forward, bending their right knee and elbow.",
+   "dropout_rw": "A person forwards their right",
+   "conflict_rw": "A person lunges forward, bending their right knee and elbow, while simultaneously reaching their left hand out to the left and then returning it to in front of them."
+  },
+  "conflict_partner": 89,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 89,
+  "motion_id": "M013911",
+  "tokens": "a/DET man/NOUN reach/VERB his/DET left/ADJ hand/NOUN out/ADP to/ADP his/DET left/NOUN the/DET time/NOUN before/ADP return/VERB it/PRON to/ADP in/ADP front/NOUN of/ADP him/PRON",
+  "texts": {
+   "clean": "a man reaches his left hand out to his left the times before returning it to in front of him.",
+   "typo": "a man reaches his lfet hamd out to his letf the timse before returnibg it to in front of him.",
+   "dropout": "a man reaches left out left in front of him.",
+   "conflict": "a man reaches his left hand out to his left the times before returning it to in front of him, and at the same time the person walking then sitting down in a chair.",
+   "clean_rw": "A man reaches his left hand out to his left, then returns it to in front of him.",
+   "typo_rw": "A man reaches his left hand out to his left, holds it there for a moment, then returns it to in front of him.",
+   "dropout_rw": "A man reaches left out and left in front of him.",
+   "conflict_rw": "A man reaches his left hand out to his left, then returns it to in front of him, while the person walks, then sits down in a chair."
+  },
+  "conflict_partner": 90,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 90,
+  "motion_id": "M004742",
+  "tokens": "someone/PRON walk/VERB then/ADV sit/VERB down/ADP in/ADP a/DET chair/NOUN",
+  "texts": {
+   "clean": "someone walking then sitting down in a chair.",
+   "typo": "someone walking then sitting down in a chaair.",
+   "dropout": "someone walking a chair.",
+   "conflict": "someone walking then sitting down in a chair, and at the same time the person jumps into the air and does a 180.",
+   "clean_rw": "Someone walks then sits down in a chair.",
+   "typo_rw": "Someone walks then sits down in a chair.",
+   "dropout_rw": "Someone walks a chair.",
+   "conflict_rw": "Someone walks then sits down in a chair, and at the same time the person jumps into the air and does a 180"
+  },
+  "conflict_partner": 91,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 91,
+  "motion_id": "M005141",
+  "tokens": "a/DET person/NOUN jump/VERB into/ADP the/DET air/NOUN and/CCONJ does/AUX a/DET",
+  "texts": {
+   "clean": "a person jumps into the air and does a 180.",
+   "typo": "a person jumps into the air and does a 18.",
+   "dropout": "a person the does 180.",
+   "conflict": "a person jumps into the air and does a 180, and at the same time the person is clapping their hands together.",
+   "clean_rw": "A person jumps into the air and does a 180",
+   "typo_rw": "A person jumps into the air and does a 180-degree twist",
+   "dropout_rw": "A person does a 180-degree turn.",
+   "conflict_rw": "A person jumps into the air and does a 180, and at the same time the person is clapping their hands together."
+  },
+  "conflict_partner": 92,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 92,
+  "motion_id": "M010639",
+  "tokens": "a/DET person/NOUN is/AUX clap/VERB their/DET hand/NOUN together/ADV",
+  "texts": {
+   "clean": "a person is clapping their hands together",
+   "typo": "a peraon is clapping their hands togwther",
+   "dropout": "a person their hands",
+   "conflict": "a person is clapping their hands together, and at the same time the person lifts something with his hands, and then places it back.",
+   "clean_rw": "A person claps their hands together",
+   "typo_rw": "A person is clapping their hands together",
+   "dropout_rw": "A person moves their hands",
+   "conflict_rw": "A person claps their hands together, lifts something with their hands at the same time, and then places it back."
+  },
+  "conflict_partner": 93,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 93,
+  "motion_id": "M007828",
+  "tokens": "a/DET man/NOUN lift/VERB something/PRON with/ADP his/DET hand/NOUN and/CCONJ then/ADV place/VERB it/PRON back/ADV",
+  "texts": {
+   "clean": "a man lifts something with his hands, and then places it back.",
+   "typo": "a man lifts smething with his hands, and then places it bac.",
+   "dropout": "a man lifts with his hands, and then it",
+   "conflict": "a man lifts something with his hands, and then places it back, and at the same time the person walks slowly towards the left while slowly raising a hand and then walking backwards.",
+   "clean_rw": "A man lifts something with his hands, and then places it back.",
+   "typo_rw": "A man lifts something with his hands, and then places it back.",
+   "dropout_rw": "A man lifts with his hands, and then it",
+   "conflict_rw": "A man lifts something with his hands, then places it back, while walking slowly towards the left, slowly raising a hand, and then walking backwards."
+  },
+  "conflict_partner": 94,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 94,
+  "motion_id": "M013157",
+  "tokens": "a/DET person/NOUN walk/VERB slowly/ADV towards/ADP the/DET left/ADJ while/SCONJ slowly/ADV raise/VERB a/DET hand/NOUN and/CCONJ then/ADV walk/VERB backwards/ADV",
+  "texts": {
+   "clean": "a person walks slowly towards the left while slowly raising a hand and then walking backwards.",
+   "typo": "a peron walks slowly towardds the left while sowly raisinng a hand and thn walkign backwards.",
+   "dropout": "a person slowly the left raising and then walking",
+   "conflict": "a person walks slowly towards the left while slowly raising a hand and then walking backwards, and at the same time the person is doing arm exercises like a windmill.",
+   "clean_rw": "A person walks slowly towards the left while slowly raising a hand and then walks backwards.",
+   "typo_rw": "A person walks slowly toward the left while slowly raising a hand and then walking backwards.",
+   "dropout_rw": "A person slowly raises the left hand and then walks",
+   "conflict_rw": "A person walks slowly towards the left while slowly raising a hand and then walking backwards, and at the same time the person is doing arm exercises like a windmill."
+  },
+  "conflict_partner": 95,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 95,
+  "motion_id": "M005981",
+  "tokens": "the/DET person/NOUN is/AUX do/VERB arm/NOUN exercise/NOUN like/SCONJ a/DET windmill/NOUN",
+  "texts": {
+   "clean": "the person is doing arm exercises like a windmill.",
+   "typo": "the person is diong arm exercises like a windmill.",
+   "dropout": "the person doing like a",
+   "conflict": "the person is doing arm exercises like a windmill, and at the same time the person seeming to be sitting down and reaching over seeming to be taking a drink and sipping from it.",
+   "clean_rw": "The person is doing arm exercises like a windmill.",
+   "typo_rw": "The person is doing arm exercises like a windmill.",
+   "dropout_rw": "the person doing like a",
+   "conflict_rw": "The person is doing arm exercises like a windmill, and at the same time the person seems to be sitting down and reaching over, seeming to be taking a drink and sipping from it."
+  },
+  "conflict_partner": 96,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 96,
+  "motion_id": "M014395",
+  "tokens": "a/DET person/NOUN seeming/ADJ to/PART be/AUX sit/VERB down/ADP and/CCONJ reach/VERB over/ADP seeming/ADJ to/PART be/AUX take/VERB a/DET drink/NOUN and/CCONJ sip/VERB from/ADP it/PRON",
+  "texts": {
+   "clean": "a person seeming to be sitting down and reaching over seeming to be taking a drink and sipping from it.",
+   "typo": "a person seeming to be sitting diwn and reaching oer seemnig to be taking a drink and sipping from it.",
+   "dropout": "a person to and reaching over be taking a drink and",
+   "conflict": "a person seeming to be sitting down and reaching over seeming to be taking a drink and sipping from it, and at the same time the person appears to be mixing something.",
+   "clean_rw": "A person sits down, reaches over, and sips from a drink.",
+   "typo_rw": "A person seems to be sitting down and reaching over, seeming to be taking a drink and sipping from it.",
+   "dropout_rw": "A person moves to and reaches over to take a drink",
+   "conflict_rw": "A person sits down, reaches over to take a drink, sips from it, and simultaneously mixes something."
+  },
+  "conflict_partner": 97,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 97,
+  "motion_id": "M011458",
+  "tokens": "a/DET man/NOUN appear/VERB to/PART be/AUX mix/VERB something/PRON",
+  "texts": {
+   "clean": "a man appears to be mixing something.",
+   "typo": "a man apperas to be miing something.",
+   "dropout": "a man mixing something.",
+   "conflict": "a man appears to be mixing something, and at the same time the person walks forward before stopping.",
+   "clean_rw": "A man is mixing something.",
+   "typo_rw": "A man appears to be mining something.",
+   "dropout_rw": "A man mixing something.",
+   "conflict_rw": "A man is mixing something while walking forward and then stopping."
+  },
+  "conflict_partner": 98,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 98,
+  "motion_id": "M003190",
+  "tokens": "a/DET man/NOUN walk/VERB forward/ADV before/ADP stop/VERB",
+  "texts": {
+   "clean": "a man walks forward before stopping.",
+   "typo": "a man walks forward before stopping.",
+   "dropout": "a man walks before stopping.",
+   "conflict": "a man walks forward before stopping, and at the same time the person picking something up from the right and then placing it left.",
+   "clean_rw": "A man walks forward before stopping.",
+   "typo_rw": "A man walks forward before stopping.",
+   "dropout_rw": "A man walks forward before stopping.",
+   "conflict_rw": "A man walks forward before stopping, and at the same time the person picks something up from the right and then places it left."
+  },
+  "conflict_partner": 99,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 99,
+  "motion_id": "M014613",
+  "tokens": "a/DET person/NOUN pick/VERB something/PRON up/ADP from/ADP the/DET right/NOUN and/CCONJ then/ADV place/VERB it/PRON left/VERB",
+  "texts": {
+   "clean": "a person picking something up from the right and then placing it left",
+   "typo": "a person picking something up from the rigght and thhen placing it left",
+   "dropout": "a person picking up the and then placing",
+   "conflict": "a person picking something up from the right and then placing it left, and at the same time the person crouches, stands back up, scratches his head, and crouches again.",
+   "clean_rw": "A person picks something up from the right and then places it left",
+   "typo_rw": "A person picks something up from the right and then places it left",
+   "dropout_rw": "a person picking up the object and then placing it",
+   "conflict_rw": "A person picks something up from the right, places it left, crouches, stands back up, scratches his head, and crouches again."
+  },
+  "conflict_partner": 100,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 100,
+  "motion_id": "M002168",
+  "tokens": "a/DET man/NOUN crouch/NOUN stand/VERB back/ADV up/ADV scratch/VERB his/DET head/NOUN and/CCONJ crouch/NOUN again/ADV",
+  "texts": {
+   "clean": "a man crouches, stands back up, scratches his head, and crouches again.",
+   "typo": "a man crouches, standds back up, scratches his heead, and crouches again.",
+   "dropout": "a man back scratches head, and crouches again.",
+   "conflict": "a man crouches, stands back up, scratches his head, and crouches again, and at the same time the person is walking in a counter counterclockwise circle.",
+   "clean_rw": "A man crouches, stands back up, scratches his head, and crouches again.",
+   "typo_rw": "A man crouches, stands back up, scratches his head, and crouches again.",
+   "dropout_rw": "A man back scratches his head, and crouches again.",
+   "conflict_rw": "A man crouches, stands back up, scratches his head, and crouches again while walking in a counter counterclockwise circle."
+  },
+  "conflict_partner": 101,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 101,
+  "motion_id": "M007503",
+  "tokens": "the/DET person/NOUN is/AUX walk/VERB in/ADP a/DET counter/ADJ counterclockwise/PROPN circle/NOUN",
+  "texts": {
+   "clean": "the person is walking in a counter counterclockwise circle.",
+   "typo": "the person is walkig in a couter counterclockwise circle.",
+   "dropout": "the person is in",
+   "conflict": "the person is walking in a counter counterclockwise circle, and at the same time the person steps to the left and sits down, then stands back up and moves back.",
+   "clean_rw": "The person is walking in a counter counterclockwise circle.",
+   "typo_rw": "The person is walking in a counter counterclockwise circle.",
+   "dropout_rw": "the person is in",
+   "conflict_rw": "The person walks in a counter counterclockwise circle, steps to the left, sits down, then stands back up and moves back."
+  },
+  "conflict_partner": 102,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 102,
+  "motion_id": "M004865",
+  "tokens": "a/DET person/NOUN step/VERB to/ADP the/DET left/NOUN and/CCONJ sit/VERB down/ADV then/ADV stand/VERB back/ADV up/ADP and/CCONJ move/VERB back/ADV",
+  "texts": {
+   "clean": "a person steps to the left and sits down, then stands back up and moves back.",
+   "typo": "a person steps to the left and siys dwn, thne stands back up and mooves back.",
+   "dropout": "a person steps to left then stands back up and",
+   "conflict": "a person steps to the left and sits down, then stands back up and moves back, and at the same time the person is getting ready to place the football for a kick off.",
+   "clean_rw": "A person steps to the left and sits down, then stands back up and moves back.",
+   "typo_rw": "A person steps to the left and says down, then stands back up and moves back.",
+   "dropout_rw": "A person steps to the left then stands back up",
+   "conflict_rw": "A person steps to the left and sits down, then stands back up and moves back, and at the same time the person is getting ready to place the football for a kick off."
+  },
+  "conflict_partner": 103,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 103,
+  "motion_id": "M014361",
+  "tokens": "the/DET person/NOUN is/AUX get/VERB ready/ADJ to/PART place/VERB the/DET football/NOUN for/ADP a/DET kick/NOUN off/ADP",
+  "texts": {
+   "clean": "the person is getting ready to place the football for a kick off.",
+   "typo": "the persoon is getitng ready to place the football for a kick offf.",
+   "dropout": "the person is getting ready for",
+   "conflict": "the person is getting ready to place the football for a kick off, and at the same time the person stumbles to the left.",
+   "clean_rw": "The person is getting ready to place the football for a kick off.",
+   "typo_rw": "The person is getting ready to place the football for a kick off.",
+   "dropout_rw": "the person is getting ready for",
+   "conflict_rw": "The person is getting ready to place the football for a kick off, and at the same time the person stumbles to the left."
+  },
+  "conflict_partner": 104,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 104,
+  "motion_id": "M013000",
+  "tokens": "a/DET person/NOUN stumble/VERB to/ADP the/DET left/NOUN",
+  "texts": {
+   "clean": "a person stumbles to the left",
+   "typo": "a person stumbles to the let",
+   "dropout": "a person stumbles to the",
+   "conflict": "a person stumbles to the left, and at the same time the person walks around with swagger using their left hand to wave.",
+   "clean_rw": "A person stumbles to the left",
+   "typo_rw": "A person stumbles to the left",
+   "dropout_rw": "a person stumbles to the left",
+   "conflict_rw": "A person stumbles to the left while walking around with swagger, using their left hand to wave."
+  },
+  "conflict_partner": 105,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 105,
+  "motion_id": "M011438",
+  "tokens": "a/DET person/NOUN walk/VERB around/ADP with/ADP swagger/NOUN use/VERB their/DET left/ADJ hand/NOUN to/PART wave/VERB",
+  "texts": {
+   "clean": "a person walks around with swagger using their left hand to wave.",
+   "typo": "a person waalks around wih swagger usnig tehir let hand to wave.",
+   "dropout": "a person with swagger to wave.",
+   "conflict": "a person walks around with swagger using their left hand to wave, and at the same time the person opens a door and appears to be swimming.",
+   "clean_rw": "A person walks around with swagger using their left hand to wave.",
+   "typo_rw": "A person walks around with swagger using their left hand to wave",
+   "dropout_rw": "A person with swagger waves.",
+   "conflict_rw": "A person walks around with swagger using their left hand to wave, and at the same time the person opens a door and appears to be swimming."
+  },
+  "conflict_partner": 106,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 106,
+  "motion_id": "M003138",
+  "tokens": "a/DET person/NOUN open/VERB a/DET door/NOUN and/CCONJ appear/VERB to/PART be/AUX swim/VERB",
+  "texts": {
+   "clean": "a person opens a door and appears to be swimming.",
+   "typo": "a person opens a door and appears to be swimmin.",
+   "dropout": "a person opens a door to",
+   "conflict": "a person opens a door and appears to be swimming, and at the same time the person walks in a semi circular shape while swinging arms slightly.",
+   "clean_rw": "A person opens a door and appears to be swimming.",
+   "typo_rw": "A person opens a door and appears to be swimming",
+   "dropout_rw": "a person opens a door to",
+   "conflict_rw": "A person opens a door and appears to be swimming, while walking in a semi-circular shape and swinging arms slightly."
+  },
+  "conflict_partner": 107,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 107,
+  "motion_id": "M008461",
+  "tokens": "person/NOUN walk/VERB in/ADP a/DET semi/ADJ circular/ADJ shape/NOUN while/SCONJ swinge/VERB arm/NOUN slightly/ADV",
+  "texts": {
+   "clean": "person walks in a semi circular shape while swinging arms slightly.",
+   "typo": "person walks in a semi circular shpae while swiging arms slihtly.",
+   "dropout": "person walks a semi shape while arms",
+   "conflict": "person walks in a semi circular shape while swinging arms slightly, and at the same time the person is acting like a human monkey.",
+   "clean_rw": "Person walks in a semi circular shape while swinging arms slightly.",
+   "typo_rw": "Person walks in a semi circular shape while swaying arms slightly.",
+   "dropout_rw": "person walks a semi shape while arms",
+   "conflict_rw": "Person walks in a semi circular shape while swinging arms slightly, and at the same time the person is acting like a human monkey"
+  },
+  "conflict_partner": 108,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 108,
+  "motion_id": "M009730",
+  "tokens": "person/NOUN is/AUX act/VERB like/SCONJ a/DET human/ADJ monkey/NOUN",
+  "texts": {
+   "clean": "person is acting like a human monkey.",
+   "typo": "prson is acting like a human mnkey.",
+   "dropout": "person is like a human monkey.",
+   "conflict": "person is acting like a human monkey, and at the same time the person is startled from behind.",
+   "clean_rw": "person is acting like a human monkey",
+   "typo_rw": "Person is acting like a human monkey",
+   "dropout_rw": "person is like a human monkey",
+   "conflict_rw": "Person acts like a human monkey while being startled from behind"
+  },
+  "conflict_partner": 109,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 109,
+  "motion_id": "M011767",
+  "tokens": "a/DET person/NOUN is/AUX startle/VERB from/ADP behind/ADV",
+  "texts": {
+   "clean": "a person is startled from behind.",
+   "typo": "a person is startled from bhind.",
+   "dropout": "a person from",
+   "conflict": "a person is startled from behind, and at the same time the person walks turning to the right.",
+   "clean_rw": "A person is startled from behind.",
+   "typo_rw": "A person is startled from behind.",
+   "dropout_rw": "a person from",
+   "conflict_rw": "A person is startled from behind and at the same time walks turning to the right."
+  },
+  "conflict_partner": 110,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 110,
+  "motion_id": "M002761",
+  "tokens": "a/DET person/NOUN walk/VERB turn/VERB to/ADP the/DET right/NOUN",
+  "texts": {
+   "clean": "a person walks turning to the right.",
+   "typo": "a perrson walks turning to the right.",
+   "dropout": "a person turning",
+   "conflict": "a person walks turning to the right, and at the same time the person vaults over an obstacle.",
+   "clean_rw": "A person walks and turns to the right.",
+   "typo_rw": "A person walks and turns to the right.",
+   "dropout_rw": "A person turning",
+   "conflict_rw": "A person walks, turning to the right, and at the same time vaults over an obstacle"
+  },
+  "conflict_partner": 111,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 111,
+  "motion_id": "M004307",
+  "tokens": "a/DET person/NOUN vault/VERB over/ADP an/DET obstacle/NOUN",
+  "texts": {
+   "clean": "a person vaults over an obstacle.",
+   "typo": "a preson vaults over an obstacle.",
+   "dropout": "a person vaults over an obstacle.",
+   "conflict": "a person vaults over an obstacle, and at the same time the person bends down, picks something up, sticks it in the ground and rotates it.",
+   "clean_rw": "A person vaults over an obstacle.",
+   "typo_rw": "A person vaults over an obstacle.",
+   "dropout_rw": "A person vaults over an obstacle.",
+   "conflict_rw": "A person vaults over an obstacle, bends down, picks something up, sticks it in the ground, and rotates it."
+  },
+  "conflict_partner": 112,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 112,
+  "motion_id": "M011827",
+  "tokens": "a/DET person/NOUN bend/VERB down/ADP pick/VERB something/PRON up/ADP stick/VERB it/PRON in/ADP the/DET ground/NOUN and/CCONJ rotate/VERB it/PRON",
+  "texts": {
+   "clean": "a person bends down, picks something up, sticks it in the ground and rotates it.",
+   "typo": "a person bends doown, picks something up, sticks it in the ground and rotates it.",
+   "dropout": "a person picks up, sticks in and it.",
+   "conflict": "a person bends down, picks something up, sticks it in the ground and rotates it, and at the same time the person walks down a series of stairs.",
+   "clean_rw": "A person bends down, picks something up, sticks it in the ground, and rotates it.",
+   "typo_rw": "A person bends down, picks something up, sticks it in the ground, and rotates it.",
+   "dropout_rw": "A person picks up, sticks in and it.",
+   "conflict_rw": "A person bends down, picks something up, sticks it in the ground and rotates it, and at the same time walks down a series of stairs."
+  },
+  "conflict_partner": 113,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 113,
+  "motion_id": "M014588",
+  "tokens": "the/DET person/NOUN walk/VERB down/ADP a/DET series/NOUN of/ADP stair/NOUN",
+  "texts": {
+   "clean": "the person walks down a series of stairs.",
+   "typo": "the person walks down a seeies of stairs.",
+   "dropout": "the person walks of",
+   "conflict": "the person walks down a series of stairs, and at the same time the person waalks forward and appears to pour two items into a bowl.",
+   "clean_rw": "The person walks down a series of stairs.",
+   "typo_rw": "The person walks down a series of stairs.",
+   "dropout_rw": "the person walks off",
+   "conflict_rw": "The person walks down a series of stairs, walks forward, and appears to pour two items into a bowl."
+  },
+  "conflict_partner": 114,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 114,
+  "motion_id": "M014232",
+  "tokens": "a/DET person/NOUN waalk/VERB forward/ADV and/CCONJ appear/VERB to/PART pour/VERB two/NUM item/NOUN into/ADP a/DET bowl/NOUN",
+  "texts": {
+   "clean": "a person waalks forward and appears to pour two items into a bowl.",
+   "typo": "a person wsalks forwward and appears to pour two items into a bowl.",
+   "dropout": "a person and appears to two into a bowl.",
+   "conflict": "a person waalks forward and appears to pour two items into a bowl, and at the same time the person is running in right diagonal straight line.",
+   "clean_rw": "A person walks forward and appears to pour two items into a bowl.",
+   "typo_rw": "A person walks forward and appears to pour two items into a bowl.",
+   "dropout_rw": "A person appears and moves into a bowl.",
+   "conflict_rw": "A person walks forward and appears to pour two items into a bowl, while simultaneously running in a right diagonal straight line."
+  },
+  "conflict_partner": 115,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 115,
+  "motion_id": "M009671",
+  "tokens": "person/NOUN is/AUX run/VERB in/ADP right/ADJ diagonal/ADJ straight/ADJ line/NOUN",
+  "texts": {
+   "clean": "person is running in right diagonal straight line",
+   "typo": "person is running in rgiht diagonal staright lie",
+   "dropout": "person is in right",
+   "conflict": "person is running in right diagonal straight line, and at the same time the person who is throwing something with his left hand.",
+   "clean_rw": "person is running in right diagonal straight line",
+   "typo_rw": "person is running in right diagonal straight line",
+   "dropout_rw": "Person is in right",
+   "conflict_rw": "Person is running in right diagonal straight line, and at the same time the person is throwing something with his left hand."
+  },
+  "conflict_partner": 116,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 116,
+  "motion_id": "M004399",
+  "tokens": "a/DET man/NOUN who/PRON is/AUX throw/VERB something/PRON with/ADP his/DET left/ADJ hand/NOUN",
+  "texts": {
+   "clean": "a man who is throwing something with his left hand",
+   "typo": "a man who is thrwing something with his left hand",
+   "dropout": "a man who is something with his",
+   "conflict": "a man who is throwing something with his left hand, and at the same time the person uses his left hand to throw somthing with force.",
+   "clean_rw": "A man throws something with his left hand",
+   "typo_rw": "A man is throwing something with his left hand",
+   "dropout_rw": "A man who is something with his",
+   "conflict_rw": "A man throws something with his left hand, and at the same time uses his left hand to throw something with force."
+  },
+  "conflict_partner": 117,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 117,
+  "motion_id": "M001648",
+  "tokens": "a/DET man/NOUN use/VERB his/DET left/ADJ hand/NOUN to/PART throw/VERB somthe/VERB with/ADP force/NOUN",
+  "texts": {
+   "clean": "a man uses his left hand to throw somthing with force.",
+   "typo": "a man uess his left hand to throw somthng wuth forc.",
+   "dropout": "a man his left somthing with force.",
+   "conflict": "a man uses his left hand to throw somthing with force, and at the same time the person with his hands over his head turns right and left, then bends to the side right and left.",
+   "clean_rw": "A man uses his left hand to throw something with force.",
+   "typo_rw": "A man uses his left hand to throw something with force.",
+   "dropout_rw": "A man hits his left side with force.",
+   "conflict_rw": "A man uses his left hand to throw something with force, while the person with his hands over his head turns right and left, then bends to the side right and left."
+  },
+  "conflict_partner": 118,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 118,
+  "motion_id": "M005465",
+  "tokens": "a/DET man/NOUN with/ADP his/DET hand/NOUN over/ADP his/DET head/NOUN turn/VERB right/ADJ and/CCONJ left/VERB then/ADV bend/VERB to/ADP the/DET side/NOUN right/ADV and/CCONJ left/VERB",
+  "texts": {
+   "clean": "a man with his hands over his head turns right and left, then bends to the side right and left.",
+   "typo": "a man with his hands over his head turns rght and letf, then bends to the side right and left.",
+   "dropout": "a man with his turns right and left, right and left.",
+   "conflict": "a man with his hands over his head turns right and left, then bends to the side right and left, and at the same time the person opens drink and drinks it.",
+   "clean_rw": "A man with his hands over his head turns right and left, then bends to the side right and left.",
+   "typo_rw": "A man with his hands over his head turns right and left, then bends to the side right and left.",
+   "dropout_rw": "A man turns right and left, right and left.",
+   "conflict_rw": "A man with his hands over his head turns right and left, then bends to the side right and left, and at the same time opens a drink and drinks it."
+  },
+  "conflict_partner": 119,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 119,
+  "motion_id": "M010985",
+  "tokens": "person/NOUN open/VERB drink/NOUN and/CCONJ drink/VERB it/PRON",
+  "texts": {
+   "clean": "person opens drink and drinks it",
+   "typo": "person opebs drnik and drinks it",
+   "dropout": "person opens drinks it",
+   "conflict": "person opens drink and drinks it, and at the same time the person moves their arms up to their breast area then spreads them out like the sign to show no.",
+   "clean_rw": "person opens drink and drinks it",
+   "typo_rw": "person opens drink and drinks it",
+   "dropout_rw": "person opens drinks it",
+   "conflict_rw": "Person opens drink and drinks it, while moving their arms up to their breast area then spreading them out like the sign to show no"
+  },
+  "conflict_partner": 120,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 120,
+  "motion_id": "M000160",
+  "tokens": "person/NOUN move/VERB their/DET arm/NOUN up/ADP to/ADP their/DET breast/NOUN area/NOUN then/ADV spread/VERB them/PRON out/ADP like/SCONJ the/DET sign/NOUN to/PART show/VERB no/INTJ",
+  "texts": {
+   "clean": "person moves their arms up to their breast area then spreads them out like the sign to show no.",
+   "typo": "perdon moves their arms up to their bteast area thn spreads them out like the sign to show no.",
+   "dropout": "person moves their arms to breast then sign to",
+   "conflict": "person moves their arms up to their breast area then spreads them out like the sign to show no, and at the same time the person gets on their knees and crawls on the ground.",
+   "clean_rw": "Person moves their arms up to their breast area then spreads them out like the sign to show no",
+   "typo_rw": "Perdon moves their arms up to their breast area then spreads them out like the sign to show no",
+   "dropout_rw": "person moves their arms to breast then sign to",
+   "conflict_rw": "Person moves their arms up to their breast area, then spreads them out like the sign to show no, while simultaneously getting on their knees and crawling on the ground."
+  },
+  "conflict_partner": 121,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 121,
+  "motion_id": "M007896",
+  "tokens": "the/DET person/NOUN get/VERB on/ADP their/DET knee/NOUN and/CCONJ crawl/NOUN on/ADP the/DET ground/NOUN",
+  "texts": {
+   "clean": "the person gets on their knees and crawls on the ground",
+   "typo": "the person gets on their knees and crawwls on the groound",
+   "dropout": "the person gets their knees crawls the ground",
+   "conflict": "the person gets on their knees and crawls on the ground, and at the same time the person wind mill kicks around the mosh pit.",
+   "clean_rw": "The person gets on their knees and crawls on the ground",
+   "typo_rw": "The person gets on their knees and crawls on the ground",
+   "dropout_rw": "The person gets their knees and crawls the ground",
+   "conflict_rw": "The person gets on their knees and crawls on the ground, and at the same time the person wind mill kicks around the mosh pit."
+  },
+  "conflict_partner": 122,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 122,
+  "motion_id": "M010199",
+  "tokens": "a/DET figure/NOUN wind/NOUN mill/NOUN kick/VERB around/ADP the/DET mosh/PROPN pit/NOUN",
+  "texts": {
+   "clean": "a figure wind mill kicks around the mosh pit.",
+   "typo": "a figute wind mill kicks around the mosh pit.",
+   "dropout": "a figure wind kicks",
+   "conflict": "a figure wind mill kicks around the mosh pit, and at the same time the person in a seated position uses their elbows and forearms to raise up to a standing position.",
+   "clean_rw": "A figure wind mill kicks around the mosh pit.",
+   "typo_rw": "A figure wind mills kicks around the mosh pit.",
+   "dropout_rw": "a figure wind kicks",
+   "conflict_rw": "A figure wind mill kicks around the mosh pit, and at the same time the person in a seated position uses their elbows and forearms to raise up to a standing position."
+  },
+  "conflict_partner": 123,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 123,
+  "motion_id": "M012993",
+  "tokens": "a/DET person/NOUN in/ADP a/DET seated/ADJ position/NOUN use/VERB their/DET elbow/NOUN and/CCONJ forearm/NOUN to/PART raise/VERB up/ADP to/ADP a/DET standing/ADJ position/NOUN",
+  "texts": {
+   "clean": "a person in a seated position uses their elbows and forearms to raise up to a standing position.",
+   "typo": "a person in a seatrd position uss their elbows and forearms to raise up to a standing ppsition.",
+   "dropout": "a person to up to standing position.",
+   "conflict": "a person in a seated position uses their elbows and forearms to raise up to a standing position, and at the same time the person wipes with their left hand.",
+   "clean_rw": "A person in a seated position uses their elbows and forearms to raise up to a standing position.",
+   "typo_rw": "A person in a seated position uses their elbows and forearms to raise up to a standing position.",
+   "dropout_rw": "A person moves up to a standing position.",
+   "conflict_rw": "A person in a seated position uses their elbows and forearms to raise up to a standing position, and at the same time the person wipes with their left hand."
+  },
+  "conflict_partner": 124,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 124,
+  "motion_id": "M007818",
+  "tokens": "a/DET person/NOUN wipe/VERB with/ADP their/DET left/ADJ hand/NOUN",
+  "texts": {
+   "clean": "a person wipes with their left hand .",
+   "typo": "a person wipes with teir lwft hand .",
+   "dropout": "a person their hand",
+   "conflict": "a person wipes with their left hand , and at the same time the person sitting and readjusting position to the right.",
+   "clean_rw": "A person wipes with their left hand.",
+   "typo_rw": "A person wipes with their left hand.",
+   "dropout_rw": "A person moves their hand",
+   "conflict_rw": "A person wipes with their left hand, and at the same time, the person sitting and readjusting position to the right."
+  },
+  "conflict_partner": 125,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 125,
+  "motion_id": "M003761",
+  "tokens": "a/DET person/NOUN sit/VERB and/CCONJ readjust/VERB position/NOUN to/ADP the/DET right/NOUN",
+  "texts": {
+   "clean": "a person sitting and readjusting position to the right.",
+   "typo": "a person sitting and readjusting position to the right.",
+   "dropout": "a person sitting and readjusting to",
+   "conflict": "a person sitting and readjusting position to the right, and at the same time the person stretches both arms up and then put arms down.",
+   "clean_rw": "A person sitting and readjusting position to the right.",
+   "typo_rw": "A person sitting and readjusting position to the right.",
+   "dropout_rw": "a person sitting and readjusting to",
+   "conflict_rw": "A person sitting and readjusting position to the right, and at the same time the person stretches both arms up and then puts arms down."
+  },
+  "conflict_partner": 126,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 126,
+  "motion_id": "M014049",
+  "tokens": "person/NOUN stretch/VERB both/DET arm/NOUN up/ADV and/CCONJ then/ADV put/VERB arm/NOUN down/ADV",
+  "texts": {
+   "clean": "person stretches both arms up and then put arms down.",
+   "typo": "person stretches botth arns up and theen put aems donw.",
+   "dropout": "person stretches and then down.",
+   "conflict": "person stretches both arms up and then put arms down, and at the same time the person is doing a dance.",
+   "clean_rw": "person stretches both arms up and then puts arms down",
+   "typo_rw": "person stretches both arms up and then puts arms down",
+   "dropout_rw": "person stretches and then down",
+   "conflict_rw": "Person stretches both arms up and then puts arms down, and at the same time the person is doing a dance"
+  },
+  "conflict_partner": 127,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 127,
+  "motion_id": "M012454",
+  "tokens": "a/DET person/NOUN is/AUX do/VERB a/DET dance/NOUN",
+  "texts": {
+   "clean": "a person is doing a dance.",
+   "typo": "a person is doing a dance.",
+   "dropout": "a person is doing a dance.",
+   "conflict": "a person is doing a dance, and at the same time the person jumps up and down on their toes.",
+   "clean_rw": "A person is doing a dance.",
+   "typo_rw": "A person is doing a dance.",
+   "dropout_rw": "A person is doing a dance.",
+   "conflict_rw": "A person is doing a dance while jumping up and down on their toes."
+  },
+  "conflict_partner": 128,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 128,
+  "motion_id": "M010919",
+  "tokens": "a/DET person/NOUN jump/VERB up/ADV and/CCONJ down/ADV on/ADP their/DET toe/NOUN",
+  "texts": {
+   "clean": "a person jumps up and down on their toes",
+   "typo": "a person junps up and down on their tose",
+   "dropout": "a person up down on",
+   "conflict": "a person jumps up and down on their toes, and at the same time the person walks around the room.",
+   "clean_rw": "A person jumps up and down on their toes",
+   "typo_rw": "A person jumps up and down on their toes",
+   "dropout_rw": "A person moves up and down on",
+   "conflict_rw": "A person jumps up and down on their toes while walking around the room."
+  },
+  "conflict_partner": 129,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 129,
+  "motion_id": "M008069",
+  "tokens": "a/DET person/NOUN walk/VERB around/ADP the/DET room/NOUN",
+  "texts": {
+   "clean": "a person walks around the room.",
+   "typo": "a person walks around the roon.",
+   "dropout": "a person around the room.",
+   "conflict": "a person walks around the room, and at the same time the person this person was forward then stops.",
+   "clean_rw": "A person walks around the room.",
+   "typo_rw": "A person walks around the room.",
+   "dropout_rw": "A person moves around the room.",
+   "conflict_rw": "A person walks around the room, and at the same time the person this person was forward then stops."
+  },
+  "conflict_partner": 130,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 130,
+  "motion_id": "M012543",
+  "tokens": "this/DET person/NOUN was/AUX forward/ADV then/ADV stop/VERB",
+  "texts": {
+   "clean": "this person was forward then stops.",
+   "typo": "thus person was forward tgen sotps.",
+   "dropout": "this person was forward",
+   "conflict": "this person was forward then stops, and at the same time the person swings arms up and down at the joints while bouncing around, as if dancing.",
+   "clean_rw": "This person moves forward then stops.",
+   "typo_rw": "This person was forward, then stops.",
+   "dropout_rw": "This person was forward",
+   "conflict_rw": "This person moves forward then stops, and at the same time swings arms up and down at the joints while bouncing around, as if dancing."
+  },
+  "conflict_partner": 131,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 131,
+  "motion_id": "M005296",
+  "tokens": "person/NOUN swing/VERB arm/NOUN up/ADV and/CCONJ down/ADV at/ADP the/DET joint/NOUN while/SCONJ bounce/VERB around/ADV as/SCONJ if/SCONJ dancing/NOUN",
+  "texts": {
+   "clean": "person swings arms up and down at the joints while bouncing around, as if dancing.",
+   "typo": "person swings arms up and down at the joints while bouncing aound, as if dancing.",
+   "dropout": "person swings up and at while bouncing dancing.",
+   "conflict": "person swings arms up and down at the joints while bouncing around, as if dancing, and at the same time the person lifts hands above head and stretches from side to side.",
+   "clean_rw": "Person swings arms up and down at the joints while bouncing around, as if dancing",
+   "typo_rw": "Person swings arms up and down at the joints while bouncing around, as if dancing.",
+   "dropout_rw": "person swings up and at while bouncing dancing",
+   "conflict_rw": "Person swings arms up and down at the joints while bouncing around, as if dancing, and at the same time lifts hands above head and stretches from side to side."
+  },
+  "conflict_partner": 132,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 132,
+  "motion_id": "M008970",
+  "tokens": "person/NOUN lift/VERB hand/NOUN above/ADP head/VERB and/CCONJ stretch/VERB from/ADP side/NOUN to/PART side/VERB",
+  "texts": {
+   "clean": "person lifts hands above head and stretches from side to side",
+   "typo": "persn lufts hands above head and stretches from side to sdie",
+   "dropout": "person lifts hands above and from side to",
+   "conflict": "person lifts hands above head and stretches from side to side, and at the same time the person walks in a counterclockwise circle while holding something over their left shoulder.",
+   "clean_rw": "person lifts hands above head and stretches from side to side",
+   "typo_rw": "Person lifts hands above head and stretches from side to side",
+   "dropout_rw": "person lifts hands above and from side to",
+   "conflict_rw": "Person lifts hands above head and stretches from side to side, while walking in a counterclockwise circle and holding something over their left shoulder."
+  },
+  "conflict_partner": 134,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 133,
+  "motion_id": "M001384",
+  "tokens": "a/DET person/NOUN lift/VERB his/DET right/ADJ hand/NOUN and/CCONJ wave/VERB his/DET hand/NOUN to/PART say/VERB hello/INTJ then/ADV put/VERB right/ADJ hand/NOUN back/ADV down/ADV",
+  "texts": {
+   "clean": "a person lifts his right hand and waves his hand to say hello then puts right hand back down",
+   "typo": "a person lifts his righht hnd and waves his hnd to say hrllo then puts right hand back down",
+   "dropout": "a person his hand his hand to say hello then back",
+   "conflict": "a person lifts his right hand and waves his hand to say hello then puts right hand back down, and at the same time the person walks in a counterclockwise circle while holding something over their left shoulder.",
+   "clean_rw": "A person lifts his right hand and waves it to say hello, then puts his right hand back down",
+   "typo_rw": "A person lifts his right hand and waves his hand to say hello, then puts his right hand back down",
+   "dropout_rw": "A person raises their hand to say hello then lowers it back",
+   "conflict_rw": "A person lifts his right hand and waves it to say hello, then puts his right hand back down, while simultaneously walking in a counterclockwise circle and holding something over their left shoulder."
+  },
+  "conflict_partner": 134,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 134,
+  "motion_id": "M013978",
+  "tokens": "a/DET person/NOUN walk/VERB in/ADP a/DET counterclockwise/ADJ circle/NOUN while/SCONJ hold/VERB something/PRON over/ADP their/DET left/ADJ shoulder/NOUN",
+  "texts": {
+   "clean": "a person walks in a counterclockwise circle while holding something over their left shoulder.",
+   "typo": "a person walks in a couunterclockwise circel whlie holding something ovwr theeir lft shouler.",
+   "dropout": "a person a circle while holding over their shoulder.",
+   "conflict": "a person walks in a counterclockwise circle while holding something over their left shoulder, and at the same time the person does a swimming motion while standing.",
+   "clean_rw": "A person walks in a counterclockwise circle while holding something over their left shoulder.",
+   "typo_rw": "A person walks in a counterclockwise circle while holding something over their left shoulder.",
+   "dropout_rw": "A person draws a circle while holding something over their shoulder.",
+   "conflict_rw": "A person walks in a counterclockwise circle while holding something over their left shoulder, and at the same time the person does a swimming motion while standing."
+  },
+  "conflict_partner": 136,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 135,
+  "motion_id": "M005163",
+  "tokens": "man/NOUN walk/VERB in/ADP opposite/ADJ direction/NOUN and/CCONJ turn/VERB around/ADV",
+  "texts": {
+   "clean": "man walk in opposite direction and turns around.",
+   "typo": "man walk in opposite direcyion and turns around.",
+   "dropout": "man walk in opposite and turns around.",
+   "conflict": "man walk in opposite direction and turns around, and at the same time the person does a swimming motion while standing.",
+   "clean_rw": "Man walks in opposite direction and turns around.",
+   "typo_rw": "Man walks in opposite direction and turns around.",
+   "dropout_rw": "Man walks in opposite direction and turns around.",
+   "conflict_rw": "A man walks in the opposite direction and turns around while simultaneously performing a swimming motion while standing."
+  },
+  "conflict_partner": 136,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 136,
+  "motion_id": "M009181",
+  "tokens": "a/DET person/NOUN does/AUX a/DET swimming/NOUN motion/NOUN while/SCONJ stand/VERB",
+  "texts": {
+   "clean": "a person does a swimming motion while standing.",
+   "typo": "a pesron does a swimming motion while standing.",
+   "dropout": "a person does swimming motion",
+   "conflict": "a person does a swimming motion while standing, and at the same time the person walks forward and picks up and moves a heavy object.",
+   "clean_rw": "A person performs a swimming motion while standing.",
+   "typo_rw": "A person does a swimming motion while standing.",
+   "dropout_rw": "A person performs a swimming motion",
+   "conflict_rw": "A person performs a swimming motion while standing, walks forward, and simultaneously picks up and moves a heavy object."
+  },
+  "conflict_partner": 137,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 137,
+  "motion_id": "M013174",
+  "tokens": "a/DET person/NOUN walk/VERB forward/ADV and/CCONJ pick/VERB up/ADP and/CCONJ move/VERB a/DET heavy/ADJ object/NOUN",
+  "texts": {
+   "clean": "a person walks forward and picks up and moves a heavy object.",
+   "typo": "a petson walks forward and picks up and mives a heavy object.",
+   "dropout": "a person forward picks a heavy",
+   "conflict": "a person walks forward and picks up and moves a heavy object, and at the same time the person pets a large dog.",
+   "clean_rw": "A person walks forward and picks up and moves a heavy object.",
+   "typo_rw": "A person walks forward, picks up a heavy object, and moves it.",
+   "dropout_rw": "A person forward picks a heavy object",
+   "conflict_rw": "A person walks forward, picks up and moves a heavy object, and simultaneously pets a large dog."
+  },
+  "conflict_partner": 138,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 138,
+  "motion_id": "M008232",
+  "tokens": "a/DET man/NOUN pet/VERB a/DET large/ADJ dog/NOUN",
+  "texts": {
+   "clean": "a man pets a large dog.",
+   "typo": "a man pest a lareg dog.",
+   "dropout": "a man pets a large",
+   "conflict": "a man pets a large dog, and at the same time the person is standing up straight, with their arms stretched out. they then bring both hands toward their face simultainiously.",
+   "clean_rw": "A man pets a large dog.",
+   "typo_rw": "A man pest a large dog.",
+   "dropout_rw": "A man pets a large",
+   "conflict_rw": "A man pets a large dog while standing up straight with his arms stretched out. He then brings both hands toward his face simultaneously."
+  },
+  "conflict_partner": 139,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 139,
+  "motion_id": "M014020",
+  "tokens": "a/DET person/NOUN is/AUX stand/VERB up/ADP straight/ADV with/ADP their/DET arm/NOUN stretch/VERB out/ADP they/PRON then/ADV bring/VERB both/DET hand/NOUN toward/ADP their/DET face/NOUN simultainiously/ADV",
+  "texts": {
+   "clean": "a person is standing up straight, with their arms stretched out. they then bring both hands toward their face simultainiously.",
+   "typo": "a person is standing up straihgt, with thier arms stretched out. they then bring bth hands toward their faace simultainniously.",
+   "dropout": "a person is standing their stretched both their face",
+   "conflict": "a person is standing up straight, with their arms stretched out. they then bring both hands toward their face simultainiously, and at the same time the person raises their right arm holding an object and then lowers their arm.",
+   "clean_rw": "A person is standing up straight with their arms stretched out. They then bring both hands toward their face simultaneously.",
+   "typo_rw": "A person is standing up straight, with their arms stretched out. They then bring both hands toward their face simultaneously.",
+   "dropout_rw": "A person is standing, stretching both their face",
+   "conflict_rw": "A person is standing up straight with their arms stretched out. They then bring both hands toward their face simultaneously. At the same time, the person raises their right arm holding an object and then lowers their arm."
+  },
+  "conflict_partner": 140,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 140,
+  "motion_id": "M009338",
+  "tokens": "a/DET person/NOUN raise/VERB their/DET right/ADJ arm/NOUN hold/VERB an/DET object/NOUN and/CCONJ then/ADV lower/VERB their/DET arm/NOUN",
+  "texts": {
+   "clean": "a person raises their right arm holding an object and then lowers their arm",
+   "typo": "a persoon raises thheir right arm holding an object and then lowers their arm",
+   "dropout": "a person raises their right arm holding object arm",
+   "conflict": "a person raises their right arm holding an object and then lowers their arm, and at the same time the person this person runs forward then stops.",
+   "clean_rw": "A person raises their right arm holding an object and then lowers their arm",
+   "typo_rw": "A person raises their right arm holding an object and then lowers their arm",
+   "dropout_rw": "A person raises their right arm holding an object arm",
+   "conflict_rw": "A person raises their right arm holding an object and then lowers their arm, while simultaneously running forward and then stopping"
+  },
+  "conflict_partner": 141,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 141,
+  "motion_id": "M009187",
+  "tokens": "this/DET person/NOUN run/VERB forward/ADV then/ADV stop/VERB",
+  "texts": {
+   "clean": "this person runs forward then stops.",
+   "typo": "thsi person rusn forward then stops.",
+   "dropout": "this person runs stops.",
+   "conflict": "this person runs forward then stops, and at the same time the person walks forward and makes a counterclockwise motion with hands, and then moves to the right side.",
+   "clean_rw": "This person runs forward then stops.",
+   "typo_rw": "This person runs forward then stops.",
+   "dropout_rw": "This person runs and then stops.",
+   "conflict_rw": "This person runs forward then stops, and at the same time the person walks forward and makes a counterclockwise motion with hands, and then moves to the right side."
+  },
+  "conflict_partner": 142,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 142,
+  "motion_id": "M004166",
+  "tokens": "person/NOUN walk/VERB forward/ADV and/CCONJ make/VERB a/DET counterclockwise/ADJ motion/NOUN with/ADP hand/NOUN and/CCONJ then/ADV move/VERB to/ADP the/DET right/ADJ side/NOUN",
+  "texts": {
+   "clean": "person walks forward and makes a counterclockwise motion with hands, and then moves to the right side.",
+   "typo": "person walks fowrard and makes a counterclockwise motion with hands, and theen movs to the right side.",
+   "dropout": "person walks and makes a counterclockwise with and then the right side.",
+   "conflict": "person walks forward and makes a counterclockwise motion with hands, and then moves to the right side, and at the same time the person on a swivel chair moved from front to right typing and talking on the phone motions.",
+   "clean_rw": "Person walks forward and makes a counterclockwise motion with hands, then moves to the right side.",
+   "typo_rw": "Person walks forward and makes a counterclockwise motion with hands, then moves to the right side.",
+   "dropout_rw": "Person walks and makes a counterclockwise motion with the right side.",
+   "conflict_rw": "Person walks forward and makes a counterclockwise motion with hands, then moves to the right side, while the person on a swivel chair moves from front to right, typing and talking on the phone"
+  },
+  "conflict_partner": 146,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 143,
+  "motion_id": "M006473",
+  "tokens": "the/DET sim/PROPN is/AUX walk/VERB in/ADP a/DET circle/NOUN motion/NOUN",
+  "texts": {
+   "clean": "the sim is walking in a circle motion.",
+   "typo": "the sim is walking in a circle motion.",
+   "dropout": "the sim is walking a circle motion.",
+   "conflict": "the sim is walking in a circle motion, and at the same time the person on a swivel chair moved from front to right typing and talking on the phone motions.",
+   "clean_rw": "The sim is walking in a circle motion.",
+   "typo_rw": "The sim is walking in a circle motion.",
+   "dropout_rw": "The sim is walking in a circular motion.",
+   "conflict_rw": "The sim is walking in a circle motion, and at the same time the person on a swivel chair moved from front to right, typing and talking on the phone."
+  },
+  "conflict_partner": 146,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 144,
+  "motion_id": "M002160",
+  "tokens": "a/DET person/NOUN walk/VERB backward/ADV run/VERB forward/ADV and/CCONJ walk/VERB backward/ADJ again/ADV",
+  "texts": {
+   "clean": "a person walks backward, runs forward, and walks backward again.",
+   "typo": "a person walks backward, runs forward, and walls backward again.",
+   "dropout": "a person walks and walks",
+   "conflict": "a person walks backward, runs forward, and walks backward again, and at the same time the person on a swivel chair moved from front to right typing and talking on the phone motions.",
+   "clean_rw": "A person walks backward, runs forward, and walks backward again.",
+   "typo_rw": "A person walks backward, runs forward, and walls backward again.",
+   "dropout_rw": "A person walks and walks",
+   "conflict_rw": "A person walks backward, runs forward, and walks backward again, while the person on a swivel chair moves from front to right, typing and talking on the phone."
+  },
+  "conflict_partner": 146,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 145,
+  "motion_id": "M004158",
+  "tokens": "a/DET person/NOUN walk/VERB forward/ADV use/VERB their/DET right/ADJ hand/NOUN to/PART steady/VERB themselves/PRON on/ADP an/DET object/NOUN",
+  "texts": {
+   "clean": "a person walks forward using their right hand to steady themselves on an object.",
+   "typo": "a peson wallks forward using thheir right hnad to seady themselves on an object.",
+   "dropout": "a person forward their to steady an object.",
+   "conflict": "a person walks forward using their right hand to steady themselves on an object, and at the same time the person on a swivel chair moved from front to right typing and talking on the phone motions.",
+   "clean_rw": "A person walks forward using their right hand to steady themselves on an object.",
+   "typo_rw": "A person walks forward using their right hand to steady themselves on an object.",
+   "dropout_rw": "A person forwards their hand to steady an object.",
+   "conflict_rw": "A person walks forward using their right hand to steady themselves on an object, while the person on a swivel chair moves from front to right, typing and talking on the phone."
+  },
+  "conflict_partner": 146,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 146,
+  "motion_id": "M004807",
+  "tokens": "a/DET person/NOUN on/ADP a/DET swivel/ADJ chair/NOUN move/VERB from/ADP front/ADV to/ADP right/ADJ typing/NOUN and/CCONJ talk/VERB on/ADP the/DET phone/NOUN motion/NOUN",
+  "texts": {
+   "clean": "a person on a swivel chair moved from front to right typing and talking on the phone motions.",
+   "typo": "a preson on a siwvel chaair moed from front to right typing and taling on the phoe motions.",
+   "dropout": "a person a chair from front to typing and talking phone",
+   "conflict": "a person on a swivel chair moved from front to right typing and talking on the phone motions, and at the same time the person reaches out left arm in front of them, puts their arm down, then reaches again with left arm.",
+   "clean_rw": "A person on a swivel chair moves from front to right, typing and talking on the phone.",
+   "typo_rw": "A person on a swivel chair moves from front to right, typing and talking on the phone motions.",
+   "dropout_rw": "A person moves a chair from front to typing and talking on a phone",
+   "conflict_rw": "A person on a swivel chair moves from front to right while typing and talking on the phone. At the same time, the person reaches out their left arm in front of them, puts their arm down, then reaches again with their left arm."
+  },
+  "conflict_partner": 147,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 147,
+  "motion_id": "M010995",
+  "tokens": "person/NOUN reach/VERB out/ADP left/ADJ arm/NOUN in/ADP front/NOUN of/ADP them/PRON put/VERB their/DET arm/NOUN down/ADP then/ADV reach/VERB again/ADV with/ADP left/ADJ arm/NOUN",
+  "texts": {
+   "clean": "person reaches out left arm in front of them, puts their arm down, then reaches again with left arm.",
+   "typo": "person reches out left arm in front of them, puts their arm dow, then reches agaain wirh lft armm.",
+   "dropout": "person reaches left in front of them, puts reaches again arm.",
+   "conflict": "person reaches out left arm in front of them, puts their arm down, then reaches again with left arm, and at the same time the person attempts to get a rock out of their shoe.",
+   "clean_rw": "Person reaches out left arm in front of them, puts their arm down, then reaches again with left arm.",
+   "typo_rw": "Person reaches out left arm in front of them, puts their arm down, then reaches again with left arm.",
+   "dropout_rw": "Person reaches left in front of them, then reaches again with the arm.",
+   "conflict_rw": "Person reaches out left arm in front of them, puts their arm down, then reaches again with left arm, and at the same time the person attempts to get a rock out of their shoe."
+  },
+  "conflict_partner": 148,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 148,
+  "motion_id": "M009443",
+  "tokens": "a/DET person/NOUN attempt/VERB to/PART get/AUX a/DET rock/NOUN out/SCONJ of/ADP their/DET shoe/NOUN",
+  "texts": {
+   "clean": "a person attempts to get a rock out of their shoe.",
+   "typo": "a person attempts to get a rock out of thrir shoe.",
+   "dropout": "a person attempts to shoe.",
+   "conflict": "a person attempts to get a rock out of their shoe, and at the same time the person seems to be looking for a balance not to fall.",
+   "clean_rw": "A person attempts to get a rock out of their shoe.",
+   "typo_rw": "A person attempts to get a rock out of their shoe.",
+   "dropout_rw": "A person attempts to shoe.",
+   "conflict_rw": "A person attempts to get a rock out of their shoe while simultaneously looking for balance to avoid falling."
+  },
+  "conflict_partner": 149,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 149,
+  "motion_id": "M008851",
+  "tokens": "someone/PRON seem/VERB to/PART be/AUX look/VERB for/ADP a/DET balance/NOUN not/PART to/PART fall/VERB",
+  "texts": {
+   "clean": "someone seems to be looking for a balance not to fall",
+   "typo": "somwone seems to be looknig for a balance not to fall",
+   "dropout": "someone seems to be looking for balance not to",
+   "conflict": "someone seems to be looking for a balance not to fall, and at the same time the person briskly walks foward swinging their right arm back and forth.",
+   "clean_rw": "Someone seems to be looking for a balance not to fall",
+   "typo_rw": "Someone seems to be looking for a balance not to fall",
+   "dropout_rw": "someone seems to be looking for balance not to",
+   "conflict_rw": "Someone seems to be looking for a balance not to fall, and at the same time the person briskly walks forward swinging their right arm back and forth."
+  },
+  "conflict_partner": 150,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 150,
+  "motion_id": "M004183",
+  "tokens": "a/DET person/NOUN briskly/ADV walk/VERB foward/ADJ swinge/VERB their/DET right/ADJ arm/NOUN back/ADV and/CCONJ forth/ADV",
+  "texts": {
+   "clean": "a person briskly walks foward swinging their right arm back and forth.",
+   "typo": "a person brskly walks foward swinging their right arm back and forth.",
+   "dropout": "a person briskly walks foward swinging their back",
+   "conflict": "a person briskly walks foward swinging their right arm back and forth, and at the same time the person right of the dumbbell over his head.",
+   "clean_rw": "A person briskly walks forward swinging their right arm back and forth",
+   "typo_rw": "A person briskly walks forward swinging their right arm back and forth",
+   "dropout_rw": "A person briskly walks forward swinging their back",
+   "conflict_rw": "A person briskly walks forward swinging their right arm back and forth, and at the same time the person lifts the dumbbell over his head."
+  },
+  "conflict_partner": 152,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 151,
+  "motion_id": "M000363",
+  "tokens": "a/DET person/NOUN walk/VERB in/ADP place/NOUN while/SCONJ swinge/VERB their/DET arm/NOUN then/ADV jog/VERB in/ADP place/NOUN",
+  "texts": {
+   "clean": "a person walks in place while swinging their arms, then jogs in place",
+   "typo": "a person walks in place while swinfing their arms, then jpgs in plae",
+   "dropout": "a person place while swinging arms,",
+   "conflict": "a person walks in place while swinging their arms, then jogs in place, and at the same time the person right of the dumbbell over his head.",
+   "clean_rw": "A person walks in place while swinging their arms, then jogs in place",
+   "typo_rw": "A person walks in place while swinging their arms, then jumps in place",
+   "dropout_rw": "A person places their arms while swinging them.",
+   "conflict_rw": "A person walks in place while swinging their arms, then jogs in place, and at the same time the person right of the dumbbell over his head."
+  },
+  "conflict_partner": 152,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 152,
+  "motion_id": "M013175",
+  "tokens": "the/DET person/NOUN right/ADJ of/ADP the/DET dumbbell/NOUN over/ADP his/DET head/NOUN",
+  "texts": {
+   "clean": "the person right of the dumbbell over his head.",
+   "typo": "the person rigght of the dumbbell ovver his head.",
+   "dropout": "the person of the over his head.",
+   "conflict": "the person right of the dumbbell over his head, and at the same time the person running in a line.",
+   "clean_rw": "The person to the right of the dumbbell lifts it over his head.",
+   "typo_rw": "The person lifts the dumbbell over his head to the right.",
+   "dropout_rw": "The person lifts the object over his head.",
+   "conflict_rw": "The person to the right of the dumbbell lifts it over his head, while the person running in a line moves simultaneously."
+  },
+  "conflict_partner": 153,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 153,
+  "motion_id": "M008352",
+  "tokens": "a/DET person/NOUN run/VERB in/ADP a/DET line/NOUN",
+  "texts": {
+   "clean": "a person running in a line",
+   "typo": "a person running in a lie",
+   "dropout": "a person line",
+   "conflict": "a person running in a line, and at the same time the person lowers and walks on all fours to the left.",
+   "clean_rw": "A person running in a line",
+   "typo_rw": "A person running in a lie",
+   "dropout_rw": "a person line",
+   "conflict_rw": "A person runs in a line while simultaneously lowering and walking on all fours to the left."
+  },
+  "conflict_partner": 154,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 154,
+  "motion_id": "M010964",
+  "tokens": "a/DET person/NOUN lower/VERB and/CCONJ walk/VERB on/ADP all/DET four/NOUN to/ADP the/DET left/NOUN",
+  "texts": {
+   "clean": "a person lowers and walks on all fours to the left.",
+   "typo": "a person lowers and walks on all fours to the left.",
+   "dropout": "a person lowers on",
+   "conflict": "a person lowers and walks on all fours to the left, and at the same time the person is doing a shuffling amd tossing motion.",
+   "clean_rw": "A person lowers themselves and walks on all fours to the left.",
+   "typo_rw": "A person lowers themselves and walks on all fours to the left.",
+   "dropout_rw": "a person lowers on",
+   "conflict_rw": "A person lowers and walks on all fours to the left, and at the same time the person is doing a shuffling and tossing motion."
+  },
+  "conflict_partner": 155,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 155,
+  "motion_id": "M000055",
+  "tokens": "a/DET person/NOUN is/AUX do/VERB a/DET shuffle/VERB amd/NOUN toss/VERB motion/NOUN",
+  "texts": {
+   "clean": "a person is doing a shuffling amd tossing motion.",
+   "typo": "a person is doing a shuffling amd tossing motionn.",
+   "dropout": "a person a amd",
+   "conflict": "a person is doing a shuffling amd tossing motion, and at the same time the person slowly sways from side to side, sightly bending his knees.",
+   "clean_rw": "A person is doing a shuffling and tossing motion.",
+   "typo_rw": "A person is doing a shuffling and tossing motion.",
+   "dropout_rw": "a person a amd",
+   "conflict_rw": "A person performs a shuffling and tossing motion while slowly swaying from side to side and slightly bending his knees."
+  },
+  "conflict_partner": 156,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 156,
+  "motion_id": "M003020",
+  "tokens": "a/DET man/NOUN slowly/ADV sway/VERB from/ADP side/NOUN to/ADP side/NOUN sightly/ADV bend/VERB his/DET knee/NOUN",
+  "texts": {
+   "clean": "a man slowly sways from side to side, sightly bending his knees.",
+   "typo": "a man slowly sways from side to sidde, sightly bending his kneed.",
+   "dropout": "a man slowly sways side, knees.",
+   "conflict": "a man slowly sways from side to side, sightly bending his knees, and at the same time the person moves side to side in a zig-zag fashion backwards.",
+   "clean_rw": "A man slowly sways from side to side, slightly bending his knees.",
+   "typo_rw": "A man slowly sways from side to side, slightly bending his knees.",
+   "dropout_rw": "A man slowly sways side to side with his knees",
+   "conflict_rw": "A man slowly sways from side to side, slightly bending his knees, and at the same time the person moves side to side in a zig-zag fashion backwards."
+  },
+  "conflict_partner": 157,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 157,
+  "motion_id": "M007888",
+  "tokens": "a/DET person/NOUN move/VERB side/NOUN to/PART side/VERB in/ADP a/DET zigzag/PROPN fashion/NOUN backwards/ADV",
+  "texts": {
+   "clean": "a person moves side to side in a zig-zag fashion backwards.",
+   "typo": "a person moves sode to sode in a zigg-zag fashoon backwards.",
+   "dropout": "a person moves side to a fashion",
+   "conflict": "a person moves side to side in a zig-zag fashion backwards, and at the same time the person a blind folded person walks around.",
+   "clean_rw": "A person moves side to side in a zig-zag fashion backwards.",
+   "typo_rw": "A person moves sode to sode in a zig-zag fashion backwards.",
+   "dropout_rw": "A person moves side to a fashion",
+   "conflict_rw": "A person moves side to side in a zig-zag fashion backwards while a blindfolded person walks around."
+  },
+  "conflict_partner": 158,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 158,
+  "motion_id": "M014222",
+  "tokens": "a/DET blind/ADJ fold/VERB person/NOUN walk/VERB around/ADV",
+  "texts": {
+   "clean": "a blind folded person walks around.",
+   "typo": "a blinnd folded person walks around.",
+   "dropout": "a blind around.",
+   "conflict": "a blind folded person walks around, and at the same time the person stands still then they throw a football.",
+   "clean_rw": "A blind folded person walks around.",
+   "typo_rw": "A blindfolded person walks around.",
+   "dropout_rw": "a blind around",
+   "conflict_rw": "A blind folded person walks around, and at the same time the person stands still then they throw a football."
+  },
+  "conflict_partner": 159,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ },
+ {
+  "pid": 159,
+  "motion_id": "M001752",
+  "tokens": "a/DET person/NOUN stand/VERB still/ADV then/ADV they/PRON throw/VERB a/DET football/NOUN",
+  "texts": {
+   "clean": "a person stands still then they throw a football",
+   "typo": "a person stands sitll thne theey throw a footballl",
+   "dropout": "a person stands a football",
+   "conflict": "a person stands still then they throw a football, and at the same time the person walks forward, then squats to pick something up with both hands, stands back up, and resumes walking.",
+   "clean_rw": "A person stands still then they throw a football",
+   "typo_rw": "A person stands still then they throw a football",
+   "dropout_rw": "A person stands a football",
+   "conflict_rw": "A person stands still, then throws a football, and at the same time walks forward, then squats to pick something up with both hands, stands back up, and resumes walking."
+  },
+  "conflict_partner": 0,
+  "rewrite_ok": {
+   "clean": true,
+   "typo": true,
+   "dropout": true,
+   "conflict": true
+  }
+ }
+]

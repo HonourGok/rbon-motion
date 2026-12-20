@@ -150,6 +150,37 @@ def main():
         tq.append(row)
     pd.DataFrame(tq).to_csv(os.path.join(a.out, "rewrite_text_quality.csv"), index=False)
 
+    # surface-form sensitivity: rewrites that keep exactly the same words (only case / punctuation change)
+    import re
+    norm = lambda t: re.sub(r"[^a-z ]", "", t.lower()).split()
+    sf, rng2 = [], np.random.default_rng(1)
+    for vi, v in enumerate(VARIANTS):
+        ri = len(VARIANTS) + vi
+        groups = {"identical": [p["pid"] for p in ps if p["texts"][f"{v}_rw"] == p["texts"][v]],
+                  "case_punct_only": [p["pid"] for p in ps if p["texts"][f"{v}_rw"] != p["texts"][v]
+                                      and norm(p["texts"][f"{v}_rw"]) == norm(p["texts"][v])],
+                  "reworded": [p["pid"] for p in ps if norm(p["texts"][f"{v}_rw"]) != norm(p["texts"][v])]}
+        for gname, ids in groups.items():
+            if len(ids) < 2:
+                continue
+            ids = np.array(ids)
+            for k, key in [(0, "skate"), (3, "jerk")]:
+                d = S["phys"][ids, ri, :, k].mean(1) - S["phys"][ids, vi, :, k].mean(1)   # per prompt, N=1 expectation
+                boot = [d[rng2.integers(0, len(d), len(d))].mean() for _ in range(2000)]
+                sf.append({"variant": v, "group": gname, "n_prompts": len(ids), "metric": key,
+                           "typed": float(S["phys"][ids, vi, :, k].mean()), "rewrite": float(S["phys"][ids, ri, :, k].mean()),
+                           "diff": float(d.mean()), "ci_lo": float(np.percentile(boot, 2.5)),
+                           "ci_hi": float(np.percentile(boot, 97.5))})
+            g_t = np.linalg.norm(S["guo_m"][ids, vi] - S["guo_t_clean"][ids][:, None], axis=-1).mean(1)
+            g_r = np.linalg.norm(S["guo_m"][ids, ri] - S["guo_t_clean"][ids][:, None], axis=-1).mean(1)
+            d = g_r - g_t
+            boot = [d[rng2.integers(0, len(d), len(d))].mean() for _ in range(2000)]
+            sf.append({"variant": v, "group": gname, "n_prompts": len(ids), "metric": "guo_dist",
+                       "typed": float(g_t.mean()), "rewrite": float(g_r.mean()), "diff": float(d.mean()),
+                       "ci_lo": float(np.percentile(boot, 2.5)), "ci_hi": float(np.percentile(boot, 97.5))})
+    pd.DataFrame(sf).to_csv(os.path.join(a.out, "rewrite_surface_form.csv"), index=False)
+    print(pd.DataFrame(sf).round(3).to_string())
+
     # cost of the rewrite stage (Kaggle log)
     if a.gen_rw and os.path.exists(os.path.join(a.gen_rw, "rewrites.json")):
         st = json.load(open(os.path.join(a.gen_rw, "rewrites.json")))["stats"]

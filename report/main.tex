@@ -41,7 +41,7 @@ We propose \rgf{}, a reliability-gated fusion of a cross-modal (text $\times$ mo
 A small gate maps deployment-time reliability cues to per-query channel weights and is trained with privileged supervision from the clean intent caption, which exists only at training time.
 We evaluate on 160 HumanML3D test prompts, four text variants and four evidence conditions with five-fold cross-validation repeated three times, and measure semantic quality with the official HumanML3D evaluator, which the selectors never see.
 Best-of-8 selection lowers the held-out MM-Dist from 3.03 to 2.90 on clean prompts, and the two modalities turn out to be reliable in opposite regimes: the text-based verifier is best on clean text, the physics verifier is best on self-contradictory text.
-\rgf{} cuts regret on conflicting prompts from 1.40 to 1.17 relative to fixed fusion (paired bootstrap $+0.21$, 95\% CI $[0.10, 0.34]$), and removing the privileged target removes this gain entirely; on clean text it is slightly worse than fixed fusion ($-0.08$, CI $[-0.16,-0.02]$), and it does not handle noisy joints better than a fixed rule. Selection costs about 0.1\,s of CPU time per query.
+\rgf{} cuts regret on conflicting prompts from 1.40 to 1.17 relative to fixed fusion (paired bootstrap $+0.21$, 95\% CI $[0.10, 0.34]$), and removing the privileged target removes this gain entirely; on clean text it is slightly worse than fixed fusion ($-0.08$, CI $[-0.16,-0.02]$), and it does not handle noisy joints better than a fixed rule. Anchoring the gate at fixed fusion (\rgf{}-R) removes the significant clean-text loss (difference $-0.04$, CI $[-0.09, 0.00]$) and keeps a significant gain on conflicting prompts (1.40 $\to$ 1.26), giving the lowest average regret among learned selectors; a deviation-penalty sweep shows the remaining clean-versus-conflict trade-off. Repairing the prompt with the generator's own LLM rewrite instruction is no substitute: it fixes typos without improving the motion, makes conflicting prompts worse (MM-Dist 5.45 $\to$ 5.84), and raises foot skating by 64\% even when it changes only capitalisation and punctuation. Selection costs about 0.1\,s of CPU time per query.
 \end{abstract}
 
 %=====================================================================
@@ -202,6 +202,25 @@ Three failure types recur.
 The demo (Section~\ref{app:repro}) shows a typical case, a conflict case where \rgf{} recovers the intended action, and cases (a) and (c).
 
 
+\subsection{Is repairing the prompt before generation enough?}
+\label{sec:rewrite}
+The obvious alternative to verifying \emph{after} generation is to repair the text \emph{before} it. HY-Motion ships such a module: an LLM rewrites the user's prompt into a grammatically correct version that must keep every movement and add none, and predicts a duration. We ran its exact instruction template (checked byte for byte against the pinned commit) with Qwen3-8B, thinking disabled, greedy decoding, and HY-Motion's JSON parsing; its fine-tuned Qwen3-30B-A3B prompter does not fit two T4s. All 625 distinct observed texts were rewritten (625/625 valid), and for every rewritten prompt we generated eight candidates with the same seeds, steps, duration and guidance as the main experiment (5{,}120 clips, 6.1\,h on 2$\times$T4), then applied the unchanged selectors (Table~\ref{tab:rewrite}, Fig.~\ref{fig:rewrite}; \nolinkurl{results/rewrite/}).
+
+\emph{(1) The rewrite repairs the text where it can.} Typos are fixed (TMR cosine to the clean caption 0.78 $\to$ 0.96); missing words are mostly not recovered (0.73 $\to$ 0.75); contradictions are kept and smoothed into one fluent sentence (``\dots walking back and forth while simultaneously standing forward doing jumping jacks''), because the instruction forbids deleting movements (0.73 $\to$ 0.69; in 34\% of conflicting prompts the rewrite is closer to the injected action than to the intent).
+\emph{(2) Better text does not give better motion.} Without selection, rewriting lowers MM-Dist for no variant (clean 3.03 $\to$ 3.16, typo 3.34 $\to$ 3.41, dropout 5.34 $\to$ 5.28, none significant) and makes conflicting prompts significantly worse (5.45 $\to$ 5.84; paired bootstrap $-0.39$, CI $[-0.75,-0.04]$). Even completely repaired typos bring no gain: the generator's Qwen3-8B text encoder already absorbs spelling errors.
+\emph{(3) Surface form alone changes physical plausibility.} Foot skating rises in every variant (clean 0.137 $\to$ 0.219\,m). On the 110 clean prompts whose rewrite keeps exactly the same words and changes only capitalisation or punctuation, skating rises from 0.146 to 0.239 ($+0.093$, CI $[0.068, 0.120]$) and MM-Dist from 2.92 to 3.13 ($+0.21$, CI $[0.00, 0.41]$). For the five prompts returned verbatim, the candidates are identical to those of the main run, so the effect is not a pipeline difference. With this data we cannot separate capitalisation from punctuation; HumanML3D captions are mostly lower-case.
+\emph{(4) Selection still helps, but rewriting does not help selection.} On rewritten text \rgf{}-R improves over a single sample on clean, typo and dropout prompts ($+0.20$, $+0.15$, $+0.21$ MM-Dist, all CIs above zero), yet rewriting followed by selection is never significantly better than selection on the typed text, and on conflicting prompts it is significantly worse ($-0.47$, CI $[-0.85,-0.07]$).
+\emph{(5) Cost.} The rewrite needs an 8B LLM (8.1\,+\,9.6\,GB on two T4s in fp16) and 0.83\,s of GPU time per prompt, about nine times the CPU time of selecting among eight candidates.
+For this generator, repairing the text is therefore not a substitute for verifying the output. The verifier-side approach is cheaper, does not depend on the generator, and avoids the side effects of changing the text the generator sees. HY-Motion's fine-tuned prompter may write in the style the generator was trained on and so avoid effect (3); we could not test this on our hardware.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../results/figures/fig_rewrite.pdf}
+\caption{Prompt repair before generation (hatched: generator sees the LLM-rewritten text) vs.\ the typed text, each with a single sample and with \rgf{}-R selection among $N{=}8$ (condition \emph{normal}, mean $\pm$ std over three CV repeats).}
+\label{fig:rewrite}
+\end{figure}
+\input{generated/tab_rewrite}
+
+
 %=====================================================================
 \section{Limitations and conclusions}
 \label{sec:conclusion}
@@ -211,12 +230,14 @@ The demo (Section~\ref{app:repro}) shows a typical case, a conflict case where \
 (2) A text-based and a motion-only verifier are reliable in opposite regimes; this is a property of the modalities, not of our gate, and it makes any single fixed weighting a compromise.
 (3) A small gate trained with privileged clean-intent supervision exploits this on self-contradictory prompts, and the privileged target is necessary for it.
 (4) The unconstrained gate does \emph{not} improve the average case and is slightly worse on clean text. Anchoring it at fixed fusion (\rgf{}-R) removes the significant clean-text loss and gives the lowest average regret among learned selectors, but it gives up part of the conflict gain, and a simple typicality heuristic is as good on average; neither variant beats physics-only selection on noisy evidence.
+(5) Repairing the prompt with an LLM before generation, the generator's own remedy, does not replace selection: it fixes typos without improving the motion, cannot resolve contradictions, raises foot skating through surface-form changes alone, and costs about nine times more per query.
 We therefore present the gate as a robustness component whose operating point ($\lambda$) trades clean-text fidelity against robustness to self-contradictory prompts, not as a general replacement for fixed fusion.
 
 \paragraph{Limitations.}
 The evaluator agrees only partly with the selector-side model and is not a human judgement; we ran no user study.
 Degradations are synthetic and the gate was trained and tested on the same four types, so robustness to unseen degradations is untested.
 The physics half of the regret uses the same metrics as the physics channel.
+The prompt-repair baseline runs HY-Motion's rewrite instruction on Qwen3-8B, not on its fine-tuned 30B prompter.
 Results cover one generator, 160 prompts and $N\le8$; bone-length variation is constant for HY-Motion (fixed-skeleton kinematics) and only matters under noise.
 Next steps: leave-one-degradation-out training, a calibrated abstain option for poor pools, and a short perceptual study.
 
@@ -230,7 +251,7 @@ Next steps: leave-one-degradation-out training, a calibrated abstain option for 
 
 \noindent\textbf{Code, data and results.} Repository \url{\REPOURL}, tag \texttt{\REPOTAG}. \texttt{README.md} lists the dependency versions (\texttt{requirements.txt}), how to obtain HumanML3D texts and the model weights, and every command. All seeds are fixed: prompt sampling 2026, generation seed $1000\cdot\text{pid}+k$, folds $100+\text{rep}$, gate initialisation per fold and repeat. Generated candidates (189\,MB), all scores (\texttt{results/scores.npz}), per-run metrics and the tables and figures in this report are saved in the repository release.
 
-\noindent\textbf{Exact commands.} Generation (Kaggle, 2$\times$T4, about 6.5\,h) runs \nolinkurl{notebooks/02_generate_candidates_kaggle.ipynb}; everything else runs on a CPU in about 15 minutes:
+\noindent\textbf{Exact commands.} Generation (Kaggle, 2$\times$T4, about 6.5\,h) runs \nolinkurl{notebooks/02_generate_candidates_kaggle.ipynb}; the prompt-repair candidates (about 6.9\,h) come from \nolinkurl{scripts/kaggle_rewrite_baseline.py} and are committed in \nolinkurl{data/gen_rw/}; everything else runs on a CPU in about 15 minutes:
 {\footnotesize
 \begin{verbatim}
 python -m rbon.score --gen data/gen --out results/scores.npz \
@@ -240,6 +261,13 @@ python scripts/run_experiments.py --scores results/scores.npz --out results --re
 python scripts/make_figures.py --results results --out results/figures
 python scripts/failure_analysis.py --scores results/scores.npz \
   --gen_prompts data/gen/prompts.json --results results
+python scripts/lambda_sweep.py --scores results/scores.npz --out results
+python scripts/score_rewrites.py --gen_rw data/gen_rw --gen data/gen \
+  --out results/scores_rw.npz --texts $H3D/texts \
+  --all_split $H3D/all.txt --test_split $H3D/test.txt
+python scripts/rewrite_analysis.py --scores results/scores.npz \
+  --scores_rw results/scores_rw.npz --prompts_rw results/prompts_rw.json \
+  --gen_rw data/gen_rw --out results/rewrite
 python scripts/make_report_tables.py --results results --out report/generated
 python scripts/build_demo.py --gen data/gen --scores results/scores.npz --results results \
   --queries 24:clean:normal,103:conflict:normal,119:clean:normal,26:conflict:normal \

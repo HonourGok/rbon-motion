@@ -1,6 +1,7 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Main comparison, evidence condition \emph{normal}, $N{=}8$. MM-Dist ($\downarrow$) and R@3 ($\uparrow$) come from the held-out official evaluator and are computed against the \emph{clean} caption; jerk (m/s$^3$) and foot skating (m/s) are averaged over all four text variants. Mean\,$\pm$\,std over three cross-validation repeats (std omitted when below the last digit). Best non-oracle value in bold.}
 \label{tab:main}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}\toprule
 & \multicolumn{2}{c}{clean text} & typo & dropout & \multicolumn{2}{c}{conflicting text} & \multicolumn{2}{c}{physics (all)}\\
 \cmidrule(lr){2-3}\cmidrule(lr){4-4}\cmidrule(lr){5-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
@@ -15,4 +16,4 @@ Global weights (A1) & 2.92 & 0.846\,$\pm$\,0.001 & 3.24 & \textbf{5.22\,$\pm$\,0
 \rgf{}-R (ours) & 2.91 & \textbf{0.849} & 3.28 & 5.22\,$\pm$\,0.01 & 5.30\,$\pm$\,0.01 & 0.519\,$\pm$\,0.010 & 27.8\,$\pm$\,0.2 & 0.129\,$\pm$\,0.001 \\
 \midrule
 Oracle (upper bound) & 2.34 & 0.908\,$\pm$\,0.002 & 2.52 & 4.12 & 4.33 & 0.649\,$\pm$\,0.002 & 28.1 & 0.142 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}

@@ -112,6 +112,27 @@ def fig_lambda(sw, df, out):
     fig.tight_layout(); fig.savefig(os.path.join(out, "fig_lambda.pdf")); fig.savefig(os.path.join(out, "fig_lambda.png"))
 
 
+def fig_rewrite(tab, out):
+    """Prompt repair (rewrite) vs. verifier-side selection: held-out MM-Dist and foot skating per text variant."""
+    variants = ["clean", "typo", "dropout", "conflict"]
+    combos = [("typed", "random", "typed, N=1", "#9aa0a6", None), ("typed", "rg_res", "typed + RG-Fuse-R", "#9c2f3a", None),
+              ("rewrite", "random", "rewritten, N=1", "#9aa0a6", "//"),
+              ("rewrite", "rg_res", "rewritten + RG-Fuse-R", "#9c2f3a", "//")]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6))
+    x = np.arange(len(variants)); w = 0.2
+    for ax, met, ttl in [(axes[0], "guo_dist", "held-out MM-Dist ↓"), (axes[1], "skate", "foot skating ↓")]:
+        for k, (pipe, sel, lab, col, hatch) in enumerate(combos):
+            d = tab[(tab.pipeline == pipe) & (tab.selector == sel)].set_index("variant").loc[variants]
+            ax.bar(x + (k - 1.5) * w, d[met], w, yerr=d[met + "_std"], color=col, hatch=hatch, edgecolor="white",
+                   linewidth=0.5, label=lab, error_kw=dict(lw=0.6, capsize=1.5))
+        ax.set_xticks(x); ax.set_xticklabels(variants); ax.set_title(ttl, fontsize=9)
+        if met == "guo_dist":
+            ax.set_ylim(2.5, 6.2)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, fontsize=7, frameon=False, loc="lower center", ncol=4)
+    fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(os.path.join(out, "fig_rewrite.pdf")); fig.savefig(os.path.join(out, "fig_rewrite.png"))
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--results", required=True)
@@ -126,4 +147,7 @@ if __name__ == "__main__":
         fig_n(pd.read_csv(os.path.join(a.results, "n_curve.csv")), a.out)
     if os.path.exists(os.path.join(a.results, "lambda_sweep.csv")):
         fig_lambda(pd.read_csv(os.path.join(a.results, "lambda_sweep.csv")), df, a.out)
+    rw = os.path.join(a.results, "rewrite", "rewrite_table.csv")
+    if os.path.exists(rw):
+        fig_rewrite(pd.read_csv(rw), a.out)
     print("figures written to", a.out)

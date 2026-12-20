@@ -92,6 +92,36 @@ python scripts/render_video.py --demo_json results/demo_data.json --out results/
 ```
 Seeds: prompt set 2026; generation seeds `1000*pid + k`; noise 0; CV folds `100 + repeat`; gate init `10*repeat + fold`.
 
+### 4b. Residual gate (RG-Fuse-R) and λ sweep (CPU)
+
+`run_experiments.py` already includes `rg_res` (residual gate, λ chosen per training fold on an inner 80/20 split from
+{3, 1, 0.3, 0.1, 0.03, 0}) and `rg_res_obs` (same without the privileged target); the chosen λ per fold is logged in
+`results/lambda_selection.json`. The fixed-λ sensitivity curve (Fig. `fig_lambda`):
+
+```bash
+python scripts/lambda_sweep.py --scores results/scores.npz --out results      # ~2 min, writes results/lambda_sweep.csv
+```
+
+### 4c. Prompt-repair baseline (LLM rewrite before generation)
+
+HY-Motion's rewrite instruction (byte-identical copy in `rbon/rewrite.py`, asserted against the pinned commit) run by
+Qwen3-8B, then generation with the same seeds/steps/duration as `data/gen`. GPU part on Kaggle (2×T4, Internet on,
+~6.9 h), one notebook cell:
+
+```bash
+!wget -q https://raw.githubusercontent.com/HonourGok/rbon-motion/bc4545cf89b8eaa2b501253b0aaedd3ab7393e2b/scripts/kaggle_rewrite_baseline.py -O run.py
+!python -u run.py --rbon_sha bc4545cf89b8eaa2b501253b0aaedd3ab7393e2b
+```
+
+The outputs used in the report are committed in `data/gen_rw/` (rewrites, 640 `.npz`, logs). CPU part:
+
+```bash
+python scripts/score_rewrites.py --gen_rw data/gen_rw --gen data/gen --out results/scores_rw.npz   --texts data/h3d/texts --all_split data/h3d/all.txt --test_split data/h3d/test.txt     # ~5 min
+python scripts/rewrite_analysis.py --scores results/scores.npz --scores_rw results/scores_rw.npz   --prompts_rw results/prompts_rw.json --gen_rw data/gen_rw --out results/rewrite         # ~2 min
+```
+
+`results/scores.npz` is not touched by this step (the rewrite candidates are scored into a separate file).
+
 **Small runnable example (no GPU, ~3 min):** `python tests/make_fake_gen.py /tmp/fakegen 40` builds synthetic candidate
 sets from TMR's VAE decoder with injected artefacts, then run the commands above with `--gen /tmp/fakegen`.
 

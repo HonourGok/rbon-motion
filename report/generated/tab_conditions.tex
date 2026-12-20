@@ -1,6 +1,7 @@
 \begin{table}[t]\centering\footnotesize\setlength{\tabcolsep}{3pt}
 \caption{Regret to the oracle ($\downarrow$) under the composite held-out utility, by text variant group and evidence condition. ``Degraded'' averages typo, dropout and conflict. Under \emph{no text} the semantic selector falls back to the first candidate; under \emph{no phys.}\ every fusion method reduces to the semantic score.}
 \label{tab:conditions}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccccccc@{}}\toprule
 & \multicolumn{4}{c}{clean text} & \multicolumn{4}{c}{degraded text}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
@@ -13,4 +14,4 @@ Heuristic weights (no learning) & 1.30\,$\pm$\,0.01 & 1.12 & 1.54 & \textbf{1.47
 Global weights (A1) & 1.33 & \textbf{1.10} & 1.49 & 1.47 & 1.24 & 1.02 & 1.51 & 1.40 \\
 \rgf{} (ours) & 1.38\,$\pm$\,0.01 & 1.18\,$\pm$\,0.03 & 1.49 & 1.56\,$\pm$\,0.02 & 1.18 & 1.03\,$\pm$\,0.01 & 1.51 & 1.44\,$\pm$\,0.01 \\
 \rgf{}-R (ours) & 1.35\,$\pm$\,0.01 & 1.10\,$\pm$\,0.02 & 1.49 & 1.48\,$\pm$\,0.02 & 1.21\,$\pm$\,0.01 & \textbf{1.01\,$\pm$\,0.01} & 1.51 & 1.41\,$\pm$\,0.02 \\
-\bottomrule\end{tabular}\end{table}
+\bottomrule\end{tabular}}\end{table}
