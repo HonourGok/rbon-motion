@@ -1,0 +1,9 @@
+variant,pool_bad,n,regret,delta_vs_fixed
+clean,False,106,1.515,-0.041
+clean,True,54,1.122,-0.163
+conflict,False,58,1.191,0.293
+conflict,True,102,1.181,0.166
+dropout,False,64,1.005,0.017
+dropout,True,96,1.219,0.057
+typo,False,99,1.257,0.044
+typo,True,61,1.159,-0.106

@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering\small
+\caption{Closest alternatives. \cmark/\xmark: capability present/absent in the cited work. Our setting needs all four right-hand columns.}
+\label{tab:alternatives}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{2.75cm} X c c c c@{}}
+\toprule
+System & What it does / how signals are combined & \shortstack{Text$\times$\\motion} & \shortstack{Physics} & \shortstack{Per-query\\weighting} & \shortstack{Tested on\\degraded inputs}\\
+\midrule
+HY-Motion RL stage \citep{hymotion2025} & DPO then Flow-GRPO with semantic and physics rewards, \emph{training time} only; one sample at test time & \cmark & \cmark & \xmark & \xmark\\
+TEXEDO \citep{cao2026texedo} & best-of-$N$ for humanoids; global feasibility threshold, then argmax text score & \cmark & \cmark & \xmark & \xmark\\
+MotionCritic \citep{wang2025motioncritic} & learned human-preference critic of motion quality; metric or fine-tuning loss & \xmark & \cmark & \xmark & \xmark\\
+TMR re-ranking \citep{petrovich2023tmr} & contrastive text--motion space; rank by cosine & \cmark & \xmark & \xmark & \xmark\\
+PhysDiff / ReinDiffuse \citep{yuan2023physdiff,han2024reindiffuse} & physics projection or RL inside the generator; simulator or re-training required & \xmark & \cmark & \xmark & \xmark\\
+QMF / PDF \citep{zhang2023qmf,cao2024pdf} & uncertainty-aware dynamic fusion for multimodal \emph{classification} & n/a & n/a & \cmark & \cmark\\
+\midrule
+\textbf{\rgf{} (ours)} & frozen generator; reliability gate weights each verifier channel per query; privileged training & \cmark & \cmark & \cmark & \cmark\\
+\bottomrule
+\end{tabularx}
+\end{table}

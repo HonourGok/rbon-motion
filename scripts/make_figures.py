@@ -1,0 +1,105 @@
+"""Figures for the report from results/ (all_metrics.csv, gate_weights.jsonl, n_curve.csv)."""
+import argparse
+import json
+import os
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+
+plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False, "figure.dpi": 150})
+ORDER = ["random", "sem", "phys", "zsum", "global", "rg_fuse", "oracle"]
+LAB = {"random": "N=1", "sem": "Sem.", "phys": "Phys.", "zsum": "Fixed\nfusion", "global": "Global\nweights",
+       "rg_fuse": "RG-Fuse", "oracle": "Oracle", "heur": "Heur.", "rg_obs": "A2", "rg_text": "A3", "rg_disp": "A4"}
+COL = {"random": "#9aa0a6", "sem": "#4e79a7", "phys": "#f28e2b", "zsum": "#76b7b2", "global": "#59a14f",
+       "rg_fuse": "#e15759", "oracle": "#bab0ac", "heur": "#b07aa1"}
+VARS = ["clean", "typo", "dropout", "conflict"]
+CONDS = ["normal", "text_missing", "phys_missing", "noisy"]
+
+
+def fig_main(df, out):
+    fig, axes = plt.subplots(1, 3, figsize=(10, 2.8))
+    d = df[df.cond == "normal"]
+    for ax, metric, title in zip(axes, ["guo_dist", "jerk", "skate"],
+                                 ["Held-out MM-Dist ↓ (official evaluator)", "Jerk ↓ (m/s³)", "Foot skating ↓ (m/s)"]):
+        w = 0.8 / len(VARS)
+        for k, v in enumerate(VARS):
+            g = d[d.variant == v].groupby("method")[metric]
+            m, s = g.mean().reindex(ORDER), g.std().reindex(ORDER).fillna(0)
+            ax.bar(np.arange(len(ORDER)) + (k - 1.5) * w, m, w, yerr=s, label=v, alpha=.85,
+                   color=plt.cm.Set2(k), capsize=1.5, linewidth=0)
+        ax.set_xticks(range(len(ORDER))); ax.set_xticklabels([LAB[o] for o in ORDER], fontsize=7, rotation=35, ha="right")
+        ax.set_title(title, fontsize=9)
+        ax.set_ylim(2.0 if metric == "guo_dist" else 0, None)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, title="text variant", fontsize=7, title_fontsize=7, ncol=4, loc="upper center",
+               bbox_to_anchor=(0.5, 1.0), frameon=False)
+    fig.tight_layout(rect=(0, 0, 1, 0.9)); fig.savefig(os.path.join(out, "fig_main.pdf")); fig.savefig(os.path.join(out, "fig_main.png"))
+
+
+def fig_conditions(df, out):
+    fig, axes = plt.subplots(1, 4, figsize=(10, 2.6), sharey=True)
+    meths = ["random", "sem", "phys", "zsum", "heur", "global", "rg_fuse", "oracle"]
+    for ax, c in zip(axes, CONDS):
+        d = df[df.cond == c].groupby(["rep", "method"]).regret.mean().reset_index()
+        g = d.groupby("method").regret
+        m, s = g.mean().reindex(meths), g.std().reindex(meths).fillna(0)
+        ax.bar(range(len(meths)), m, yerr=s, color=[COL[x] for x in meths], capsize=2)
+        ax.set_xticks(range(len(meths))); ax.set_xticklabels([LAB[x] for x in meths], fontsize=6.5, rotation=35, ha="right")
+        ax.set_title(c.replace("_", " "), fontsize=9)
+    axes[0].set_ylabel("regret to oracle ↓\n(held-out utility)")
+    fig.tight_layout(); fig.savefig(os.path.join(out, "fig_conditions.pdf")); fig.savefig(os.path.join(out, "fig_conditions.png"))
+
+
+def fig_gate(gw, out):
+    gw = gw.copy()
+    W = np.array(gw.w.tolist())
+    gw["sem_share"] = W[:, 0] / (W.sum(1) + 1e-9)
+    fig, ax = plt.subplots(figsize=(7, 2.6))
+    pos, labels, data = [], [], []
+    k = 0
+    for c in CONDS:
+        for v in VARS:
+            data.append(gw[(gw.cond == c) & (gw.variant == v)].sem_share.values)
+            pos.append(k); labels.append({"clean":"clean","typo":"typo","dropout":"drop","conflict":"confl"}[v]); k += 1
+        k += 1
+    bp = ax.boxplot(data, positions=pos, widths=.7, showfliers=False, patch_artist=True)
+    for i, b in enumerate(bp["boxes"]):
+        b.set_facecolor(plt.cm.Set2(i % 4)); b.set_alpha(.8)
+    ax.set_xticks(pos); ax.set_xticklabels(labels, fontsize=6.5, rotation=0)
+    for j, c in enumerate(CONDS):
+        ax.text(j * 5 + 1.5, ax.get_ylim()[1] * 0.98, c.replace("_", " "), ha="center", va="top", fontsize=8)
+    ax.set_ylabel("semantic weight share\nw_sem / Σw")
+    fig.tight_layout(); fig.savefig(os.path.join(out, "fig_gate.pdf")); fig.savefig(os.path.join(out, "fig_gate.png"))
+
+
+def fig_n(curve, out):
+    fig, axes = plt.subplots(1, 2, figsize=(7, 2.6))
+    base = curve[curve.N == 1]
+    for ax, metric, t in zip(axes, ["guo_dist", "jerk"], ["held-out MM-Dist ↓", "jerk ↓"]):
+        for m in ["sem", "phys", "zsum", "rg_fuse", "oracle"]:
+            d = curve[curve.method == m]
+            g = pd.concat([base.assign(method=m), d]).groupby("N")[metric]
+            ax.errorbar(g.mean().index, g.mean().values, yerr=g.std().values, label=LAB[m].replace("\n", " "),
+                        color=COL[m], marker="o", ms=3, capsize=2)
+        ax.set_xscale("log", base=2); ax.set_xticks([1, 2, 4, 8]); ax.set_xticklabels([1, 2, 4, 8])
+        ax.set_xlabel("candidates N (generation cost ∝ N)"); ax.set_title(t, fontsize=9)
+    axes[0].legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(os.path.join(out, "fig_n_curve.pdf")); fig.savefig(os.path.join(out, "fig_n_curve.png"))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    os.makedirs(a.out, exist_ok=True)
+    df = pd.read_csv(os.path.join(a.results, "all_metrics.csv"))
+    fig_main(df, a.out)
+    fig_conditions(df, a.out)
+    fig_gate(pd.read_json(os.path.join(a.results, "gate_weights.jsonl"), lines=True), a.out)
+    if os.path.exists(os.path.join(a.results, "n_curve.csv")):
+        fig_n(pd.read_csv(os.path.join(a.results, "n_curve.csv")), a.out)
+    print("figures written to", a.out)

@@ -1,0 +1,13 @@
+{
+ "timing_scoring": {
+  "tmr_motion": 37.48918354511261,
+  "guo_motion": 134.20464372634888,
+  "physics": 8.611201286315918,
+  "n": 5312,
+  "tmr_text_per_text": 0.024611880481243135,
+  "tmr_motion_per_cand": 0.007057451721594994,
+  "guo_motion_per_cand": 0.025264428412339772,
+  "physics_per_cand": 0.0016210845795022436
+ },
+ "cv_seconds": 49.02981519699097
+}

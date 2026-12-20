@@ -1,0 +1,15 @@
+\begin{table}[t]\centering\small
+\caption{Resource use. Selecting among $N{=}8$ candidates adds about 94 ms of CPU time, versus 8.1 s of GPU time for each extra candidate. On the 24-prompt subset, fixed fusion at 25 steps reaches MM-Dist 3.22 vs.\ 3.54 for a single 25-step sample and 3.60 for a single 50-step sample: doubling the sampling steps does not improve the held-out score, while selection does.}
+\label{tab:cost}
+\begin{tabular}{@{}lrr@{}}\toprule
+Operation & time & memory / size\\\midrule
+Generate one candidate, 25 steps (T4, fp32) & 8.1 s & peak 3.8 GB\\
+Generate one candidate, 50 steps (T4, fp32) & 16.1 s & peak 3.9 GB\\
+Encode one prompt (Qwen3-8B on 2$\times$T4 + CLIP), once per prompt & 4.1 s & 13.6 + 7.5 GB\\
+TMR text embedding, per query (CPU) & 25 ms & --\\
+TMR motion embedding, per candidate (CPU) & 7.1 ms & --\\
+Physics metrics, per candidate (CPU) & 1.6 ms & --\\
+Gate forward pass, per query (CPU) & $<$0.1 ms & 582 parameters\\
+Gate training, one fold (CPU, 400 epochs) & 3.3 s & --\\
+Held-out evaluator, per candidate (evaluation only) & 25 ms & --\\
+\bottomrule\end{tabular}\end{table}

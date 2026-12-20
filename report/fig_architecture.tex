@@ -1,0 +1,44 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, inner sep=3pt},
+  frozen/.style={box, fill=gray!12},
+  learn/.style={box, fill=red!12, draw=BrickRed, thick},
+  data/.style={box, fill=blue!6, draw=MidnightBlue},
+  priv/.style={box, dashed, fill=orange!8, draw=orange!80!black},
+  arr/.style={-{Stealth[length=1.8mm]}, thick},
+  soft/.style={-{Stealth[length=1.6mm]}, gray!70!black}]
+% top row: generation and the two verifiers
+\node[data]   (txt)   at (0.9, 0)    {observed text $\tilde t$\\{\scriptsize may be degraded}};
+\node[frozen] (gen)   at (3.6, 0)    {HY-Motion-Lite\\{\scriptsize frozen, $N$ seeds}};
+\node[data]   (cands) at (6.3, 0)    {$N$ candidates\\{\scriptsize 22 joints, 30\,fps}};
+\node[frozen] (tmr)   at (9.1, 0.75) {TMR scorer\\{\scriptsize text $\times$ motion}};
+\node[frozen] (phys)  at (9.1,-0.75) {physics checks\\{\scriptsize motion only}};
+\node[box]    (zs)    at (11.3, 0.75) {$z_{\text{sem}}$};
+\node[box]    (zp)    at (11.3,-0.75) {$z_{\text{phys}}\in\mathbb{R}^5$};
+\node[box, text width=2.9cm] (fuse) at (14.35, 0) {$\sigma_c = w_0 z_{\text{sem},c}$\\$-\sum_k w_k z_{\text{phys},c,k}$\\[1pt]$\hat c=\arg\max_c \sigma_c$};
+\node[data]   (out)   at (15.25,-2.35) {selected\\clip $m_{\hat c}$};
+% bottom row: reliability gate
+\node[box] (rel) at (4.4,-2.35) {reliability cues $r\in\mathbb{R}^{11}$\\{\scriptsize text: typicality, fragmentation, length}\\{\scriptsize scores: spread, margin, diversity, jerk level}\\{\scriptsize missing-channel flags}};
+\node[learn]  (gate)  at (9.6,-2.35) {gate $g_\theta$ (MLP)\\{\scriptsize $w=\mathrm{softplus}(g_\theta(r))\in\mathbb{R}^6_{\ge0}$}};
+\node[priv]   (clean) at (9.6,-3.95) {clean intent $t^\star$ \textbf{(training only)}\\{\scriptsize builds the ListNet target $u$}};
+% arrows
+\draw[arr] (txt) -- (gen);
+\draw[arr] (gen) -- (cands);
+\draw[arr] (cands.east) -- ++(0.35,0) |- (tmr.west);
+\draw[arr] (cands.east) -- ++(0.35,0) |- (phys.west);
+\draw[arr] (txt.north) -- ++(0,1.05) -| (tmr.north);
+\draw[arr] (tmr) -- (zs);
+\draw[arr] (phys) -- (zp);
+\draw[arr] (zs.east) -- ++(0.35,0) |- ([yshift=2mm]fuse.west);
+\draw[arr] (zp.east) -- ++(0.35,0) |- ([yshift=-2mm]fuse.west);
+\draw[soft] (txt.south) |- ([yshift=4mm]rel.west);
+\draw[soft] (zp.south) -- ++(0,-0.45) -| ([xshift=20mm]rel.north) node[pos=0.25, above, font=\scriptsize, text=gray!70!black] {score statistics};
+\draw[arr] (rel) -- (gate);
+\draw[arr] (gate.east) -| ([xshift=-9mm]fuse.south);
+\draw[arr] (out.north |- fuse.south) -- (out.north);
+\draw[arr, dashed, orange!80!black] (clean) -- (gate);
+\end{tikzpicture}
+\caption{\rgf{}. Grey: frozen pretrained models; red: the only learned component (582 parameters); dashed orange: privileged information that exists only at training time. Thin grey arrows: the reliability cues are computed from the observed text and from the two verifiers' score distributions. The official HumanML3D evaluator used for evaluation is not part of the pipeline.}
+\label{fig:arch}
+\end{figure}

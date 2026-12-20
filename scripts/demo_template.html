@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RG-Fuse demo — reliability-gated best-of-N for text-to-motion</title>
+<meta name="claude:search" content="Interactive demo of best-of-N selection for text-to-motion generation. Eight generated skeleton animations per text prompt play side by side, with badges showing which candidate each selection method picks and a bar showing the learned weights between semantic and physics scores. Viewers switch between a typical case and degraded or failing cases.">
+<style>
+  :root { --ink:#1d1f23; --mute:#6b7280; --line:#e5e7eb; --bg:#fafaf9; --card:#fff;
+          --rg:#e15759; --sem:#4e79a7; --phys:#f28e2b; --zsum:#76b7b2; --rand:#9aa0a6; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:20px 28px 8px; }
+  h1 { font-size:19px; margin:0 0 4px; letter-spacing:-.01em; }
+  .sub { color:var(--mute); font-size:13px; max-width:980px; }
+  .bar { display:flex; gap:12px; align-items:center; flex-wrap:wrap; padding:10px 28px; border-bottom:1px solid var(--line); background:#fff; position:sticky; top:0; z-index:2; }
+  select, button { font:inherit; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:#fff; cursor:pointer; }
+  button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .texts { padding:14px 28px 4px; display:grid; grid-template-columns: 1fr 1fr; gap:14px; max-width:1200px; }
+  .tbox { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .tbox b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--mute); margin-bottom:3px; }
+  .gate { padding:6px 28px 0; max-width:1200px; }
+  .gbar { display:flex; height:22px; border-radius:6px; overflow:hidden; border:1px solid var(--line); background:#fff; }
+  .gbar div { display:flex; align-items:center; justify-content:center; font-size:11px; color:#fff; white-space:nowrap; overflow:hidden; }
+  .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--mute); margin:8px 0 0; }
+  .legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:5px; vertical-align:-1px; background:var(--c); }
+  .grid { display:grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap:12px; padding:14px 28px 28px; max-width:1200px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px; position:relative; }
+  .card.best { box-shadow: 0 0 0 2px var(--rg); }
+  canvas { width:100%; aspect-ratio: 1 / 1; display:block; border-radius:8px; background:linear-gradient(#fff,#f6f6f4); }
+  .badges { position:absolute; top:12px; left:12px; display:flex; gap:4px; flex-wrap:wrap; max-width:85%; }
+  .badge { font-size:10.5px; padding:2px 6px; border-radius:999px; color:#fff; background:var(--c); }
+  .meta { display:grid; grid-template-columns: 1fr 1fr 1fr; gap:2px 6px; font-size:11.5px; color:var(--mute); margin-top:6px; }
+  .meta b { color:var(--ink); font-weight:600; }
+  .idx { position:absolute; top:12px; right:14px; font-size:11px; color:var(--mute); }
+  @media (max-width: 900px) { .grid { grid-template-columns: repeat(2, minmax(0,1fr)); } .texts { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Reliability-gated best-of-N selection for text-to-motion</h1>
+  <div class="sub">Eight candidates from frozen HY-Motion-1.0-Lite for one query. Badges show which candidate each selector picks.
+  <i>Held-out dist</i> is measured with the official HumanML3D evaluator against the <b>clean intent</b> (lower is better). The selectors never see it.</div>
+</header>
+<div class="bar">
+  <label>Query <select id="q"></select></label>
+  <button id="play" class="on">Pause</button>
+  <label>Speed <select id="spd"><option>0.5</option><option selected>1</option><option>2</option></select></label>
+</div>
+<div class="texts">
+  <div class="tbox"><b>What the user typed (seen by generator and selectors)</b><span id="obs"></span></div>
+  <div class="tbox"><b>Clean intent (privileged; evaluation only)</b><span id="clean"></span></div>
+</div>
+<div class="gate">
+  <div style="font-size:12px;color:var(--mute);margin-bottom:4px">RG-Fuse channel weights for this query (<span id="cond"></span>)</div>
+  <div class="gbar" id="gbar"></div>
+  <div class="legend">
+    <span style="--c:var(--rg)">RG-Fuse (ours)</span><span style="--c:var(--sem)">Semantic only</span>
+    <span style="--c:var(--phys)">Physics only</span><span style="--c:var(--zsum)">Fixed fusion</span><span style="--c:var(--rand)">Single sample</span>
+  </div>
+</div>
+<div class="grid" id="grid"></div>
+<script>
+const DATA = /*DATA*/null;
+const COLORS = {rg_fuse:'var(--rg)', sem:'var(--sem)', phys:'var(--phys)', zsum:'var(--zsum)', random:'var(--rand)'};
+const LABEL = {rg_fuse:'RG-Fuse', sem:'Sem', phys:'Phys', zsum:'Fixed', random:'N=1'};
+const GCOL = ['#4e79a7','#f28e2b','#edc948','#b07aa1','#ff9da7','#9c755f'];
+const GNAME = ['semantic','skate','penetr.','float','jerk','bone'];
+const qs = document.getElementById('q'), grid = document.getElementById('grid');
+DATA.queries.forEach((q, i) => { const o = document.createElement('option'); o.value = i;
+  o.textContent = `#${q.pid} · ${q.variant} · ${q.cond.replace('_',' ')}`; qs.appendChild(o); });
+let cur = 0, t0 = performance.now(), playing = true, speed = 1, canv = [];
+function css(v){ return getComputedStyle(document.documentElement).getPropertyValue(v.slice(4,-1)).trim(); }
+function build(){
+  const q = DATA.queries[cur];
+  document.getElementById('obs').textContent = q.observed;
+  document.getElementById('clean').textContent = q.clean;
+  document.getElementById('cond').textContent = 'text variant: ' + q.variant + ', evidence: ' + q.cond.replace('_',' ');
+  const gb = document.getElementById('gbar'); gb.innerHTML = '';
+  if (q.gate){ const s = q.gate.reduce((a,b)=>a+b,0)||1;
+    q.gate.forEach((w,k)=>{ const d=document.createElement('div'); d.style.width=(100*w/s)+'%'; d.style.background=GCOL[k];
+      d.textContent = (100*w/s>7) ? `${GNAME[k]} ${(100*w/s).toFixed(0)}%` : ''; d.title = `${GNAME[k]}: ${(100*w/s).toFixed(1)}%`; gb.appendChild(d); }); }
+  grid.innerHTML = ''; canv = [];
+  const best = q.guo_dist.indexOf(Math.min(...q.guo_dist));
+  q.joints.forEach((J, c) => {
+    const card = document.createElement('div'); card.className = 'card' + (q.picks.rg_fuse === c ? ' best' : '');
+    const cv = document.createElement('canvas'); cv.width = 440; cv.height = 440; card.appendChild(cv);
+    const b = document.createElement('div'); b.className = 'badges';
+    Object.entries(q.picks).forEach(([m, i]) => { if (i === c){ const s=document.createElement('span'); s.className='badge';
+      s.style.setProperty('--c', COLORS[m]); s.textContent = LABEL[m]; b.appendChild(s);} });
+    card.appendChild(b);
+    const id = document.createElement('div'); id.className='idx'; id.textContent = 'cand ' + c + (c===best?' · best held-out':''); card.appendChild(id);
+    const m = document.createElement('div'); m.className = 'meta';
+    m.innerHTML = `<div>held-out dist<br><b>${q.guo_dist[c].toFixed(2)}</b></div><div>sem (typed)<br><b>${q.sem_obs[c].toFixed(2)}</b></div><div>phys z<br><b>${q.z_phys[c].toFixed(2)}</b></div>`;
+    card.appendChild(m); grid.appendChild(card); canv.push({cv, J});
+  });
+}
+function proj(p, cx, cz, s){ // oblique view: azimuth 35deg, elevation 18deg
+  const a = 35*Math.PI/180, e = 18*Math.PI/180;
+  const x = p[0]-cx, y = p[1], z = p[2]-cz;
+  const xr = x*Math.cos(a) - z*Math.sin(a), zr = x*Math.sin(a) + z*Math.cos(a);
+  return [220 + s*xr, 330 - s*(y*Math.cos(e) - zr*Math.sin(e))];
+}
+function draw(now){
+  if (playing) t0 += 0; const t = ((now - t0)/1000) * speed;
+  canv.forEach(({cv, J}) => {
+    const g = cv.getContext('2d'), T = J.length, f = Math.floor(t*DATA.fps) % T;
+    let xs = J.map(fr=>fr[0][0]), zs = J.map(fr=>fr[0][2]);
+    const cx = (Math.min(...xs)+Math.max(...xs))/2, cz = (Math.min(...zs)+Math.max(...zs))/2;
+    const ext = Math.max(Math.max(...xs)-Math.min(...xs), Math.max(...zs)-Math.min(...zs), 150);
+    const s = 300/ (ext + 160);
+    g.clearRect(0,0,440,440);
+    g.strokeStyle = '#e6e6e2'; g.lineWidth = 1;
+    for (let k=-5;k<=5;k++){ const st=60; let a=proj([cx+k*st,0,cz-5*st],cx,cz,s), b=proj([cx+k*st,0,cz+5*st],cx,cz,s);
+      g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); a=proj([cx-5*st,0,cz+k*st],cx,cz,s); b=proj([cx+5*st,0,cz+k*st],cx,cz,s);
+      g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
+    g.strokeStyle = 'rgba(225,87,89,.35)'; g.lineWidth = 2; g.beginPath();
+    J.slice(0,f+1).forEach((fr,i)=>{ const p=proj([fr[0][0],0,fr[0][2]],cx,cz,s); i?g.lineTo(...p):g.moveTo(...p); }); g.stroke();
+    const P = J[f].map(p=>proj(p,cx,cz,s));
+    g.lineCap='round'; g.lineWidth = 3.2;
+    DATA.parents.forEach((pa, j) => { if (pa<0) return;
+      const left = [1,4,7,10,13,16,18,20].includes(j), right = [2,5,8,11,14,17,19,21].includes(j);
+      g.strokeStyle = left ? '#4e79a7' : right ? '#e15759' : '#2b2d31';
+      g.beginPath(); g.moveTo(...P[pa]); g.lineTo(...P[j]); g.stroke(); });
+    g.fillStyle = '#2b2d31'; g.beginPath(); g.arc(...P[15], 6, 0, 7); g.fill();
+  });
+  requestAnimationFrame(draw);
+}
+let pausedAt = null;
+document.getElementById('play').onclick = e => { playing = !playing; e.target.textContent = playing ? 'Pause' : 'Play';
+  e.target.classList.toggle('on', playing); if (!playing) pausedAt = performance.now(); else { t0 += performance.now() - pausedAt; } };
+document.getElementById('spd').onchange = e => { speed = parseFloat(e.target.value); };
+qs.onchange = () => { cur = +qs.value; build(); };
+const _raf = draw; draw = function(now){ if (!playing){ requestAnimationFrame(draw); return; } _raf(now); };
+build(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>

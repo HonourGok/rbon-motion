@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+data/*.zip
+*.egg-info/
+.ipynb_checkpoints/
+report/*.aux
+report/*.log
+report/*.fls
+report/*.fdb_latexmk
+report/*.out
+report/*.blg

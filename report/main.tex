@@ -1,0 +1,238 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,tabularx,multirow}
+\usepackage{graphicx}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\usepackage{enumitem}
+\usepackage{pifont}
+\newcommand{\cmark}{\textcolor{ForestGreen}{\ding{51}}}\newcommand{\xmark}{\textcolor{BrickRed}{\ding{55}}}
+\setlist{itemsep=1pt,topsep=3pt}
+\IfFileExists{../results/numbers.tex}{\input{../results/numbers.tex}}{}
+\providecommand{\res}[1]{\textcolor{red}{[#1]}}
+\newcommand{\rgf}{\textsc{RG-Fuse}}
+
+\title{\vspace{-1.2cm}\textbf{Reliability-Gated Multimodal Verification for\\Best-of-$N$ Text-to-Motion Generation}\\[2pt]
+\large YZM5110 Multimodal Learning --- Practical Project}
+\author{\STUDENTNAME\\[2pt]
+\small Repository: \url{\REPOURL} \quad (tag \texttt{\REPOTAG})}
+\date{23 December 2026}
+\providecommand{\STUDENTNAME}{Student name}
+\providecommand{\REPOURL}{https://github.com/HonourGok/rbon-motion}
+\providecommand{\REPOTAG}{v1.0}
+
+\begin{document}
+\maketitle
+\vspace{-0.6cm}
+\begin{abstract}
+\noindent
+Text-to-motion generators sample several plausible animations for one prompt, but a user can only use one, and today it is either the first sample or the one chosen by a fixed rule that combines a text--motion matching score with physics checks.
+Both pieces of evidence can be unreliable for a given query: a misspelled, under-specified or self-contradictory prompt makes the cross-modal score confidently wrong, and noisy or incomplete joint data corrupts the physics checks.
+We propose \rgf{}, a reliability-gated fusion of a cross-modal (text $\times$ motion) verifier and a motion-only physics verifier for best-of-$N$ selection on top of a frozen generator (HY-Motion-1.0-Lite).
+A small gate maps deployment-time reliability cues to per-query channel weights and is trained with privileged supervision from the clean intent caption, which exists only at training time.
+We evaluate on 160 HumanML3D test prompts, four text variants and four evidence conditions with five-fold cross-validation repeated three times, and measure semantic quality with the official HumanML3D evaluator, which the selectors never see.
+Best-of-8 selection lowers the held-out MM-Dist from 3.03 to 2.90 on clean prompts, and the two modalities turn out to be reliable in opposite regimes: the text-based verifier is best on clean text, the physics verifier is best on self-contradictory text.
+\rgf{} cuts regret on conflicting prompts from 1.40 to 1.17 relative to fixed fusion (paired bootstrap $+0.21$, 95\% CI $[0.10, 0.34]$), and removing the privileged target removes this gain entirely; on clean text it is slightly worse than fixed fusion ($-0.08$, CI $[-0.16,-0.02]$), and it does not handle noisy joints better than a fixed rule. Selection costs about 0.1\,s of CPU time per query.
+\end{abstract}
+
+%=====================================================================
+\section{Problem, intended use and measurable success criteria}
+\label{sec:problem}
+\paragraph{Users and their need.} The intended users are animators, indie game developers and technical artists who type a short description (``a person walks forward, then squats to pick something up'') and need one clip they can drop into a scene without inspecting a grid of samples.
+Modern generators such as HY-Motion~\citep{hymotion2025} are strong but still produce clips with foot sliding, jitter or the wrong action, and their authors list foot sliding and extreme physical interactions as open problems.
+Sampling $N$ candidates is cheap relative to the cost of a human reviewing them, so the practical question is \emph{which candidate to hand to the user}.
+
+\paragraph{Information actually available.} At deployment the system has (i) the text the user typed, which may contain typos, omissions or contradictions, and (ii) the generated joint trajectories of the $N$ candidates, which may reach the selector through a lossy export (noise) or a rig without some joints (missing evidence).
+It does \emph{not} have the user's clean intent, a reference motion, or human ratings.
+
+\paragraph{Success criteria (fixed before running experiments).}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Semantic fidelity to the intent}: lower text--motion distance (MM-Dist) and higher R-precision of the selected clip w.r.t.\ the \emph{clean} caption, measured with a held-out evaluator~\citep{guo2022humanml3d} that is never used for selection or training.
+\item \textbf{Physical plausibility}: lower foot skating, ground penetration, floating, jerk and bone-length variation of the selected clip.
+\item \textbf{Robustness}: under degraded text or unreliable evidence the selector must not fall below the single-sample baseline and should keep most of its clean-condition gain.
+\item \textbf{Cost}: selection overhead must be negligible relative to generating one extra candidate.
+\end{enumerate}
+The combined utility used for regret is $U=z(-\text{MM-Dist})-\overline{z(\log(1+\text{physics}))}$, standardised within each candidate set and always computed on the clean joints and the clean caption.
+Its semantic half comes from a model the selectors never see; its physics half uses the same five metrics as the physics channel, so regret favours physics-heavy selectors and we report MM-Dist and R-precision separately as the strictly held-out numbers.
+
+%=====================================================================
+\section{Closest alternatives and novelty}
+\label{sec:novelty}
+\input{tab_alternatives}
+
+\paragraph{Novelty statement.}
+\textbf{(1) Unresolved problem.} Existing test-time selectors for text-to-motion combine their verifiers with a fixed rule; TEXEDO~\citep{cao2026texedo}, the closest system, filters candidates with a global feasibility threshold and then maximises a text-alignment score, and reports no tests with noisy, misspelled, conflicting or missing text or with unreliable verifier inputs. Training-time alignment such as the RL stage of HY-Motion~\citep{hymotion2025} offers no per-query check at all.
+\textbf{(2) What we develop.} \rgf{}: a gate that predicts per-query, per-channel weights from reliability cues available at deployment, trained listwise with privileged clean-intent supervision~\citep{vapnik2015lupi}; plus an evaluation protocol with a held-out evaluator and four realistic degradation types.
+\textbf{(3) Why multimodal.} The cross-modal channel is the only one that can tell \emph{which} action was performed; the motion-only channel is the only one that sees foot sliding and jitter. Their reliabilities move in different directions across queries, so neither modality alone nor any fixed combination is optimal everywhere.
+\textbf{(4) Test.} Section~\ref{sec:results} compares \rgf{} with the single sample, both unimodal selectors, fixed late fusion and learned global weights, ablates each gate input group and the privileged target, and stress-tests four evidence conditions.
+We do not claim that nobody has considered adaptive fusion; we claim that, for best-of-$N$ verification of generated motion under degraded inputs, it has not been built or evaluated, and we test whether it helps.
+
+%=====================================================================
+\section{Modalities, data, access conditions and ethics}
+\label{sec:data}
+\begin{description}[leftmargin=0pt,style=nextline]
+\item[Text (input modality).] Prompts are the first full-sequence caption of 160 motions randomly drawn (seed 2026) from the HumanML3D test split~\citep{guo2022humanml3d}; captions of 6--20 words. Captions and their part-of-speech tags are public on GitHub (\texttt{EricGuo5513/HumanML3D}, \texttt{texts.zip}); no motion-capture data is needed. Each prompt gets three degraded variants generated deterministically: \emph{typo} (35\% of words with $>3$ letters receive one swap/drop/duplicate/neighbour-key edit), \emph{dropout} (subject kept, $\sim$50\% of the remaining words removed) and \emph{conflict} (a contradictory instruction from another prompt with a different main verb appended). The clean caption is the user's intent.
+\item[3D motion (output modality and evidence).] For every prompt variant the frozen HY-Motion-1.0-Lite generator (0.46\,B parameters, flow matching, 25 Euler steps, CFG 5.0) produces $N{=}8$ clips of 4\,s at 30\,fps. Seeds are shared across the variants of a prompt so that variants differ only in the text the generator saw. We use the 22 SMPL body joints in world coordinates (the released \texttt{keypoints3d} output omits root translation; we add it back and re-ground the clip). A 24-prompt subset is also generated with the default 50 steps.
+\item[Pretrained scorers.] Selector side: a TMR-architecture text--motion model~\citep{petrovich2023tmr} trained on HY-Motion and MotionHub data (\texttt{ZeyuLing/motius-evaluator-universal-smplh-joints66}). Evaluation side: the official HumanML3D evaluator~\citep{guo2022humanml3d} (\texttt{ZeyuLing/motius-evaluator-humanml3d-official}, re-packaged release weights). The two differ in architecture (Transformer VAE vs.\ BiGRU), training data and motion representation (canonical joints at 30\,fps vs.\ 263-d features at 20\,fps).
+\item[Access and licences.] HY-Motion weights are released under the Tencent HY-Motion community licence; HumanML3D annotations follow their original terms; TMR and text-to-motion code are MIT. We redistribute none of the weights; the repository downloads them.
+\item[Ethics.] No personal data is collected and no human subjects are involved. Generated motions are of a neutral skeleton. The degradation study deliberately probes failure modes so that a deployed tool fails gracefully; a selector that is too confident on garbled prompts could otherwise produce misleading content in downstream animation. HumanML3D inherits demographic and cultural biases of AMASS~\citep{mahmood2019amass}; our results should not be read as covering all movement styles.
+\end{description}
+
+%=====================================================================
+\section{Architecture, learning method and implementation}
+\label{sec:method}
+\input{fig_architecture}
+
+\paragraph{Evidence channels.} For a query (observed text $\tilde t$, candidates $m_1..m_N$):
+the \emph{semantic} channel is $s_c=\cos(E_T(\tilde t),E_M(m_c))$ in TMR's joint space (motions canonicalised: first-frame pelvis at the origin, initial facing $-Z$, lowest joint at $y{=}0$; we verified this convention with TMR's own VAE decoder);
+the \emph{physics} channel is a 5-vector $p_c$: foot skating (toe speed weighted by $2-2^{h/H}$ below $H{=}5$\,cm), ground penetration, floating, mean jerk and bone-length coefficient of variation.
+Both channels are standardised within the candidate set ($z_{\text{sem}}$, $z_{\text{phys}}$ after $\log(1{+}\cdot)$) so the selector only compares candidates of the same query.
+
+\paragraph{Reliability-gated fusion.} The score of candidate $c$ is
+\begin{equation}
+\sigma_c = w_0(r)\,z_{\text{sem},c} - \sum_{k=1}^{5} w_k(r)\,z_{\text{phys},c,k},\qquad w(r)=\operatorname{softplus}\big(g_\theta(r)\big)\in\mathbb{R}^6_{\ge 0},
+\end{equation}
+where $g_\theta$ is a two-layer MLP (32 hidden units, 582 parameters) and $r\in\mathbb{R}^{11}$ are query-level reliability cues computable at deployment: mean, spread and top-2 margin of $s_c$; typicality of $\tilde t$ (max cosine to 3{,}000 HumanML3D training captions in TMR space); word-piece fragmentation of $\tilde t$ (typos split words); prompt length; candidate diversity in TMR motion space; physics dispersion; median jerk level (a noise indicator); and two missing-channel flags. The selected clip is $\arg\max_c \sigma_c$.
+
+\paragraph{Learning with privileged information.} At training time we know the clean caption $t^\star$. The target ranking is $u_c=z(\cos(E_T(t^\star),E_M(m_c)))-\overline{z_{\text{phys},c}}$ and $g_\theta$ is trained with the listwise ListNet loss~\citep{cao2007listnet} $-\sum_c \operatorname{softmax}(u/\tau)_c\log\operatorname{softmax}(\sigma)_c$, $\tau{=}0.5$, Adam (lr $10^{-2}$, weight decay $10^{-3}$, 400 epochs, full batch). Training sets include all four text variants and all four evidence conditions so the gate sees every reliability regime. Note that the target uses only selector-side models; the held-out evaluator is never used for training or selection.
+
+\paragraph{Training vs.\ deployment inputs.} \emph{Training}: observed text, candidates, clean caption (privileged). \emph{Deployment}: observed text (or nothing if the text channel is unavailable) and candidates; the gate never receives the clean caption. \emph{Learned components}: only $g_\theta$; the generator and both scorers are frozen.
+
+\paragraph{Implementation.} Generation ran on Kaggle (2$\times$T4, 16\,GB each). HY-Motion-Lite's 24\,GB requirement comes mostly from its Qwen3-8B text encoder, so we encode each unique text once with Qwen split across both GPUs, cache the embeddings, free the encoder, and run one DiT worker per GPU. fp16 autocast produced NaNs in the DiT and was abandoned. Kaggle cannot fetch Git-LFS files, so normalisation statistics and body-model files are downloaded from the pinned commit. Scoring and all selection experiments run on a CPU.
+
+%=====================================================================
+\section{Experimental protocol, baselines and controls}
+\label{sec:protocol}
+\textbf{Data split.} Five-fold cross-validation over prompts (all variants and conditions of a prompt stay in the same fold), repeated with three fold seeds and gate seeds; we report mean $\pm$ std over repeats and paired bootstrap 95\% CIs over prompts.
+\textbf{Evidence conditions} (the generated clips are identical; only the evidence given to the selector changes): \emph{normal}; \emph{text missing} (no text reaches the selector); \emph{physics missing} (rig without foot joints, physics channel unavailable); \emph{noisy} (i.i.d.\ 2\,cm Gaussian jitter on the joints seen by both scorers, as from a lossy export). All metrics are always computed on the clean joints of the selected clip and against the clean caption.
+\textbf{Methods.} Single sample ($N{=}1$, exact expectation over candidates); semantic-only (argmax $z_{\text{sem}}$); physics-only (argmin mean $z_{\text{phys}}$); fixed late fusion ($z_{\text{sem}}-\overline{z_{\text{phys}}}$); heuristic reliability weights (no learning: the semantic weight is scaled by the prompt's typicality, rescaled to $[0,1]$ with the 10th and 90th percentiles of the training fold); learned global weights (A1, the gate without inputs); \rgf{} without the privileged target (A2); with text-side cues only (A3); with dispersion cues only (A4); \rgf{}; and an oracle that picks by the held-out utility (upper bound).
+\textbf{Metrics.} Held-out MM-Dist, R@1 and R@3 (HumanML3D protocol, batches of 32, 20 shuffles), the five physics metrics, the in-loop TMR score (reported but not used to claim semantic gains), and regret to the oracle.
+
+%=====================================================================
+\section{Results}
+\label{sec:results}
+
+\input{generated/tab_main}
+\input{generated/tab_conditions}
+
+\paragraph{Selecting among candidates pays off, and there is headroom.}
+On clean prompts, any selector that uses the text (semantic-only, fixed fusion, \rgf{}) lowers the held-out MM-Dist from 3.03 for a single sample to 2.90--2.92 and raises R@3 from 0.814 to 0.846--0.848 (Table~\ref{tab:main}).
+The oracle reaches 2.34, so the candidate pool contains much better clips than any selector finds; most of the remaining gap is a limit of the selector-side text--motion model, which agrees only partly with the held-out evaluator.
+Figure~\ref{fig:ncurve} shows that the gain grows with $N$ for every selector.
+
+\paragraph{The two modalities are reliable in opposite regimes.}
+This is the central multimodal finding.
+With clean or misspelled text, the semantic verifier picks the clips that best match the intent (MM-Dist 2.90 / 3.21) while the physics verifier is no better than a single sample (3.02) and even worse with typos (3.49).
+With self-contradictory text the order reverses: the semantic verifier rewards clips that follow the injected instruction and is no better than chance (5.44 vs.\ 5.45), whereas the physics verifier, which never reads the text, selects clips closer to the true intent (5.28) and cuts jerk by 19\% and foot skating by 33\%.
+Fixed fusion sits between the two in every regime.
+Under missing evidence all methods degrade gracefully (Table~\ref{tab:conditions}): no fusion method has higher regret than the single sample in any of the 16 variant--condition cells. When no text reaches the selector, however, selection by physics alone can raise MM-Dist slightly (by up to 0.16 for typo and dropout prompts): smooth clips are not necessarily the intended ones.
+
+\paragraph{\rgf{} helps where the text is unreliable, and costs a little where it is reliable.}
+On conflicting prompts, \rgf{} has the lowest regret of all learned or fixed selectors, 1.17 against 1.40 for fixed fusion and 1.38 for learned global weights, with a lower MM-Dist (5.29 vs.\ 5.34) and lower jerk and skating (Tables~\ref{tab:main},~\ref{tab:ablation}); the paired bootstrap over prompts gives $+0.21$ held-out utility over fixed fusion (95\% CI $[0.10, 0.34]$).
+Figure~\ref{fig:gate} shows why: the learned semantic share drops from 0.50 on clean prompts to 0.38 on conflicting ones, using only cues available at deployment.
+On clean prompts, however, the gate is slightly worse than fixed fusion ($-0.08$, CI $[-0.16, -0.02]$) and on typos its MM-Dist is higher (3.32 vs.\ 3.25), so averaged over all variants and conditions \rgf{} and fixed fusion tie (regret 1.32).
+A heuristic without learning, which only scales the semantic weight by prompt typicality, already obtains most of the conflict gain (regret 1.20; difference to \rgf{} not significant, CI $[-0.09, 0.15]$), which tells us that prompt typicality is the most useful single cue.
+
+\paragraph{Noisy joints: the gate reacts, but in the wrong direction.}
+With 2\,cm jitter on the evidence, the gate moves weight to the semantic channel (share 0.75, Fig.~\ref{fig:gate}) because jitter inflates every physics metric.
+That is the intuitive reaction but not the best one: within a candidate set the ranking by physics is still informative, physics-only selection has lower regret on degraded+noisy queries (1.35) than \rgf{} (1.44), and \rgf{} brings no improvement over fixed fusion in this condition.
+
+\input{generated/tab_ablation}
+
+\paragraph{Ablation of the contribution.}
+Table~\ref{tab:ablation} isolates each part.
+(i) \emph{Privileged target}: trained on the observed text instead of the clean caption (A2), the gate learns nothing useful on conflicting prompts (regret 1.40, identical to fixed fusion). This is expected: the observed-text target rewards exactly the misleading semantic score the gate should learn to distrust, so training-time access to the clean intent is what makes the contribution work.
+(ii) \emph{Per-query weights}: learned global weights (A1), which see the same data but cannot condition on the query, also stay at 1.38.
+(iii) \emph{Cue groups}: text-side cues (A3, 1.29) and dispersion cues (A4, 1.28) each recover part of the gain, and the full gate is best (1.17), so the two groups carry complementary information.
+
+\input{generated/tab_cost}
+
+\paragraph{Resources.} Table~\ref{tab:cost}. Scoring eight candidates costs about 94\,ms on one CPU core, about 1\% of the GPU time needed to generate one more candidate, and the gate has 582 parameters.
+Doubling the sampling steps from 25 to 50 doubles generation time but does not improve the held-out score of a single sample (3.54 vs.\ 3.60 on the 24-prompt subset), while selecting among eight 25-step samples does (3.22).
+
+\begin{figure}[t]\centering
+\includegraphics[width=\linewidth]{../results/figures/fig_main.pdf}
+\caption{Held-out MM-Dist, jerk and foot skating of the selected clip by selector and text variant (condition \emph{normal}). Bars: mean over three repeats; error bars: std.}
+\label{fig:main}
+\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=0.78\linewidth]{../results/figures/fig_gate.pdf}
+\caption{Semantic weight share $w_0/\sum_k w_k$ chosen by the gate for test-fold queries, by evidence condition and text variant. The gate trusts the text less when the prompt contradicts itself and when the physics evidence is missing (the remaining weight then has no effect), and more when the joints are noisy.}
+\label{fig:gate}
+\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=0.62\linewidth]{../results/figures/fig_n_curve.pdf}
+\caption{Held-out MM-Dist and jerk of the selected clip as the number of candidates $N$ grows (clean text, condition \emph{normal}; mean $\pm$ std over repeats).}
+\label{fig:ncurve}
+\end{figure}
+
+\paragraph{Failure analysis.}
+We sorted all test queries by \rgf{} regret and by loss against fixed fusion (\nolinkurl{results/failure/}).
+Three failure types recur.
+\emph{(a) Poor pools.} When even the best candidate is far from the intent (oracle MM-Dist above the median), no selector can recover; on clean prompts \rgf{} loses most against fixed fusion exactly on these pools ($-0.16$ vs.\ $-0.04$ elsewhere), because its weights then follow small, noisy score differences. Example: ``person opens drink and drinks it'', where all eight clips show a generic arm movement.
+\emph{(b) Residual trust in misleading text on object interactions.} On conflicting prompts about objects (``pick up'', ``place the football''), physics-only selection does better than \rgf{} (regret 1.04 vs.\ 1.50): the gate keeps some semantic weight and is pulled toward the injected instruction.
+\emph{(c) Plausible but wrong.} On ``a figure steps backward cockily, swinging their arms'' with an appended ``stands still and makes a drink'', \rgf{} picks a smooth, well-grounded clip that performs the injected action; MM-Dist to the intent is 10.9. Physics cannot tell which action was asked for, and the semantic channel is the part that has been corrupted.
+The demo (Section~\ref{app:repro}) shows a typical case, a conflict case where \rgf{} recovers the intended action, and cases (a) and (c).
+
+
+%=====================================================================
+\section{Limitations and conclusions}
+\label{sec:conclusion}
+
+\paragraph{What the evidence supports.}
+(1) Best-of-$N$ selection on top of a frozen state-of-the-art generator measurably improves both semantic fidelity and physical plausibility at about 1\% of the cost of one extra sample.
+(2) A text-based and a motion-only verifier are reliable in opposite regimes; this is a property of the modalities, not of our gate, and it makes any single fixed weighting a compromise.
+(3) A small gate trained with privileged clean-intent supervision exploits this on self-contradictory prompts, and the privileged target is necessary for it.
+(4) It does \emph{not} improve the average case, it is slightly worse on clean text, and it does not improve on noisy evidence; a simple typicality heuristic captures much of the benefit.
+We therefore present \rgf{} as a robustness component for queries flagged as unusual, not as a general replacement for fixed fusion.
+
+\paragraph{Limitations.}
+The evaluator agrees only partly with the selector-side model and is not a human judgement; we ran no user study.
+Degradations are synthetic and the gate was trained and tested on the same four types, so robustness to unseen degradations is untested.
+The physics half of the regret uses the same metrics as the physics channel.
+Results cover one generator, 160 prompts and $N\le8$; bone-length variation is constant for HY-Motion (fixed-skeleton kinematics) and only matters under noise.
+Next steps: leave-one-degradation-out training, a calibrated abstain option for poor pools, and a short perceptual study.
+
+
+\bibliographystyle{abbrvnat}
+{\small\bibliography{references}}
+
+\appendix
+\section{Reproducibility}
+\label{app:repro}
+
+\noindent\textbf{Code, data and results.} Repository \url{\REPOURL}, tag \texttt{\REPOTAG}. \texttt{README.md} lists the dependency versions (\texttt{requirements.txt}), how to obtain HumanML3D texts and the model weights, and every command. All seeds are fixed: prompt sampling 2026, generation seed $1000\cdot\text{pid}+k$, folds $100+\text{rep}$, gate initialisation per fold and repeat. Generated candidates (189\,MB), all scores (\texttt{results/scores.npz}), per-run metrics and the tables and figures in this report are saved in the repository release.
+
+\noindent\textbf{Exact commands.} Generation (Kaggle, 2$\times$T4, about 6.5\,h) runs \nolinkurl{notebooks/02_generate_candidates_kaggle.ipynb}; everything else runs on a CPU in about 15 minutes:
+{\footnotesize
+\begin{verbatim}
+python -m rbon.score --gen data/gen --out results/scores.npz \
+  --tmr $TMR --guo $GUO --texts $H3D/texts \
+  --all_split $H3D/all.txt --test_split $H3D/test.txt
+python scripts/run_experiments.py --scores results/scores.npz --out results --repeats 3
+python scripts/make_figures.py --results results --out results/figures
+python scripts/failure_analysis.py --scores results/scores.npz \
+  --gen_prompts data/gen/prompts.json --results results
+python scripts/make_report_tables.py --results results --out report/generated
+python scripts/build_demo.py --gen data/gen --scores results/scores.npz --results results \
+  --queries 24:clean:normal,103:conflict:normal,119:clean:normal,26:conflict:normal \
+  --out results/demo.html
+python scripts/render_video.py --demo_json results/demo_data.json --out results/demo.mp4
+\end{verbatim}}
+\noindent\textbf{Small runnable example.} \texttt{python tests/make\_fake\_gen.py} builds a synthetic candidate set from the TMR decoder; steps 2--4 then run end to end on a laptop CPU in a few minutes, without a GPU or HY-Motion.
+
+\noindent\textbf{Demo.} \texttt{results/demo.html} (interactive, opens offline) shows the eight candidates of a query, which clip each selector picks, and the gate's weights; \texttt{results/demo.mp4} is the recorded fallback.
+
+\noindent\textbf{Known deviations from the official setup.} HY-Motion is run in fp32 with cached text embeddings and 25 instead of 50 steps for the main run (the effect is measured in Table~\ref{tab:cost}); evaluator weights are a re-packaged release of the official HumanML3D evaluator.
+
+\end{document}

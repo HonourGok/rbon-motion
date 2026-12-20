@@ -1,0 +1,13 @@
+# Analysis / selection stage (CPU is enough). Versions used for the reported results:
+torch==2.16.0
+transformers==5.27.1
+numpy==2.5.3
+scipy==1.18.1
+pandas==3.0.5
+matplotlib==3.11.2
+safetensors==0.8.0
+huggingface_hub==2.8.0
+einops==0.8.2
+# Generation stage runs on Kaggle (2x T4) with the Kaggle image's torch 2.11.0+cu130 and
+# transformers==4.53.3 accelerate>=0.30.1 torchdiffeq==0.2.5 einops==0.8.1 omegaconf==2.3.0
+# (see notebooks/02_generate_candidates_kaggle.ipynb).

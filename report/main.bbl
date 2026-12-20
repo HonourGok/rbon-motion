@@ -1,0 +1,80 @@
+\begin{thebibliography}{12}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Cao et~al.(2024)Cao, Xia, Ding, Zhang, and Hu]{cao2024pdf}
+B.~Cao, Y.~Xia, Y.~Ding, C.~Zhang, and Q.~Hu.
+\newblock Predictive dynamic fusion.
+\newblock In \emph{ICML}, 2024.
+
+\bibitem[Cao et~al.(2026)Cao, Chen, Song, Tomizuka, Li, and
+  Tian]{cao2026texedo}
+J.~Cao, Y.~Chen, Y.~Song, M.~Tomizuka, C.~Li, and R.~Tian.
+\newblock {TEXEDO}: Test time scaling for controller-aware language-conditioned
+  humanoid motion generation.
+\newblock \emph{arXiv preprint arXiv:2606.22998}, 2026.
+
+\bibitem[Cao et~al.(2007)Cao, Qin, Liu, Tsai, and Li]{cao2007listnet}
+Z.~Cao, T.~Qin, T.-Y. Liu, M.-F. Tsai, and H.~Li.
+\newblock Learning to rank: From pairwise approach to listwise approach.
+\newblock In \emph{ICML}, 2007.
+
+\bibitem[Guo et~al.(2022)Guo, Zou, Zuo, Wang, Ji, Li, and
+  Cheng]{guo2022humanml3d}
+C.~Guo, S.~Zou, X.~Zuo, S.~Wang, W.~Ji, X.~Li, and L.~Cheng.
+\newblock Generating diverse and natural {3D} human motions from text.
+\newblock In \emph{CVPR}, 2022.
+
+\bibitem[Han et~al.(2024)Han, Zhao, Wang, et~al.]{han2024reindiffuse}
+G.~Han, M.~Zhao, S.~Wang, et~al.
+\newblock {ReinDiffuse}: Crafting physically plausible motions with reinforced
+  diffusion model.
+\newblock \emph{arXiv preprint arXiv:2410.07296}, 2024.
+
+\bibitem[Mahmood et~al.(2019)Mahmood, Ghorbani, Troje, Pons-Moll, and
+  Black]{mahmood2019amass}
+N.~Mahmood, N.~Ghorbani, N.~F. Troje, G.~Pons-Moll, and M.~J. Black.
+\newblock {AMASS}: Archive of motion capture as surface shapes.
+\newblock In \emph{ICCV}, 2019.
+
+\bibitem[Petrovich et~al.(2023)Petrovich, Black, and Varol]{petrovich2023tmr}
+M.~Petrovich, M.~J. Black, and G.~Varol.
+\newblock {TMR}: Text-to-motion retrieval using contrastive {3D} human motion
+  synthesis.
+\newblock In \emph{ICCV}, pages 9488--9497, 2023.
+
+\bibitem[{Tencent Hunyuan 3D Digital Human Team}(2025)]{hymotion2025}
+{Tencent Hunyuan 3D Digital Human Team}.
+\newblock {HY-Motion 1.0}: Scaling flow matching models for text-to-motion
+  generation.
+\newblock \emph{arXiv preprint arXiv:2512.23464}, 2025.
+
+\bibitem[Vapnik and Izmailov(2015)]{vapnik2015lupi}
+V.~Vapnik and R.~Izmailov.
+\newblock Learning using privileged information: Similarity control and
+  knowledge transfer.
+\newblock \emph{Journal of Machine Learning Research}, 16:\penalty0 2023--2049,
+  2015.
+
+\bibitem[Wang et~al.(2025)Wang, Zhu, Miao, Xu, Gao, Tian, and
+  Wang]{wang2025motioncritic}
+H.~Wang, W.~Zhu, L.~Miao, Y.~Xu, F.~Gao, Q.~Tian, and Y.~Wang.
+\newblock Aligning human motion generation with human perceptions.
+\newblock In \emph{ICLR}, 2025.
+
+\bibitem[Yuan et~al.(2023)Yuan, Song, Iqbal, Vahdat, and
+  Kautz]{yuan2023physdiff}
+Y.~Yuan, J.~Song, U.~Iqbal, A.~Vahdat, and J.~Kautz.
+\newblock {PhysDiff}: Physics-guided human motion diffusion model.
+\newblock In \emph{ICCV}, pages 16010--16021, 2023.
+
+\bibitem[Zhang et~al.(2023)Zhang, Wu, Zhang, Hu, Fu, Zhou, and
+  Peng]{zhang2023qmf}
+Q.~Zhang, H.~Wu, C.~Zhang, Q.~Hu, H.~Fu, J.~T. Zhou, and X.~Peng.
+\newblock Provable dynamic fusion for low-quality multimodal data.
+\newblock In \emph{ICML}, pages 41753--41769, 2023.
+
+\end{thebibliography}
