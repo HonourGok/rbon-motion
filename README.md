@@ -21,6 +21,33 @@ observed text ──► HY-Motion-1.0-Lite (frozen) ──► N candidates ─�
                                        ▲ training only: clean intent caption (privileged ListNet target)
 ```
 
+## Results
+
+160 HumanML3D test prompts, N = 8 candidates, 5-fold cross-validation × 3 repeats, all evidence channels available
+(`results/tables/clean_normal.csv`, `conflict_normal.csv`). MM-Dist comes from the held-out official evaluator and is
+measured against the clean caption; regret is the gap to the
+best candidate in the pool under a held-out utility that combines MM-Dist and the physics metrics. Lower is better for both.
+
+| Selector | MM-Dist, clean prompts | Regret, clean prompts | MM-Dist, conflicting prompts | Regret, conflicting prompts |
+|---|---|---|---|---|
+| Single sample (N=1) | 3.03 | 1.67 | 5.45 | 1.69 |
+| Semantic only | 2.90 | 1.49 | 5.44 | 1.63 |
+| Physics only | 3.02 | 1.12 | 5.28 | 0.93 |
+| Fixed late fusion | 2.90 | 1.30 | 5.34 | 1.40 |
+| **RG-Fuse** | 2.92 | 1.38 | 5.29 | 1.17 |
+| **RG-Fuse-R** (residual gate) | 2.91 | 1.35 | 5.30 | 1.26 |
+| Oracle (upper bound) | 2.34 | 0.00 | 4.33 | 0.00 |
+
+* **Best-of-8 selection helps:** MM-Dist on clean prompts drops from 3.03 (one sample) to 2.90 (semantic only or fixed fusion).
+* **RG-Fuse helps on self-contradictory prompts:** regret falls from 1.40 to 1.17 against fixed fusion (paired bootstrap
+  gain +0.21, 95% CI [0.10, 0.34]). Without the privileged target this gain disappears.
+* **It costs a little on clean prompts:** RG-Fuse is slightly worse than fixed fusion there (−0.08, CI [−0.16, −0.02]).
+  RG-Fuse-R removes the significant loss (−0.04, CI [−0.09, 0.00]) and keeps part of the gain on conflicting prompts (1.40 → 1.26).
+* **Limits:** physics-only selection has the lowest non-oracle regret in both columns, RG-Fuse does not handle noisy joints
+  better than a fixed rule, and a large gap to the oracle remains.
+
+Full tables are in `results/tables/`, figures in `results/figures/`, and the discussion is in the report.
+
 ## Repository layout
 
 | Path | Content |
